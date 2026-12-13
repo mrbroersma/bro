@@ -22,7 +22,7 @@ SITE.grades.push({
       project: { key: 'g7-u1-project', title: 'Sensor Experiment', status: 'soon',
         text: 'Your team designs and runs an experiment with a micro:bit sensor: what to measure, how to make the readings accurate, and what your numbers can and can’t tell you.' },
       lessons: [
-        { n: 1, title: "Hello, micro:bit", key: 'g7-u1-l1', status: 'soon', q: "How does a tiny computer show us something?" },
+        { n: 1, title: "Your First Program", key: 'g7-u1-l1', status: 'soon', q: "How does a tiny computer show us something?" },
         { n: 2, title: "Light Up the Grid", key: 'g7-u1-l2', status: 'soon', q: "How does a micro:bit know which light to turn on?" },
         { n: 3, title: "Press a Button", key: 'g7-u1-l3', status: 'soon', q: "How does a program know what you did?" },
         { n: 4, title: "Remember a Number", key: 'g7-u1-l4', status: 'soon', q: "How can a program remember something?" },

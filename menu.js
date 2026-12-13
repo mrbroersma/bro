@@ -452,7 +452,7 @@ window.MENU = {
    "lessons": [
     {
      "n": 1,
-     "title": "Hello, micro:bit",
+     "title": "Your First Program",
      "built": false,
      "url": "/cs/#/g7/u1/l1"
     },
