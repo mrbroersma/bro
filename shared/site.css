@@ -45,6 +45,9 @@
 .sb-top>li.sb-open>a{background:var(--sb-light)}
 .sb-top>li.sb-open>a .sb-caret{transform:rotate(180deg)}
 .sb-top>li+li>a::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:1px;background:var(--sb-line)}
+/* Medium screens: tighter tabs so all seven fit on one row */
+@media (min-width:861px) and (max-width:1180px){.sb-top>li>a{padding:0 9px;font-size:15px}}
+@media (min-width:861px) and (max-width:980px){.sb-top>li>a{padding:0 6px;font-size:14px}}
 
 /* Units drop down */
 .sb-drop{display:none;position:absolute;left:0;top:100%;width:330px;background:#fff;border:1px solid var(--sb-line);border-top:4px solid var(--sb-blue);

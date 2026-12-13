@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Websites &amp; Resources · Mr. Broersma</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/shared/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* Websites & Resources: outside sites for every class. The list is in resources.js. */
+  :root{--navy:#021F55;--blue:#034BB7;--ink:#1d2330;--muted:#5d6475;--line:#dfe2ea;--bg:#f4f6fa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.5}
+  main{max-width:1000px;margin:0 auto;padding:28px 20px 70px}
+  h1,h2{font-family:Lexend,Arial,sans-serif;line-height:1.2;color:var(--navy);margin:0}
+  h1{font-size:32px;margin-bottom:6px}
+  .lead{color:var(--muted);margin:0 0 10px}
+  h2{font-size:21px;margin:30px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--navy)}
+  .sites{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));list-style:none;margin:0;padding:0}
+  .sites a{display:block;height:100%;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  .sites a:hover,.sites a:focus-visible{border-color:var(--blue);box-shadow:0 6px 16px rgba(2,31,85,.12)}
+  .sites b{display:block;font:600 17px Lexend,Arial,sans-serif;color:var(--navy);margin-bottom:3px}
+  .sites span{font-size:14.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<script src="/menu.js"></script>
+<script src="/shared/site.js" data-header="compact" data-here="res"></script>
+<main>
+  <h1>Websites &amp; Resources</h1>
+  <p class="lead">Sites we use in class and sites to explore on your own. Each one opens in a new tab.</p>
+  <div id="list"></div>
+</main>
+<script src="resources.js"></script>
+<script>
+(function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  document.getElementById('list').innerHTML = (window.RESOURCES || []).map(g => `<h2>${esc(g.group)}</h2>
+    <ul class="sites">${g.sites.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.title)} ↗</b>${s.text ? `<span>${esc(s.text)}</span>` : ''}</a></li>`).join('')}</ul>`).join('');
+})();
+</script>
+</body>
+</html>

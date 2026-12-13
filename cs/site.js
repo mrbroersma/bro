@@ -77,21 +77,9 @@
       <h2>High school</h2>
       <ul class="lessons units"><li><a class="hs" href="${esc(SITE.cfda.url)}"><span class="n">HS</span><span class="t"><b>${esc(SITE.cfda.title)} ↗</b>
         <span class="small">${esc(SITE.cfda.text)}</span></span></a></li></ul>
-      ${SITE.links ? `<h2>Websites</h2>
-      <ul class="lessons units"><li><a class="web" href="#/links"><span class="n">🌐</span><span class="t"><b>Coding games and other sites</b>
-        <span class="small">For every grade and CFDA.</span></span></a></li></ul>` : ''}`;
-  }
-
-  // Outside websites for all grades and CFDA (SITE.links in course.js). CFDA's home page links here too.
-  function links() {
-    theme(null); crumbs([['Websites', '', '#/links']]);
-    document.title = 'Websites · ' + SITE.title;
-    app.innerHTML = `
-      <div class="hero"><div class="words"><h1>Websites</h1>
-        <div class="q">Coding games and other sites to explore. They open in a new tab.</div></div></div>
-      ${SITE.links.map(grp => `<h2>${esc(grp.group)}</h2>
-        <ul class="resources">${grp.sites.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)} ↗</a>${r.text ? `<span class="small">${esc(r.text)}</span>` : ''}</li>`).join('')}</ul>`).join('')}
-      <p><a href="#/">← Computer Science home</a></p>`;
+      ${`<h2>Websites</h2>
+      <ul class="lessons units"><li><a class="web" href="/resources/"><span class="n">🌐</span><span class="t"><b>Websites &amp; Resources</b>
+        <span class="small">For every grade and CFDA.</span></span></a></li></ul>`}`;
   }
 
   // Grades whose units open as a drop-down on the grade page (trying it on Grade 6 first).
@@ -262,7 +250,7 @@
       return;
     }
     // Old addresses from the first version of the site (#/grade-6/...) go to the grade page.
-    if (h === '#/links' && SITE.links) { links(); window.scrollTo(0, 0); return; }
+    if (h === '#/links') { location.replace('/resources/'); return; }   // the old Websites page moved to /resources/
     const old = h.match(/^#\/grade-(\d)/);
     if (old) { location.replace('#/g' + old[1]); return; }
     const m = h.match(/^#\/g(\d)(?:\/u(\d+)(?:\/(?:l(\d+)|(study)))?)?\/?$/);
