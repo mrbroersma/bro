@@ -85,6 +85,10 @@ SITE.grades.push({
         {
           n: 2, title: 'Draw the Decision', key: 'g6-u2-l2', status: 'ready',
           q: 'How can a diagram show a choice in an algorithm?',
+          about: [
+            "In Lesson 1, your route was a list of steps that always ran in the same order. Real algorithms often have to choose. Today you draw a flowchart for picking a recess activity, with a yes-or-no question that sends the reader down one of two paths.",
+            "Then your partner traces both paths to make sure each one reaches the end."
+          ],
           review: {
             big: "A flowchart shows every path an algorithm can take.",
             text: [
