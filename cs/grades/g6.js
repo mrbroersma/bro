@@ -32,7 +32,16 @@ SITE.grades.push({
       blurb: 'Log in, organize your Drive, format documents, keep your accounts safe and credit the work you use.',
       project: { key: 'g6-u1-project', title: 'New Student Survival Guide', status: 'soon',
         text: 'Build a short guide for a student who joins our class in the middle of the year.' },
-      lessons: []
+      lessons: [
+        { n: 1, title: "Welcome to Computer Science", key: 'g6-u1-l1', status: 'soon', q: "What is computer science, anyway?" },
+        { n: 2, title: "Lock It Down", key: 'g6-u1-l2', status: 'soon', q: "How do I keep my account and my Chromebook safe?" },
+        { n: 3, title: "A Place for Everything", key: 'g6-u1-l3', status: 'soon', q: "Where did my file go?" },
+        { n: 4, title: "Make It Readable", key: 'g6-u1-l4', status: 'soon', q: "What makes a document easy to read?" },
+        { n: 5, title: "Show, Don't Tell", key: 'g6-u1-l5', status: 'soon', q: "How can a picture explain a step better than words?" },
+        { n: 6, title: "Whose Is It?", key: 'g6-u1-l6', status: 'soon', q: "Can I use any picture I find online?" },
+        { n: 7, title: "Fix It Yourself", key: 'g6-u1-l7', status: 'soon', q: "What should I try before I raise my hand?" },
+        { n: 8, title: "Survival Guide Showcase", key: 'g6-u1-l8', status: 'soon', q: "What does a new student need to know first?" }
+      ]
     },
     {
       n: 2, title: 'Algorithms and Flowcharts', theme: 'green',
@@ -226,7 +235,13 @@ SITE.grades.push({
             'Part 3: Question 5 has a test case for every ending, traced by your partner, and you opened the check.',
             'Wrap Up: Question 6 uses your own flowchart.'
           ]
-        }
+        },
+        { n: 7, title: "Trace and Debug", key: 'g6-u2-l7', status: 'soon', q: "How do you find the mistake in someone else's algorithm?" },
+        { n: 8, title: "Algorithms All Around", key: 'g6-u2-l8', status: 'soon', q: "Where are algorithms hiding in the world around me?" },
+        { n: 9, title: "Troubleshoot Like a Tech", key: 'g6-u2-l9', status: 'soon', q: "How do tech support people find the problem so fast?" },
+        { n: 10, title: "Project: Plan Your Flowchart", key: 'g6-u2-l10', status: 'soon', q: "What would a stuck classmate need to check first?" },
+        { n: 11, title: "Project: Test Every Path", key: 'g6-u2-l11', status: 'soon', q: "Does every path lead to a fix?" },
+        { n: 12, title: "Project: Help Desk Showcase", key: 'g6-u2-l12', status: 'soon', q: "Can someone fix the problem using only my flowchart?" }
       ]
     },
     {
@@ -235,7 +250,22 @@ SITE.grades.push({
       blurb: 'Make characters respond to clicks and keys, repeat actions with loops, make choices with if/else and keep track of things with variables.',
       project: { key: 'g6-u3-project', title: 'Interactive Story', status: 'soon',
         text: 'Build a choose-your-path story in Scratch for a younger student, then watch a reader try it.' },
-      lessons: []
+      lessons: [
+        { n: 1, title: "Meet Scratch", key: 'g6-u3-l1', status: 'soon', q: "How does a computer know what to do, and when?" },
+        { n: 2, title: "Read Before You Run", key: 'g6-u3-l2', status: 'soon', q: "Can you tell what a program will do before you run it?" },
+        { n: 3, title: "Make It Move", key: 'g6-u3-l3', status: 'soon', q: "How does a program respond to what I do?" },
+        { n: 4, title: "Take Turns Talking", key: 'g6-u3-l4', status: 'soon', q: "How do two characters take turns in a story?" },
+        { n: 5, title: "Loops", key: 'g6-u3-l5', status: 'soon', q: "How can a few blocks make something happen many times?" },
+        { n: 6, title: "Decisions", key: 'g6-u3-l6', status: 'soon', q: "How does a program choose what happens next?" },
+        { n: 7, title: "Variables", key: 'g6-u3-l7', status: 'soon', q: "How does a program remember something?" },
+        { n: 8, title: "Debug It", key: 'g6-u3-l8', status: 'soon', q: "Why doesn't my program do what I told it to?" },
+        { n: 9, title: "Remix and Credit", key: 'g6-u3-l9', status: 'soon', q: "How do programmers build on each other's work?" },
+        { n: 10, title: "Project: Plan a Story for a Younger Reader", key: 'g6-u3-l10', status: 'soon', q: "What makes a story fun for a second grader?" },
+        { n: 11, title: "Project: Build Scenes and Choices", key: 'g6-u3-l11', status: 'soon', q: "How do I turn my storyboard into code?" },
+        { n: 12, title: "Project: Comments and Clean Code", key: 'g6-u3-l12', status: 'soon', q: "Could someone else understand my code?" },
+        { n: 13, title: "Project: Reader Test", key: 'g6-u3-l13', status: 'soon', q: "What happens when a real reader tries my story?" },
+        { n: 14, title: "Project: Story Showcase", key: 'g6-u3-l14', status: 'soon', q: "What am I proud of, and what would I change?" }
+      ]
     },
     {
       n: 4, title: 'Pixels, Color and Binary', theme: 'purple',
@@ -243,7 +273,18 @@ SITE.grades.push({
       blurb: 'Find out how a screen builds a picture from pixels, and how a computer stores each color as a number.',
       project: { key: 'g6-u4-project', title: 'Sprite Studio', status: 'soon',
         text: 'Design a set of pixel sprites with a color key. They become the characters in your Unit 5 game.' },
-      lessons: []
+      lessons: [
+        { n: 1, title: "Zoom In", key: 'g6-u4-l1', status: 'soon', q: "What is a digital picture made of?" },
+        { n: 2, title: "Ones and Zeros", key: 'g6-u4-l2', status: 'soon', q: "How can a computer store anything with only two symbols?" },
+        { n: 3, title: "Black and White in Binary", key: 'g6-u4-l3', status: 'soon', q: "How can 0s and 1s draw a picture?" },
+        { n: 4, title: "More Colors, More Bits", key: 'g6-u4-l4', status: 'soon', q: "How many bits does it take to show a color?" },
+        { n: 5, title: "Mixing Light", key: 'g6-u4-l5', status: 'soon', q: "How can red, green and blue make every color on a screen?" },
+        { n: 6, title: "Color Codes", key: 'g6-u4-l6', status: 'soon', q: "What does #FF0000 mean?" },
+        { n: 7, title: "How Computers See", key: 'g6-u4-l7', status: 'soon', q: "If a picture is just numbers, how can a computer recognize what's in it?" },
+        { n: 8, title: "Project: Design Your Sprites", key: 'g6-u4-l8', status: 'soon', q: "What do my game characters need to look like?" },
+        { n: 9, title: "Project: Encode and Rebuild", key: 'g6-u4-l9', status: 'soon', q: "Could someone rebuild my sprite from numbers alone?" },
+        { n: 10, title: "Project: Sprite Studio Showcase", key: 'g6-u4-l10', status: 'soon', q: "How does the computer store my sprite?" }
+      ]
     },
     {
       n: 5, title: 'Game Design in MakeCode Arcade', theme: 'red',
@@ -251,7 +292,30 @@ SITE.grades.push({
       blurb: 'Design and build your own game, write test cases, have classmates playtest it and fix what they find. The year ends with Arcade Day.',
       project: { key: 'g6-u5-project', title: 'Arcade Game', status: 'soon',
         text: 'A game with controls, a score, a way to win or lose, a restart and a credits screen.' },
-      lessons: []
+      lessons: [
+        { n: 1, title: "What Makes a Game Fun?", key: 'g6-u5-l1', status: 'soon', q: "Why do some games keep you playing while others get boring?" },
+        { n: 2, title: "Meet MakeCode Arcade", key: 'g6-u5-l2', status: 'soon', q: "How do I make a sprite move with the controller?" },
+        { n: 3, title: "When Sprites Touch", key: 'g6-u5-l3', status: 'soon', q: "How does a game know two things touched?" },
+        { n: 4, title: "Keeping Score", key: 'g6-u5-l4', status: 'soon', q: "How does a game keep score?" },
+        { n: 5, title: "Surprise!", key: 'g6-u5-l5', status: 'soon', q: "How do games stay surprising?" },
+        { n: 6, title: "Win, Lose and Game Over", key: 'g6-u5-l6', status: 'soon', q: "How does a game know when it's over?" },
+        { n: 7, title: "Project: Pitch Your Game", key: 'g6-u5-l7', status: 'soon', q: "What's my game, and what makes it fun?" },
+        { n: 8, title: "Project: Build the Core Loop", key: 'g6-u5-l8', status: 'soon', q: "What's the smallest version of my game that works?" },
+        { n: 9, title: "Worlds Bigger Than the Screen", key: 'g6-u5-l9', status: 'soon', q: "How do games build a world to explore?" },
+        { n: 10, title: "Chasers and Projectiles", key: 'g6-u5-l10', status: 'soon', q: "How do enemies chase you and objects fly?" },
+        { n: 11, title: "Project: Add the Challenge", key: 'g6-u5-l11', status: 'soon', q: "How do I make my game hard, but not too hard?" },
+        { n: 12, title: "Tell the Player", key: 'g6-u5-l12', status: 'soon', q: "How does a game tell the player what just happened?" },
+        { n: 13, title: "Test Like a Pro", key: 'g6-u5-l13', status: 'soon', q: "How do game testers find bugs on purpose?" },
+        { n: 14, title: "Project: Bug Hunt", key: 'g6-u5-l14', status: 'soon', q: "What's broken, and how do I prove it's fixed?" },
+        { n: 15, title: "Games for Everyone", key: 'g6-u5-l15', status: 'soon', q: "Who might have trouble playing my game?" },
+        { n: 16, title: "Project: Playtest Day", key: 'g6-u5-l16', status: 'soon', q: "What do players do in my game?" },
+        { n: 17, title: "Project: Improve From Feedback", key: 'g6-u5-l17', status: 'soon', q: "Which changes will make the biggest difference?" },
+        { n: 18, title: "Comments and Credits", key: 'g6-u5-l18', status: 'soon', q: "Could another programmer understand and trust my game?" },
+        { n: 19, title: "Project: Polish", key: 'g6-u5-l19', status: 'soon', q: "What will make my game feel finished?" },
+        { n: 20, title: "Project: Final Test Pass", key: 'g6-u5-l20', status: 'soon', q: "Does everything still work?" },
+        { n: 21, title: "Project: Final Playtest", key: 'g6-u5-l21', status: 'soon', q: "Is my game ready for Arcade Day?" },
+        { n: 22, title: "Project: Turn In and Reflect", key: 'g6-u5-l22', status: 'soon', q: "How have I grown as a programmer this year?" }
+      ]
     }
   ],
   grading: [

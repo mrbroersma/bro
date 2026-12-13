@@ -1,5 +1,7 @@
 // Grade 8. Loaded by index.html after course.js. Edit this file to change Grade 8.
 // Lesson fields are described at the top of grades/g6.js.
+// Units 2–4 lesson titles (2026-12-13) are DRAFT titles for the course map, not yet approved. Units 2 and 3 will be
+// adapted from Code.org lessons, so their titles may change. Unit 4 includes the scope check's privacy and security steps.
 
 // Gemini Gems students use (setup and instructions: the "Grade 8 Gems" Doc in the 8th Grade folder).
 // Paste each Gem's share link here. A Gem with no link is left off the lesson pages.
@@ -196,27 +198,82 @@ SITE.grades.push({
       ]
     },
     {
-      n: 2, title: 'Machines That Learn', theme: 'purple',
+      n: 2, title: 'Machines That Learn', theme: 'purple', draft: true,
       question: 'How can a machine learn to recognize something, and who might it get wrong?',
       blurb: 'Train a machine learning model in Code.org’s AI Lab on data your team collects, build it into an app, and find out who it works for and who it gets wrong.',
       project: { key: 'g8-u2-project', title: 'Machine Learning App', status: 'soon',
         text: 'An app built around a model your team trained, tested on people and data it hasn’t seen.' },
-      lessons: []
+      lessons: [
+        { n: 1, title: "Teach the Computer", key: 'g8-u2-l1', status: 'soon', q: "How can a computer learn from examples?" },
+        { n: 2, title: "Choose the Data", key: 'g8-u2-l2', status: 'soon', q: "What examples does a model need to learn from?" },
+        { n: 3, title: "Train and Test", key: 'g8-u2-l3', status: 'soon', q: "How do you know if a model learned the right thing?" },
+        { n: 4, title: "More and Better Data", key: 'g8-u2-l4', status: 'soon', q: "Why does a model make mistakes, and how does better data help?" },
+        { n: 5, title: "Who Does It Fail?", key: 'g8-u2-l5', status: 'soon', q: "Does your model work for everyone?" },
+        { n: 6, title: "A Model in an App", key: 'g8-u2-l6', status: 'soon', q: "How does an app use a trained model?" },
+        { n: 7, title: "Project: Plan the App", key: 'g8-u2-l7', status: 'soon', q: "What problem will your model help with?" },
+        { n: 8, title: "Project: Collect Your Data", key: 'g8-u2-l8', status: 'soon', q: "How do you gather fair, useful examples?" },
+        { n: 9, title: "Project: Train Your Model", key: 'g8-u2-l9', status: 'soon', q: "How do you know your model is ready?" },
+        { n: 10, title: "Project: Build the App", key: 'g8-u2-l10', status: 'soon', q: "How do you connect the model to your app?" },
+        { n: 11, title: "Project: Test With New People", key: 'g8-u2-l11', status: 'soon', q: "How does the app do with people it hasn't seen?" },
+        { n: 12, title: "Project: Share and Reflect", key: 'g8-u2-l12', status: 'soon', q: "Who does your app work for, and who might it fail?" }
+      ]
     },
     {
-      n: 3, title: 'Apps with Devices', theme: 'teal',
+      n: 3, title: 'Apps with Devices', theme: 'teal', draft: true,
       question: 'How can an app and a device work together?',
       blurb: 'Program apps in Code.org App Lab that use the micro:bit’s buttons, lights and sensors, then design an app and device together for a specific user.',
       project: null,
-      lessons: []
+      lessons: [
+        { n: 1, title: "Apps Meet Devices", key: 'g8-u3-l1', status: 'soon', q: "How can an app and a device work together?" },
+        { n: 2, title: "Connect the micro:bit", key: 'g8-u3-l2', status: 'soon', q: "How do you link a micro:bit to an app?" },
+        { n: 3, title: "Buttons as Input", key: 'g8-u3-l3', status: 'soon', q: "How can a real button control an app?" },
+        { n: 4, title: "Lights as Output", key: 'g8-u3-l4', status: 'soon', q: "How can an app light up the micro:bit?" },
+        { n: 5, title: "Sensors in an App", key: 'g8-u3-l5', status: 'soon', q: "How can an app use what the device senses?" },
+        { n: 6, title: "React to the Device", key: 'g8-u3-l6', status: 'soon', q: "How does an app respond the moment the device changes?" },
+        { n: 7, title: "Show What's Happening", key: 'g8-u3-l7', status: 'soon', q: "How does an app show the user what the device is doing?" },
+        { n: 8, title: "Code or Device?", key: 'g8-u3-l8', status: 'soon', q: "How do you tell if a problem is in the code or the hardware?" },
+        { n: 9, title: "Design for a User", key: 'g8-u3-l9', status: 'soon', q: "Who will use your app and device, and what do they need?" },
+        { n: 10, title: "Project: Prototype on Paper", key: 'g8-u3-l10', status: 'soon', q: "What will the app look like, and what will the device do?" },
+        { n: 11, title: "Project: Build the Interface", key: 'g8-u3-l11', status: 'soon', q: "How do your sketches become screens?" },
+        { n: 12, title: "Project: Connect the Device", key: 'g8-u3-l12', status: 'soon', q: "How do the app and the micro:bit talk?" },
+        { n: 13, title: "Project: Test With a User", key: 'g8-u3-l13', status: 'soon', q: "What happens when someone else uses it?" },
+        { n: 14, title: "Project: Improve", key: 'g8-u3-l14', status: 'soon', q: "Which changes will help your user most?" },
+        { n: 15, title: "Project: Polish and Document", key: 'g8-u3-l15', status: 'soon', q: "Could someone else use and understand it?" },
+        { n: 16, title: "Project: Demo Day", key: 'g8-u3-l16', status: 'soon', q: "What does your app and device do, and why does it matter?" }
+      ]
     },
     {
-      n: 4, title: 'Capstone: Smart School Device', theme: 'orange',
+      n: 4, title: 'Capstone: Smart School Device', theme: 'orange', draft: true,
       question: 'Can we build a device that solves a real problem at our school?',
       blurb: 'Survey the people who have a real problem at school, plan with flowcharts and pseudocode, build a micro:bit device that senses something and sends data, test it with real users and improve it. The semester ends with a showcase for teachers and staff.',
       project: { key: 'g8-u4-project', title: 'Smart School Device', status: 'soon',
         text: 'Your team’s working device, its test plan and troubleshooting log, and a demo at the showcase.' },
-      lessons: []
+      lessons: [
+        { n: 1, title: "Find a Real Problem", key: 'g8-u4-l1', status: 'soon', q: "What problem at our school could a device help with?" },
+        { n: 2, title: "Ask the People Who Have It", key: 'g8-u4-l2', status: 'soon', q: "What do the people with the problem actually need?" },
+        { n: 3, title: "Define the Problem", key: 'g8-u4-l3', status: 'soon', q: "What exactly will your device do, and for whom?" },
+        { n: 4, title: "Brainstorm Devices", key: 'g8-u4-l4', status: 'soon', q: "What are all the ways a micro:bit could help?" },
+        { n: 5, title: "Pick and Pitch", key: 'g8-u4-l5', status: 'soon', q: "Which idea is best, and can you convince others?" },
+        { n: 6, title: "Plan With a Flowchart", key: 'g8-u4-l6', status: 'soon', q: "What will your device do, step by step?" },
+        { n: 7, title: "Plan With Pseudocode", key: 'g8-u4-l7', status: 'soon', q: "How will your code be organized?" },
+        { n: 8, title: "Privacy and Consent", key: 'g8-u4-l8', status: 'soon', q: "Who is being measured, and do they know?" },
+        { n: 9, title: "Build: Sense", key: 'g8-u4-l9', status: 'soon', q: "How will your device measure the world?" },
+        { n: 10, title: "Build: Decide", key: 'g8-u4-l10', status: 'soon', q: "How will your device decide what to do?" },
+        { n: 11, title: "Build: Send by Radio", key: 'g8-u4-l11', status: 'soon', q: "How will your device send its data?" },
+        { n: 12, title: "Build: Receive and Show", key: 'g8-u4-l12', status: 'soon', q: "How will someone see the data?" },
+        { n: 13, title: "Write a Test Plan", key: 'g8-u4-l13', status: 'soon', q: "How will you prove your device works?" },
+        { n: 14, title: "Security Check", key: 'g8-u4-l14', status: 'soon', q: "Who can read or change your device's data?" },
+        { n: 15, title: "Prototype Check-In", key: 'g8-u4-l15', status: 'soon', q: "Does the whole system work from start to finish?" },
+        { n: 16, title: "First User Test", key: 'g8-u4-l16', status: 'soon', q: "What happens when a real user tries it?" },
+        { n: 17, title: "Improve From Users", key: 'g8-u4-l17', status: 'soon', q: "Which changes matter most to your users?" },
+        { n: 18, title: "Troubleshooting Log", key: 'g8-u4-l18', status: 'soon', q: "How do you track and fix what goes wrong?" },
+        { n: 19, title: "Second User Test", key: 'g8-u4-l19', status: 'soon', q: "Did your changes work?" },
+        { n: 20, title: "Finish the Device", key: 'g8-u4-l20', status: 'soon', q: "What will make your device ready to show?" },
+        { n: 21, title: "Document It", key: 'g8-u4-l21', status: 'soon', q: "Could another team set up and use your device?" },
+        { n: 22, title: "Showcase Prep", key: 'g8-u4-l22', status: 'soon', q: "How will you show your device to teachers and staff?" },
+        { n: 23, title: "Showcase", key: 'g8-u4-l23', status: 'soon', q: "What problem did you solve, and how do you know?" },
+        { n: 24, title: "Reflect", key: 'g8-u4-l24', status: 'soon', q: "How have you grown as a programmer and designer?" }
+      ]
     }
   ],
   grading: [

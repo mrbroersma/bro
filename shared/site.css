@@ -67,12 +67,14 @@ li.sb-open>.sb-drop{display:block;animation:sb-down .16s ease}
   border:1px solid var(--sb-line);border-top:4px solid var(--c,var(--sb-blue));border-radius:0 12px 12px 12px;box-shadow:0 14px 30px rgba(2,31,85,.18);padding:8px}
 .sb-fly.sb-wide{width:600px}
 .sb-fly.sb-wide .sb-lessons{columns:2;column-gap:8px}
+.sb-fly.sb-wide.sb-one{width:340px}.sb-fly.sb-wide.sb-one .sb-lessons{columns:auto}
 li.sb-active>.sb-fly{display:block}
 .sb-drop.sb-flip .sb-fly{left:auto;right:100%;border-radius:12px 0 12px 12px}
 .sb-fly .sb-fhead{padding:6px 10px 8px;border-bottom:1px solid var(--sb-line);margin-bottom:6px}
 .sb-fly .sb-fhead b{display:block;font-family:Lexend,Arial,sans-serif;color:var(--sb-navy);font-size:15px}
 .sb-fly .sb-fhead a{font-size:13px;font-weight:600;text-decoration:none;color:var(--sb-blue)}
 .sb-lessons li{break-inside:avoid;margin:0}
+.sb-lessons li.sb-later a{color:#8a90a0}.sb-lessons li.sb-later .sb-ln{opacity:.55}
 .sb-lessons a{display:flex;gap:10px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--sb-ink);font-size:14.5px;line-height:1.3}
 .sb-lessons a:hover,.sb-lessons a:focus-visible{background:var(--sb-light);color:var(--sb-blue)}
 .sb-lessons .sb-ln{flex:0 0 22px;color:var(--c,var(--sb-blue));font-weight:700;font-family:Lexend,Arial,sans-serif}

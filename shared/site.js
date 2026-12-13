@@ -30,7 +30,7 @@
 
   function lessonsPanel(u) {
     const list = u.lessons.length
-      ? `<ul class="sb-lessons">${u.lessons.map(l => `<li><a href="${esc(abs(l.url))}"><span class="sb-ln">${l.n}</span><span>${esc(l.title)}</span></a></li>`).join('')}</ul>`
+      ? `<ul class="sb-lessons">${u.lessons.map(l => `<li${l.built === false ? ' class="sb-later" title="Coming soon"' : ''}><a href="${esc(abs(l.url))}"><span class="sb-ln">${l.n}</span><span>${esc(l.title)}</span></a></li>`).join('')}</ul>`
       : '<div class="sb-soon">Lessons coming soon.</div>';
     return `<div class="sb-fly${u.lessons.length > 10 ? ' sb-wide' : ''}"><div class="sb-fhead"><b>Unit ${u.n}: ${esc(u.title)}</b>
       <a href="${esc(abs(u.url))}">Open the unit page →</a></div>${list}</div>`;
@@ -70,8 +70,14 @@
     li.classList.add('sb-active');
     // If the lessons would run off the right edge, show them on the left of the units instead.
     const drop = li.closest('.sb-drop'), fly = li.querySelector('.sb-fly');
+    // A long lesson list shows in two columns; if that doesn't fit on either side, use one column.
     drop.classList.remove('sb-flip');
-    if (!small() && fly && drop.getBoundingClientRect().right + fly.offsetWidth > innerWidth) drop.classList.add('sb-flip');
+    if (!fly || small()) return;
+    fly.classList.remove('sb-one');
+    const r = drop.getBoundingClientRect();
+    const fits = () => r.right + fly.offsetWidth <= innerWidth || r.left - fly.offsetWidth >= 0;
+    if (!fits() && fly.classList.contains('sb-wide')) fly.classList.add('sb-one');
+    if (r.right + fly.offsetWidth > innerWidth) drop.classList.add('sb-flip');
   }
 
   tops.forEach(li => {
