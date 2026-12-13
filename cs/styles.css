@@ -105,7 +105,8 @@ ul.finish li::before{content:"☐";position:absolute;left:4px;color:var(--main);
 
 footer{max-width:960px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:14px}
 @media (max-width:560px){.step{gap:10px}.num{flex-basis:32px;height:32px;font-size:15px}.card{padding:16px}}
-.study .big{font-family:Lexend,Arial;font-weight:700;font-size:19px;color:var(--main);margin-top:4px}
+.study .big,.card p.big{font-family:Lexend,Arial;font-weight:700;font-size:19px;color:var(--main);margin-top:4px}
+ol.steps{padding-left:22px}ol.steps li{margin:7px 0}
 .study h3{margin-top:0}
 .words{table-layout:fixed}
 .words th:nth-child(1){width:22%}

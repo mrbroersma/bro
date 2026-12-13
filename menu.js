@@ -453,73 +453,73 @@ window.MENU = {
     {
      "n": 1,
      "title": "Your First Program",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u1/l1"
     },
     {
      "n": 2,
      "title": "Light Up the Grid",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u1/l2"
     },
     {
      "n": 3,
      "title": "Press a Button",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u1/l3"
     },
     {
      "n": 4,
      "title": "Remember a Number",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u1/l4"
     },
     {
      "n": 5,
      "title": "What Can It Sense?",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u1/l5"
     },
     {
      "n": 6,
      "title": "Watch the Numbers",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u1/l6"
     },
     {
      "n": 7,
      "title": "Can We Trust It?",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u1/l7"
     },
     {
      "n": 8,
      "title": "Calibrate It",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u1/l8"
     },
     {
      "n": 9,
      "title": "Project: Plan an Experiment",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u1/l9"
     },
     {
      "n": 10,
      "title": "Project: Build the Logger",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u1/l10"
     },
     {
      "n": 11,
      "title": "Project: Collect and Clean",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u1/l11"
     },
     {
      "n": 12,
      "title": "Project: What Our Data Shows",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u1/l12"
     }
    ]

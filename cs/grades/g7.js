@@ -6,6 +6,20 @@
 // Units 2–5 are DRAFT titles for the course map, not yet approved; change them when each unit overview is written.
 // Unit 5's tool (App Lab or other) is still open.
 
+// The micro:bit troubleshooting checklist (6-8.CD.2), shown on Lessons 1 and 10.
+const TROUBLESHOOT = {
+  "title": "micro:bit troubleshooting checklist",
+  "intro": "When your program doesn't show up on the micro:bit, try these steps in order. Stop when it works.",
+  "steps": [
+    "Is the USB cable pushed in at both ends? Does the small light on the back of the micro:bit come on?",
+    "Did you click Download, and does MakeCode say the micro:bit is connected? If not, connect it again.",
+    "If the download saved as a file instead, drag the .hex file onto the MICROBIT drive in the Files app.",
+    "Is it the right program? Check the project name in MakeCode.",
+    "Press the reset button on the back of the micro:bit.",
+    "Try another cable, then another micro:bit. If it still doesn't work, write down what you tried and ask your teacher."
+  ]
+};
+
 SITE.grades.push({
   n: 7,
   title: 'Grade 7 Computer Science',
@@ -22,18 +36,127 @@ SITE.grades.push({
       project: { key: 'g7-u1-project', title: 'Sensor Experiment', status: 'soon',
         text: 'Your team designs and runs an experiment with a micro:bit sensor: what to measure, how to make the readings accurate, and what your numbers can and can’t tell you.' },
       lessons: [
-        { n: 1, title: "Your First Program", key: 'g7-u1-l1', status: 'soon', q: "How does a tiny computer show us something?" },
-        { n: 2, title: "Light Up the Grid", key: 'g7-u1-l2', status: 'soon', q: "How does a micro:bit know which light to turn on?" },
-        { n: 3, title: "Press a Button", key: 'g7-u1-l3', status: 'soon', q: "How does a program know what you did?" },
-        { n: 4, title: "Remember a Number", key: 'g7-u1-l4', status: 'soon', q: "How can a program remember something?" },
-        { n: 5, title: "What Can It Sense?", key: 'g7-u1-l5', status: 'soon', q: "What can the micro:bit measure?" },
-        { n: 6, title: "Watch the Numbers", key: 'g7-u1-l6', status: 'soon', q: "How can we see a reading change over time?" },
-        { n: 7, title: "Can We Trust It?", key: 'g7-u1-l7', status: 'soon', q: "How do we know if a sensor's number is right?" },
-        { n: 8, title: "Calibrate It", key: 'g7-u1-l8', status: 'soon', q: "How can we fix a sensor that's a little off?" },
-        { n: 9, title: "Project: Plan an Experiment", key: 'g7-u1-l9', status: 'soon', q: "How do you ask a question a sensor can answer?" },
-        { n: 10, title: "Project: Build the Logger", key: 'g7-u1-l10', status: 'soon', q: "How can a micro:bit collect data on its own?" },
-        { n: 11, title: "Project: Collect and Clean", key: 'g7-u1-l11', status: 'soon', q: "How do you turn readings into data you can use?" },
-        { n: 12, title: "Project: What Our Data Shows", key: 'g7-u1-l12', status: 'soon', q: "What can our numbers tell us, and what can't they?" }
+        {
+          n: 1,
+          title: "Your First Program",
+          key: 'g7-u1-l1',
+          status: 'ready',
+          q: "How does a tiny computer show us something?",
+          about: ["Today you meet the micro:bit, a computer smaller than a credit card. You will write your first program in MakeCode, test it on the screen, then send it to a real micro:bit and watch it run.", "If it doesn't work the first time, that's normal. You'll learn a short checklist that fixes most problems."],
+          review: {"big": "A program is a list of instructions. You test it in the simulator, then download it to the real micro:bit.", "words": [["micro:bit", "A tiny computer with 25 lights, two buttons and sensors.", "The board your pair shares in class"], ["program", "A list of instructions a computer follows in order.", "show icon ♥, then show string \"Hi\""], ["simulator", "A pretend micro:bit on the screen for testing your code.", "The micro:bit picture on the left side of MakeCode"], ["download", "Copy your program from the computer onto the micro:bit.", "Click Download, and the heart shows on the real board"], ["troubleshoot", "Find and fix a problem one step at a time.", "Checking the cable before trying a new micro:bit"]]},
+          resources: [{"title": "MakeCode for micro:bit", "url": "https://makecode.microbit.org/", "text": "Where you build and test your micro:bit programs. Sign in with Clever."}],
+          checklist: TROUBLESHOOT
+        },
+        {
+          n: 2,
+          title: "Light Up the Grid",
+          key: 'g7-u1-l2',
+          status: 'ready',
+          q: "How does a micro:bit know which light to turn on?",
+          about: ["The micro:bit's lights are arranged in a 5 by 5 grid. Today you learn how to point to any one of those lights with two numbers, then turn lights on and off to draw your own picture."],
+          review: {"big": "Every LED has an address: (x, y). x counts across from 0, and y counts down from 0.", "words": [["LED", "A tiny light. The micro:bit has 25 of them.", "The center light of the grid"], ["coordinate", "A pair of numbers (x, y) that gives the position of one LED.", "(4, 0) is the top-right LED"], ["x", "How far across from the left side, starting at 0.", "x = 0 is the left column"], ["y", "How far down from the top, starting at 0.", "y = 4 is the bottom row"]]},
+          resources: [{"title": "MakeCode for micro:bit", "url": "https://makecode.microbit.org/", "text": "Where you build and test your micro:bit programs. Sign in with Clever."}]
+        },
+        {
+          n: 3,
+          title: "Press a Button",
+          key: 'g7-u1-l3',
+          status: 'ready',
+          q: "How does a program know what you did?",
+          about: ["A program can wait for you to do something, like press a button or shake the micro:bit, and then react. Today you build a program that does something different for button A, button B and a shake."],
+          review: {"big": "An event is something that happens. Code inside an event block runs every time that event happens.", "words": [["input", "Information that goes into a device.", "Pressing button A"], ["output", "What a device does or shows.", "A smiley face on the LEDs"], ["event", "Something that happens that a program can react to.", "on button A pressed"], ["button", "A part you press to give the micro:bit an input.", "Button B on the right side"]]},
+          resources: [{"title": "MakeCode for micro:bit", "url": "https://makecode.microbit.org/", "text": "Where you build and test your micro:bit programs. Sign in with Clever."}]
+        },
+        {
+          n: 4,
+          title: "Remember a Number",
+          key: 'g7-u1-l4',
+          status: 'ready',
+          q: "How can a program remember something?",
+          about: ["Programs need to remember things, like a score or how many times a button was pressed. Today you make a counter that goes up each time you press a button, and use an if block to start it over. This lesson ends with Quiz 1."],
+          review: {"big": "A variable is a named box that holds a value. The program can change the value and check it.", "words": [["variable", "A named place where a program keeps a value.", "A variable called count"], ["value", "What is stored in a variable right now.", "count is 3"], ["counter", "A variable that goes up by 1 each time something happens.", "change count by 1"], ["if", "A block that runs code only when something is true.", "if count = 10, set count to 0"]]},
+          resources: [{"title": "MakeCode for micro:bit", "url": "https://makecode.microbit.org/", "text": "Where you build and test your micro:bit programs. Sign in with Clever."}]
+        },
+        {
+          n: 5,
+          title: "What Can It Sense?",
+          key: 'g7-u1-l5',
+          status: 'ready',
+          q: "What can the micro:bit measure?",
+          about: ["The micro:bit has sensors that measure the world around it: how bright it is, how warm it is and how loud it is. Today you show each reading on the LEDs and change the room to see the numbers move."],
+          review: {"big": "A sensor turns something in the real world into a number the program can use.", "words": [["sensor", "A part that measures something in the real world.", "The light sensor"], ["reading", "One number a sensor gives at one moment.", "Light level 120"], ["range", "The lowest to the highest number a sensor can give.", "Light level goes from 0 to 255"], ["unit", "What the number measures in.", "°C for temperature"]]},
+          resources: [{"title": "MakeCode for micro:bit", "url": "https://makecode.microbit.org/", "text": "Where you build and test your micro:bit programs. Sign in with Clever."}]
+        },
+        {
+          n: 6,
+          title: "Watch the Numbers",
+          key: 'g7-u1-l6',
+          status: 'ready',
+          q: "How can we see a reading change over time?",
+          about: ["One reading tells you about one moment. Many readings in a row show how something changes. Today you send readings to a live graph in MakeCode and take a reading every second."],
+          review: {"big": "Taking readings at a steady interval turns single numbers into data you can graph.", "words": [["data", "A set of readings you can study.", "60 light readings, one per second"], ["graph", "A picture of data that shows how it changes.", "A line that drops when you cover the sensor"], ["sample", "One reading taken as part of a set.", "The reading at 10 seconds"], ["interval", "The time between readings.", "pause 1000 ms is a 1-second interval"]]},
+          resources: [{"title": "MakeCode for micro:bit", "url": "https://makecode.microbit.org/", "text": "Where you build and test your micro:bit programs. Sign in with Clever."}]
+        },
+        {
+          n: 7,
+          title: "Can We Trust It?",
+          key: 'g7-u1-l7',
+          status: 'ready',
+          q: "How do we know if a sensor's number is right?",
+          about: ["How do you know a sensor's number is right? Today you compare the micro:bit's temperature with a real thermometer and with other micro:bits. You will find out why the micro:bit usually reads a little warm."],
+          review: {"big": "A reading is only useful if you know how close it is to the true value.", "words": [["accurate", "Close to the true value.", "The micro:bit says 22 °C and the thermometer says 22 °C"], ["error", "How far a reading is from the true value.", "Reads 25 °C but the room is 22 °C: an error of 3"], ["reference", "A tool you trust to give the true value.", "The classroom thermometer"], ["compare", "Look at two things to find how they are alike or different.", "Two micro:bits side by side"]]},
+          resources: [{"title": "MakeCode for micro:bit", "url": "https://makecode.microbit.org/", "text": "Where you build and test your micro:bit programs. Sign in with Clever."}]
+        },
+        {
+          n: 8,
+          title: "Calibrate It",
+          key: 'g7-u1-l8',
+          status: 'ready',
+          q: "How can we fix a sensor that's a little off?",
+          about: ["If your micro:bit always reads 3 degrees too warm, you can fix that in code. Today you find how far off your micro:bit is and subtract that amount, then test it before and after. This lesson ends with Quiz 2."],
+          review: {"big": "To calibrate a sensor, find its offset and correct for it in code.", "words": [["calibrate", "Adjust a sensor so its readings are more accurate.", "Subtract 3 from every temperature reading"], ["offset", "How much a sensor is off, every time.", "An offset of 3 °C"], ["before and after", "Testing the same thing before and after a change.", "Error was 3, now it's 0"], ["test", "Try something to see if it works the way you expect.", "Compare the calibrated reading to the thermometer"]]},
+          resources: [{"title": "MakeCode for micro:bit", "url": "https://makecode.microbit.org/", "text": "Where you build and test your micro:bit programs. Sign in with Clever."}]
+        },
+        {
+          n: 9,
+          title: "Project: Plan an Experiment",
+          key: 'g7-u1-l9',
+          status: 'ready',
+          q: "How do you ask a question a sensor can answer?",
+          about: ["Now your team becomes scientists. You will choose a question about our school that a micro:bit can measure, like which room is warmest, and plan how to measure it fairly. You will also draw a flowchart of the program you'll build."],
+          review: {"big": "A good experiment asks a question you can measure and changes only one thing at a time.", "words": [["experiment", "A planned test to answer a question.", "Measuring the light in four classrooms"], ["fair test", "A test where you change only one thing and keep everything else the same.", "Measure every room at the same time of day"], ["prediction", "What you think will happen, and why.", "The gym will be the loudest"], ["flowchart", "A drawing that shows the steps of a program in order.", "Start → take reading → save it → wait → repeat"]]},
+          resources: [{"title": "MakeCode for micro:bit", "url": "https://makecode.microbit.org/", "text": "Where you build and test your micro:bit programs. Sign in with Clever."}]
+        },
+        {
+          n: 10,
+          title: "Project: Build the Logger",
+          key: 'g7-u1-l10',
+          status: 'ready',
+          q: "How can a micro:bit collect data on its own?",
+          about: ["A data logger lets the micro:bit save readings by itself, even when it isn't plugged in. Today you add logging to your program, start and stop it with the buttons, and test it for two minutes to make sure the data really saved."],
+          review: {"big": "A data logger saves readings with the time they were taken, so you can study them later.", "words": [["data logger", "A program that saves readings on the device.", "The micro:bit saves light readings while it sits in the hallway"], ["log", "To save a reading in a list.", "log data: temperature"], ["timestamp", "The time a reading was taken.", "Reading 21 °C at 00:30"], ["interval", "The time between readings.", "Log once every 10 seconds"]]},
+          resources: [{"title": "MakeCode for micro:bit", "url": "https://makecode.microbit.org/", "text": "Where you build and test your micro:bit programs. Sign in with Clever."}],
+          checklist: TROUBLESHOOT
+        },
+        {
+          n: 11,
+          title: "Project: Collect and Clean",
+          key: 'g7-u1-l11',
+          status: 'ready',
+          q: "How do you turn readings into data you can use?",
+          about: ["Today your team collects real data around the school. Then you open it in Google Sheets, remove readings that are clearly wrong, and make a chart. Every team adds its data to one shared class sheet."],
+          review: {"big": "Clean data is data with the clearly wrong readings removed, so the chart shows what really happened.", "words": [["outlier", "A reading that is far away from all the others.", "One reading of 80 °C in a list of 20s"], ["clean data", "Data with mistakes and clearly wrong readings removed.", "Deleting the reading taken while the micro:bit was in a hand"], ["chart", "A picture of data in Sheets, like a line or bar chart.", "A bar chart of each room's average temperature"], ["column", "A list of values going down in a spreadsheet.", "Column B holds every temperature reading"]]},
+          resources: [{"title": "Google Sheets", "url": "https://sheets.google.com/", "text": "Where your team cleans and charts its data."}]
+        },
+        {
+          n: 12,
+          title: "Project: What Our Data Shows",
+          key: 'g7-u1-l12',
+          status: 'ready',
+          q: "What can our numbers tell us, and what can't they?",
+          about: ["Your team shares what you found: your question, your chart and the answer your data gives. You will explain how you made your readings accurate, and name one thing your data can't prove."],
+          review: {"big": "Good scientists say what their data shows, and also what it doesn't show.", "words": [["result", "What your experiment found.", "Room 104 was 2 °C warmer than the gym"], ["evidence", "Data that supports an answer.", "The chart of each room's readings"], ["limitation", "Something your data can't tell you.", "We only measured on one day"], ["reflection", "Thinking about what went well and what you would change.", "Next time we would measure in the morning too"]]}
+        }
       ]
     },
     {

@@ -210,6 +210,15 @@
       ${!open ? `<div class="note">You can look through this lesson any time. Your guide opens when your teacher starts the lesson in class.</div>` : ''}
       ${l.status === 'teacher' ? `<div class="note">Your teacher runs today’s lesson. Open your guide and follow along.</div>` : ''}
 
+      ${l.about ? `<div class="card step"><div class="num">${step++}</div><div>
+        <h3>What this lesson is about</h3>${l.about.map(t => `<p>${esc(t)}</p>`).join('')}
+        ${l.review && l.review.big ? `<p class="big">${esc(l.review.big)}</p>` : ''}</div></div>` : ''}
+
+      ${l.about && l.review && (l.review.words || []).length ? `<div class="card step"><div class="num">${step++}</div><div>
+        <h3>Key words</h3>
+        <table class="words"><tr><th>Word</th><th>What it means</th><th>Example</th></tr>
+        ${l.review.words.map(([w, m, e]) => `<tr><td><b>${esc(w)}</b></td><td>${esc(m)}</td><td>${esc(e)}</td></tr>`).join('')}</table></div></div>` : ''}
+
       <div class="card step"><div class="num">${step++}</div><div>
         <h3>Sit with your partner and open your guide</h3>
         <p>Each person clicks the button. It makes <b>your own copy</b>, already shared with your teacher. Click it again any time to get back to the same copy.</p>
@@ -225,6 +234,10 @@
         <ul class="resources">${l.resources.filter(r => r.url).map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)} ↗</a>${r.text ? `<span class="small">${esc(r.text)}</span>` : ''}</li>`).join('')}</ul>
       </div></div>` : ''}
 
+      ${l.checklist ? `<div class="card step"><div class="num">${step++}</div><div>
+        <h3>${esc(l.checklist.title)}</h3>${l.checklist.intro ? `<p>${esc(l.checklist.intro)}</p>` : ''}
+        <ol class="steps">${l.checklist.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></div>` : ''}
+
       ${l.extra && typeof EXTRAS === 'object' && EXTRAS[l.extra] ? `<div class="card step"><div class="num">${step++}</div><div>${EXTRAS[l.extra].html()}</div></div>` : ''}
 
       ${checks && open ? `<div class="card step"><div class="num">${step++}</div><div>
@@ -236,7 +249,7 @@
         <h3>Before you finish</h3><ul class="finish">${l.finish.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
         <p class="small">Your guide saves by itself. There is nothing to turn in.</p></div></div>` : ''}
 
-      ${l.review ? `<details class="study"><summary>📖 Study guide for this lesson</summary>
+      ${l.review && !l.about ? `<details class="study"><summary>📖 Study guide for this lesson</summary>
         <div class="body">${studyGuide(l.review)}
         <p class="small"><a href="${base}/study">See the whole Unit ${u.n} study guide →</a></p></div></details>` : ''}
 
