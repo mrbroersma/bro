@@ -13,7 +13,9 @@
   const preview = () => store.get('csPreview') === '1';
 
   // Breadcrumbs: each part is [short label, long label (hidden on small screens), link]. The last part is the current page.
+  // On bro.dmcsemail.org the toolbar replaces the breadcrumb bar, so this does nothing unless a page has #crumbs.
   function crumbs(parts) {
+    if (!document.getElementById('crumbs')) return;
     const all = [['CS', '', '#/']].concat(parts);
     document.getElementById('crumbs').innerHTML = all.map((p, i) => {
       const label = esc(p[0]) + (p[1] ? `<span class="long">: ${esc(p[1])}</span>` : '');

@@ -7,7 +7,7 @@ a{color:var(--main)}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--school);padding:8px 12px;border-radius:8px;z-index:10}
 .skip:focus{left:8px}
 
-/* On bro.dmcsemail.org the site header and toolbar (shared/site.css) sit above this; this bar only holds the breadcrumbs, in the unit's colors. */
+/* Breadcrumb bar: no longer on the page (the site toolbar replaced it); kept in case it comes back. */
 header.top{background:var(--light);color:var(--dark);border-bottom:1px solid var(--line)}
 header.top .in{max-width:960px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:18px;min-height:44px}
 header.top .logo{display:block;flex:0 0 auto}
