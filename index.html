@@ -6,8 +6,10 @@
 <title>Mr. Broersma · DeMotte Christian Schools</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="/shared/site.css">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
+  /* The header and toolbar come from shared/site.css and shared/site.js. */
   /* School colors, from the logo: blue #034BB7, black and white. */
   :root{--blue:#034BB7;--navy:#021F55;--deep:#011238;--black:#0d0d0f;--light:#E6EEF9;--ink:#1d2330;--muted:#5d6475;--line:#dfe2ea;--bg:#f4f6fa}
   *{box-sizing:border-box}
@@ -15,66 +17,6 @@
   a{color:var(--blue)}
   h1,h2,h3{font-family:Lexend,Arial,sans-serif;line-height:1.2;margin:0}
   .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-
-  /* ---------- Header ---------- */
-  header.brand{position:relative;overflow:hidden;color:#fff;
-    background:
-      radial-gradient(ellipse at 85% 30%,rgba(255,255,255,.14),transparent 55%),
-      repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px),
-      linear-gradient(120deg,var(--deep) 0%,var(--navy) 40%,var(--blue) 100%)}
-  header.brand::after{ /* big faint cross, echoing the shield */
-    content:"";position:absolute;right:6%;top:50%;width:150px;height:200px;transform:translateY(-50%);opacity:.08;
-    background:linear-gradient(#fff,#fff) center 30%/150px 34px no-repeat,linear-gradient(#fff,#fff) center/34px 200px no-repeat}
-  header.brand .wrap{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-top:34px;padding-bottom:34px;min-height:200px}
-  header.brand .logo{width:min(420px,100%);height:auto;display:block}
-  header.brand .who{border-left:3px solid rgba(255,255,255,.55);padding-left:24px}
-  header.brand .who .name{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(34px,5vw,50px);letter-spacing:.04em;line-height:1}
-  header.brand .who .what{margin-top:8px;font-family:Lexend,Arial,sans-serif;font-size:14px;letter-spacing:.18em;text-transform:uppercase;opacity:.9}
-  .stripe{height:6px;background:var(--black);border-top:2px solid #fff}
-
-  /* ---------- Toolbar ---------- */
-  nav.bar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 10px rgba(2,31,85,.08)}
-  nav.bar .wrap{display:flex;align-items:stretch}
-  .menu-toggle{display:none}
-  ul.top{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
-  ul.top>li{position:relative}
-  ul.top>li>a{display:flex;align-items:center;gap:6px;height:56px;padding:0 16px;text-decoration:none;color:var(--navy);
-    font-family:Lexend,Arial,sans-serif;font-weight:600;font-size:15.5px;border-bottom:4px solid transparent;white-space:nowrap}
-  ul.top>li>a .caret{font-size:11px;opacity:.6;transition:transform .15s}
-  ul.top>li.open>a{color:var(--blue);border-bottom-color:var(--blue);background:var(--light)}
-  ul.top>li.open>a .caret{transform:rotate(180deg)}
-  ul.top>li+li>a::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:1px;background:var(--line)}
-
-  /* Units drop down */
-  .drop{display:none;position:absolute;left:0;top:100%;width:330px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);
-    border-radius:0 0 12px 12px;box-shadow:0 14px 30px rgba(2,31,85,.18);padding:8px}
-  li.open>.drop{display:block;animation:down .16s ease}
-  @keyframes down{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-  .drop .head{font-family:Lexend,Arial,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:6px 10px 8px}
-  ul.units,ul.lessons{list-style:none;margin:0;padding:0}
-  ul.units>li{position:static}
-  ul.units>li>a,.drop .plain{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.3}
-  ul.units>li>a .n{flex:0 0 30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Lexend,Arial,sans-serif;font-weight:700;font-size:14px;background:var(--c,var(--blue))}
-  ul.units>li>a .t{flex:1}
-  ul.units>li>a .arrow{opacity:.45;font-size:13px}
-  ul.units>li.active>a,.drop .plain:hover{background:var(--light)}
-  ul.units>li.active>a .arrow{opacity:1;color:var(--blue)}
-  .soon{padding:14px 10px;color:var(--muted);font-size:15px}
-
-  /* Lessons fly out beside the units */
-  .fly{display:none;position:absolute;top:-4px;left:100%;width:340px;max-height:min(72vh,600px);overflow:auto;background:#fff;
-    border:1px solid var(--line);border-top:4px solid var(--c,var(--blue));border-radius:0 12px 12px 12px;box-shadow:0 14px 30px rgba(2,31,85,.18);padding:8px}
-  .fly.wide{width:600px}
-  .fly.wide ul.lessons{columns:2;column-gap:8px}
-  li.active>.fly{display:block}
-  .drop.flip .fly{left:auto;right:100%;border-radius:12px 0 12px 12px}
-  .fly .fhead{padding:6px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
-  .fly .fhead b{display:block;font-family:Lexend,Arial,sans-serif;color:var(--navy);font-size:15px}
-  .fly .fhead a{font-size:13px;font-weight:600;text-decoration:none}
-  ul.lessons li{break-inside:avoid}
-  ul.lessons a{display:flex;gap:10px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.3}
-  ul.lessons a:hover,ul.lessons a:focus-visible{background:var(--light);color:var(--blue)}
-  ul.lessons .ln{flex:0 0 22px;color:var(--c,var(--blue));font-weight:700;font-family:Lexend,Arial,sans-serif}
 
   /* ---------- About me ---------- */
   main{padding-top:44px;padding-bottom:70px}
@@ -101,42 +43,20 @@
 
   /* ---------- Small screens: the toolbar becomes a menu that opens downward ---------- */
   @media (max-width:860px){
-    header.brand .wrap{justify-content:center;text-align:center;min-height:0}
-    header.brand .who{border-left:0;padding-left:0}
-    header.brand::after{display:none}
-    nav.bar .wrap{display:block;padding:0}
-    .menu-toggle{display:flex;align-items:center;gap:10px;width:100%;height:54px;padding:0 20px;border:0;background:#fff;font:600 16px Lexend,Arial,sans-serif;color:var(--navy);cursor:pointer}
-    ul.top{display:none;flex-direction:column;border-top:1px solid var(--line);max-height:75vh;overflow:auto}
-    nav.bar.show ul.top{display:flex}
-    ul.top>li>a{height:50px;border-bottom:1px solid var(--line)}
-    ul.top>li+li>a::before{display:none}
-    .drop,.fly,.drop.flip .fly{position:static;width:auto;max-height:none;box-shadow:none;border-radius:0;border-left:0;border-right:0}
-    .fly.wide ul.lessons{columns:1}
     .about{grid-template-columns:1fr}
     .photo{position:static;max-width:320px;margin:0 auto}
   }
 </style>
 </head>
 <body>
+<script src="/menu.js"></script>
+<script src="/shared/site.js" data-header="full" data-here="about"></script>
 
-<header class="brand"><div class="wrap">
-  <img class="logo" src="img/logo-horizontal-white.png" alt="DeMotte Christian Schools">
-  <div class="who">
-    <div class="name">Mr. Broersma</div>
-    <div class="what">Science · Computer Science</div>
-  </div>
-</div></header>
-<div class="stripe"></div>
-
-<nav class="bar" aria-label="Classes"><div class="wrap">
-  <button class="menu-toggle" aria-expanded="false">☰ Menu</button>
-  <ul class="top" id="top"></ul>
-</div></nav>
 
 <main class="wrap">
   <div class="about">
     <div class="photo">
-      <img src="img/me-and-wife.jpg" alt="Mr. Broersma and his wife, Jennifer">
+      <img src="/img/me-and-wife.jpg" alt="Mr. Broersma and his wife, Jennifer">
     </div>
 
     <div class="bio">
@@ -166,10 +86,10 @@
         <p>My wife, Jennifer, and I have been married for 18 years. We have three kids: two in middle school and one in 1st grade. We also have a dog named Bruno.</p>
         <p>In my free time I like coding and learning more about computers.</p>
         <div class="gallery">
-          <img src="img/family-2.jpg" alt="Our family out for lunch">
-          <img src="img/family-1.jpg" alt="The kids on a turtle sculpture at the park" style="object-position:50% 47%">
-          <img src="img/family-3.jpg" alt="Mr. Broersma and his daughter at the park">
-          <img src="img/bruno-ears.jpg" alt="Bruno wearing fuzzy ears">
+          <img src="/img/family-2.jpg" alt="Our family out for lunch">
+          <img src="/img/family-1.jpg" alt="The kids on a turtle sculpture at the park" style="object-position:50% 47%">
+          <img src="/img/family-3.jpg" alt="Mr. Broersma and his daughter at the park">
+          <img src="/img/bruno-ears.jpg" alt="Bruno wearing fuzzy ears">
         </div>
       </section>
 
@@ -192,79 +112,6 @@
 
 <footer><div class="wrap"><span>Mr. Broersma · DeMotte Christian Schools</span><span>bro.dmcsemail.org</span></div></footer>
 
-<script src="menu.js"></script>
-<script>
-(function () {
-  // The toolbar, in order. Each course's units and lessons come from menu.js (built from the class sites).
-  const COURSES = [
-    { label: 'About Me', about: true },
-    { label: '8th Grade Science', key: 'sci8', home: 'https://science.dmcsemail.org/' },
-    { label: '6th Grade CS', key: 'cs6', home: 'https://cs.dmcsemail.org/#/g6' },
-    { label: '7th Grade CS', key: 'cs7', home: 'https://cs.dmcsemail.org/' },
-    { label: '8th Grade CS', key: 'cs8', home: 'https://cs.dmcsemail.org/#/g8' },
-    { label: 'CFDA', key: 'cfda', home: 'https://cfda.dmcsemail.org/' }
-  ];
-  const ABOUT = [['teach', 'Where I teach'], ['background', 'My background'], ['family', 'Family and life outside school'], ['faith', 'My favorite verse'], ['contact', 'Contact']];
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  function lessonsPanel(u) {
-    const list = u.lessons.length
-      ? `<ul class="lessons">${u.lessons.map(l => `<li><a href="${esc(l.url)}"><span class="ln">${l.n}</span><span>${esc(l.title)}</span></a></li>`).join('')}</ul>`
-      : '<div class="soon">Lessons coming soon.</div>';
-    return `<div class="fly${u.lessons.length > 10 ? ' wide' : ''}"><div class="fhead"><b>Unit ${u.n}: ${esc(u.title)}</b>
-      <a href="${esc(u.url)}">Open the unit page →</a></div>${list}</div>`;
-  }
-  function dropFor(c) {
-    if (c.about) return `<div class="drop"><div class="head">About me</div>${ABOUT.map(([id, t]) => `<a class="plain" href="#${id}">${t}</a>`).join('')}</div>`;
-    const units = (window.MENU || {})[c.key] || [];
-    if (!units.length) return `<div class="drop"><div class="head">${esc(c.label)}</div><div class="soon">Units coming soon.</div></div>`;
-    return `<div class="drop"><div class="head">${esc(c.label)} · Units</div><ul class="units">${units.map(u =>
-      `<li style="--c:${esc(u.color || '#034BB7')}"><a href="${esc(u.url)}"><span class="n">${u.n}</span><span class="t">${esc(u.title)}</span><span class="arrow">▸</span></a>${lessonsPanel(u)}</li>`).join('')}</ul></div>`;
-  }
-  const top = document.getElementById('top');
-  top.innerHTML = COURSES.map(c => `<li><a href="${c.about ? '#teach' : esc(c.home)}">${esc(c.label)} <span class="caret">▾</span></a>${dropFor(c)}</li>`).join('');
-
-  const nav = document.querySelector('nav.bar');
-  const small = () => matchMedia('(max-width:860px)').matches;
-  const tops = [...top.children];
-  let closeTimer, unitTimer;
-
-  function openTop(li) {
-    tops.forEach(x => { if (x !== li) { x.classList.remove('open'); x.querySelectorAll('.active').forEach(a => a.classList.remove('active')); } });
-    li.classList.add('open');
-    // If the lessons would run off the right edge, show them on the left of the units instead.
-    const drop = li.querySelector('.drop');
-    drop.classList.remove('flip');
-    if (!small()) { const r = drop.getBoundingClientRect(); if (r.right + 600 > innerWidth) drop.classList.add('flip'); }
-  }
-  function closeAll() { tops.forEach(x => { x.classList.remove('open'); x.querySelectorAll('.active').forEach(a => a.classList.remove('active')); }); }
-  function setUnit(li) { li.parentNode.querySelectorAll(':scope>li.active').forEach(x => x !== li && x.classList.remove('active')); li.classList.add('active'); }
-
-  tops.forEach(li => {
-    // Mouse: hover opens; a short delay before closing so the menu doesn't vanish on a small slip.
-    li.addEventListener('mouseenter', () => { if (small()) return; clearTimeout(closeTimer); openTop(li); });
-    li.addEventListener('mouseleave', () => { if (small()) return; closeTimer = setTimeout(closeAll, 300); });
-    // Touch or small screens: the first tap opens the menu, the second follows the link.
-    li.firstElementChild.addEventListener('click', e => {
-      if (!li.classList.contains('open')) { e.preventDefault(); openTop(li); }
-      else if (small()) { e.preventDefault(); li.classList.remove('open'); }
-    });
-    li.querySelectorAll('ul.units>li').forEach(u => {
-      // Hovering a unit shows its lessons. A small delay lets the mouse cross other units on the way to the lessons.
-      u.addEventListener('mouseenter', () => { if (small()) return; clearTimeout(unitTimer);
-        const has = u.parentNode.querySelector(':scope>li.active'); if (!has) setUnit(u); else unitTimer = setTimeout(() => setUnit(u), 140); });
-      u.addEventListener('mouseleave', () => clearTimeout(unitTimer));
-      u.firstElementChild.addEventListener('click', e => { if (!u.classList.contains('active')) { e.preventDefault(); setUnit(u); } });
-      u.addEventListener('focusin', () => setUnit(u));
-    });
-    li.addEventListener('focusin', () => { if (!li.classList.contains('open')) openTop(li); });
-  });
-  top.querySelectorAll('.drop a.plain').forEach(a => a.addEventListener('click', () => { closeAll(); nav.classList.remove('show'); }));
-  document.addEventListener('click', e => { if (!nav.contains(e.target)) closeAll(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); document.activeElement.blur(); } });
-  const toggle = nav.querySelector('.menu-toggle');
-  toggle.addEventListener('click', () => { const on = nav.classList.toggle('show'); toggle.setAttribute('aria-expanded', on); if (!on) closeAll(); });
-})();
-</script>
 </body>
 </html>

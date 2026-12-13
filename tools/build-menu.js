@@ -1,4 +1,5 @@
 // Rebuilds menu.js (the toolbar's units and lessons) from the three class sites in Websites/old-sites.
+// CS comes from this repo's cs/ folder; CFDA and Science still come from the old sites.
 // Run from this repo: node tools/build-menu.js ../../old-sites menu.js
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const B=process.argv[2];
@@ -6,9 +7,10 @@ function run(files,ctx){vm.createContext(ctx);for(const f of files)vm.runInConte
 const stub={localStorage:{getItem(){return null},setItem(){},removeItem(){}},location:{search:'',hash:'',pathname:'/'},history:{replaceState(){}},document:{addEventListener(){}},URLSearchParams};
 const out={};
 // CS
-let c=run([B+'/cs_website/General/website/course.js',B+'/cs_website/General/website/grades/g6.js',B+'/cs_website/General/website/grades/g8.js'].map(String),{...stub,window:{}});
+const CS=path.join(__dirname,'..','cs');const csFiles=[...fs.readFileSync(CS+'/index.html','utf8').matchAll(/src="((?:course|grades\/[^"]+)\.js)"/g)].map(m=>CS+'/'+m[1]);
+let c=run(csFiles,{...stub,window:{}});
 vm.runInContext('this.__S=SITE;this.__T=THEMES',c);
-for(const g of c.__S.grades){out['cs'+g.n]=g.units.map(u=>({n:u.n,title:u.title,color:(c.__T[u.theme]||{}).main,url:`https://cs.dmcsemail.org/#/g${g.n}/u${u.n}`,lessons:(u.lessons||[]).map(l=>({n:l.n,title:l.title,url:`https://cs.dmcsemail.org/#/g${g.n}/u${u.n}/l${l.n}`}))}));}
+for(const g of c.__S.grades){out['cs'+g.n]=g.units.map(u=>({n:u.n,title:u.title,color:(c.__T[u.theme]||{}).main,url:`/cs/#/g${g.n}/u${u.n}`,lessons:(u.lessons||[]).map(l=>({n:l.n,title:l.title,url:`/cs/#/g${g.n}/u${u.n}/l${l.n}`}))}));}
 // CFDA
 const cf=B+'/cfda_website/cfda/';const html=fs.readFileSync(cf+'index.html','utf8');
 const files=[cf+'course.js',...[...html.matchAll(/src="(units\/[^"]+)"/g)].map(m=>cf+m[1])];

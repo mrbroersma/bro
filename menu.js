@@ -4,44 +4,44 @@ window.MENU = {
    "n": 1,
    "title": "Digital Launch",
    "color": "#1F5FA8",
-   "url": "https://cs.dmcsemail.org/#/g6/u1",
+   "url": "/cs/#/g6/u1",
    "lessons": []
   },
   {
    "n": 2,
    "title": "Algorithms and Flowcharts",
    "color": "#2E7D32",
-   "url": "https://cs.dmcsemail.org/#/g6/u2",
+   "url": "/cs/#/g6/u2",
    "lessons": [
     {
      "n": 1,
      "title": "Program Your Partner",
-     "url": "https://cs.dmcsemail.org/#/g6/u2/l1"
+     "url": "/cs/#/g6/u2/l1"
     },
     {
      "n": 2,
      "title": "Draw the Decision",
-     "url": "https://cs.dmcsemail.org/#/g6/u2/l2"
+     "url": "/cs/#/g6/u2/l2"
     },
     {
      "n": 3,
      "title": "Break It Down",
-     "url": "https://cs.dmcsemail.org/#/g6/u2/l3"
+     "url": "/cs/#/g6/u2/l3"
     },
     {
      "n": 4,
      "title": "Say It Again",
-     "url": "https://cs.dmcsemail.org/#/g6/u2/l4"
+     "url": "/cs/#/g6/u2/l4"
     },
     {
      "n": 5,
      "title": "Plan Like a Programmer",
-     "url": "https://cs.dmcsemail.org/#/g6/u2/l5"
+     "url": "/cs/#/g6/u2/l5"
     },
     {
      "n": 6,
      "title": "More Than One Choice",
-     "url": "https://cs.dmcsemail.org/#/g6/u2/l6"
+     "url": "/cs/#/g6/u2/l6"
     }
    ]
   },
@@ -49,21 +49,21 @@ window.MENU = {
    "n": 3,
    "title": "Coding Stories in Scratch",
    "color": "#B5520F",
-   "url": "https://cs.dmcsemail.org/#/g6/u3",
+   "url": "/cs/#/g6/u3",
    "lessons": []
   },
   {
    "n": 4,
    "title": "Pixels, Color and Binary",
    "color": "#5B3FA0",
-   "url": "https://cs.dmcsemail.org/#/g6/u4",
+   "url": "/cs/#/g6/u4",
    "lessons": []
   },
   {
    "n": 5,
    "title": "Game Design in MakeCode Arcade",
    "color": "#B42B2B",
-   "url": "https://cs.dmcsemail.org/#/g6/u5",
+   "url": "/cs/#/g6/u5",
    "lessons": []
   }
  ],
@@ -72,77 +72,77 @@ window.MENU = {
    "n": 1,
    "title": "Code Studio",
    "color": "#1F5FA8",
-   "url": "https://cs.dmcsemail.org/#/g8/u1",
+   "url": "/cs/#/g8/u1",
    "lessons": [
     {
      "n": 1,
      "title": "Hello, micro:bit",
-     "url": "https://cs.dmcsemail.org/#/g8/u1/l1"
+     "url": "/cs/#/g8/u1/l1"
     },
     {
      "n": 2,
      "title": "Loops Inside Loops",
-     "url": "https://cs.dmcsemail.org/#/g8/u1/l2"
+     "url": "/cs/#/g8/u1/l2"
     },
     {
      "n": 3,
      "title": "Two Conditions at Once",
-     "url": "https://cs.dmcsemail.org/#/g8/u1/l3"
+     "url": "/cs/#/g8/u1/l3"
     },
     {
      "n": 4,
      "title": "Make It Move",
-     "url": "https://cs.dmcsemail.org/#/g8/u1/l4"
+     "url": "/cs/#/g8/u1/l4"
     },
     {
      "n": 5,
      "title": "Buttons and Choices",
-     "url": "https://cs.dmcsemail.org/#/g8/u1/l5"
+     "url": "/cs/#/g8/u1/l5"
     },
     {
      "n": 6,
      "title": "Find the Bug",
-     "url": "https://cs.dmcsemail.org/#/g8/u1/l6"
+     "url": "/cs/#/g8/u1/l6"
     },
     {
      "n": 7,
      "title": "Write It Once",
-     "url": "https://cs.dmcsemail.org/#/g8/u1/l7"
+     "url": "/cs/#/g8/u1/l7"
     },
     {
      "n": 8,
      "title": "Functions That Take Input",
-     "url": "https://cs.dmcsemail.org/#/g8/u1/l8"
+     "url": "/cs/#/g8/u1/l8"
     },
     {
      "n": 9,
      "title": "Plan the Library",
-     "url": "https://cs.dmcsemail.org/#/g8/u1/l9"
+     "url": "/cs/#/g8/u1/l9"
     },
     {
      "n": 10,
      "title": "Build the Library",
-     "url": "https://cs.dmcsemail.org/#/g8/u1/l10"
+     "url": "/cs/#/g8/u1/l10"
     },
     {
      "n": 11,
      "title": "Test the Library",
-     "url": "https://cs.dmcsemail.org/#/g8/u1/l11"
+     "url": "/cs/#/g8/u1/l11"
     },
     {
      "n": 12,
      "title": "Swap and Credit",
-     "url": "https://cs.dmcsemail.org/#/g8/u1/l12"
+     "url": "/cs/#/g8/u1/l12"
     },
     {
      "n": 13,
      "title": "Same Program, Typed Code",
-     "url": "https://cs.dmcsemail.org/#/g8/u1/l13"
+     "url": "/cs/#/g8/u1/l13"
     },
     {
      "n": 14,
      "title": "Library Showcase",
-     "url": "https://cs.dmcsemail.org/#/g8/u1/l14"
+     "url": "/cs/#/g8/u1/l14"
     }
    ]
   },
@@ -150,21 +150,21 @@ window.MENU = {
    "n": 2,
    "title": "Machines That Learn",
    "color": "#5B3FA0",
-   "url": "https://cs.dmcsemail.org/#/g8/u2",
+   "url": "/cs/#/g8/u2",
    "lessons": []
   },
   {
    "n": 3,
    "title": "Apps with Devices",
    "color": "#13807A",
-   "url": "https://cs.dmcsemail.org/#/g8/u3",
+   "url": "/cs/#/g8/u3",
    "lessons": []
   },
   {
    "n": 4,
    "title": "Capstone: Smart School Device",
    "color": "#B5520F",
-   "url": "https://cs.dmcsemail.org/#/g8/u4",
+   "url": "/cs/#/g8/u4",
    "lessons": []
   }
  ],

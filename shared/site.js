@@ -1,0 +1,109 @@
+// The header and toolbar on every page of bro.dmcsemail.org.
+// Add to a page, before its own scripts:
+//   <link rel="stylesheet" href="/shared/site.css">
+//   <script src="/menu.js"></script>
+//   <script src="/shared/site.js" data-header="compact"></script>   (data-header="full" on the homepage)
+// The toolbar's units and lessons come from /menu.js (rebuild it with tools/build-menu.js after adding lessons).
+(function () {
+  'use strict';
+  const me = document.currentScript;
+  const full = me && me.dataset.header === 'full';
+  const onHome = location.pathname === '/' || location.pathname.endsWith('/index.html') && !location.pathname.includes('/cs/');
+
+  // The toolbar, in order. home: where clicking the class name goes.
+  const COURSES = [
+    { label: 'About Me', about: true },
+    { label: '8th Grade Science', key: 'sci8', home: 'https://science.dmcsemail.org/' },
+    { label: '6th Grade CS', key: 'cs6', home: '/cs/#/g6' },
+    { label: '7th Grade CS', key: 'cs7', home: '/cs/#/' },
+    { label: '8th Grade CS', key: 'cs8', home: '/cs/#/g8' },
+    { label: 'CFDA', key: 'cfda', home: 'https://cfda.dmcsemail.org/' }
+  ];
+  const ABOUT = [['teach', 'Where I teach'], ['background', 'My background'], ['family', 'Family and life outside school'], ['faith', 'My favorite verse'], ['contact', 'Contact']];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function lessonsPanel(u) {
+    const list = u.lessons.length
+      ? `<ul class="sb-lessons">${u.lessons.map(l => `<li><a href="${esc(l.url)}"><span class="sb-ln">${l.n}</span><span>${esc(l.title)}</span></a></li>`).join('')}</ul>`
+      : '<div class="sb-soon">Lessons coming soon.</div>';
+    return `<div class="sb-fly${u.lessons.length > 10 ? ' sb-wide' : ''}"><div class="sb-fhead"><b>Unit ${u.n}: ${esc(u.title)}</b>
+      <a href="${esc(u.url)}">Open the unit page →</a></div>${list}</div>`;
+  }
+  function dropFor(c) {
+    if (c.about) return `<div class="sb-drop"><div class="sb-head">About me</div>${ABOUT.map(([id, t]) =>
+      `<a class="sb-plain" href="${onHome ? '' : '/'}#${id}">${t}</a>`).join('')}</div>`;
+    const units = (window.MENU || {})[c.key] || [];
+    if (!units.length) return `<div class="sb-drop"><div class="sb-head">${esc(c.label)}</div><div class="sb-soon">Units coming soon.</div></div>`;
+    return `<div class="sb-drop"><div class="sb-head">${esc(c.label)} · Units</div><ul class="sb-units">${units.map(u =>
+      `<li style="--c:${esc(u.color || '#034BB7')}"><a href="${esc(u.url)}"><span class="sb-n">${u.n}</span><span class="sb-t">${esc(u.title)}</span><span class="sb-arrow">▸</span></a>${lessonsPanel(u)}</li>`).join('')}</ul></div>`;
+  }
+
+  const header = `<header class="sb-header${full ? '' : ' sb-compact'}"><div class="sb-wrap">
+      <a class="sb-home" href="/" aria-label="Mr. Broersma's homepage"><img class="sb-logo" src="/img/logo-horizontal-white.png" alt="DeMotte Christian Schools"></a>
+      <a class="sb-who" href="/"><div class="sb-name">Mr. Broersma</div><div class="sb-what">Science · Computer Science</div></a>
+    </div></header><div class="sb-stripe"></div>
+    <nav class="sb-bar" aria-label="Classes"><div class="sb-wrap">
+      <button class="sb-toggle" aria-expanded="false">☰ Menu</button>
+      <ul class="sb-top">${COURSES.map(c => `<li data-key="${c.key || 'about'}"><a href="${c.about ? (onHome ? '#teach' : '/') : esc(c.home)}">${esc(c.label)} <span class="sb-caret">▾</span></a>${dropFor(c)}</li>`).join('')}</ul>
+    </div></nav>`;
+  document.body.insertAdjacentHTML('afterbegin', header);
+
+  const nav = document.querySelector('.sb-bar');
+  const top = nav.querySelector('.sb-top');
+  const tops = [...top.children];
+  const small = () => matchMedia('(max-width:860px)').matches;
+  let closeTimer, unitTimer;
+
+  function clearUnits(li) { li.querySelectorAll('.sb-active').forEach(a => a.classList.remove('sb-active')); }
+  function openTop(li) {
+    tops.forEach(x => { if (x !== li) { x.classList.remove('sb-open'); clearUnits(x); } });
+    li.classList.add('sb-open');
+    }
+  function closeAll() { tops.forEach(x => { x.classList.remove('sb-open'); clearUnits(x); }); }
+  function setUnit(li) {
+    [...li.parentNode.children].forEach(x => x !== li && x.classList.remove('sb-active'));
+    li.classList.add('sb-active');
+    // If the lessons would run off the right edge, show them on the left of the units instead.
+    const drop = li.closest('.sb-drop'), fly = li.querySelector('.sb-fly');
+    drop.classList.remove('sb-flip');
+    if (!small() && fly && drop.getBoundingClientRect().right + fly.offsetWidth > innerWidth) drop.classList.add('sb-flip');
+  }
+
+  tops.forEach(li => {
+    // Mouse: hover opens; a short delay before closing so the menu doesn't vanish on a small slip.
+    li.addEventListener('mouseenter', () => { if (small()) return; clearTimeout(closeTimer); openTop(li); });
+    li.addEventListener('mouseleave', () => { if (small()) return; closeTimer = setTimeout(closeAll, 300); });
+    // Touch or small screens: the first tap opens the menu, the second follows the link.
+    li.firstElementChild.addEventListener('click', e => {
+      if (!li.classList.contains('sb-open')) { e.preventDefault(); openTop(li); }
+      else if (small()) { e.preventDefault(); li.classList.remove('sb-open'); }
+    });
+    li.querySelectorAll('.sb-units>li').forEach(u => {
+      // Hovering a unit shows its lessons. A small delay lets the mouse cross other units on the way to the lessons.
+      u.addEventListener('mouseenter', () => { if (small()) return; clearTimeout(unitTimer);
+        const has = u.parentNode.querySelector(':scope>li.sb-active'); if (!has) setUnit(u); else unitTimer = setTimeout(() => setUnit(u), 140); });
+      u.addEventListener('mouseleave', () => clearTimeout(unitTimer));
+      u.firstElementChild.addEventListener('click', e => { if (!u.classList.contains('sb-active')) { e.preventDefault(); setUnit(u); } });
+      u.addEventListener('focusin', () => setUnit(u));
+    });
+    li.addEventListener('focusin', () => { if (!li.classList.contains('sb-open')) openTop(li); });
+  });
+  // Any link in a menu closes it (needed when the link only changes the #/ part of the address).
+  top.querySelectorAll('.sb-drop a').forEach(a => a.addEventListener('click', e => {
+    setTimeout(() => { if (!e.defaultPrevented) { closeAll(); nav.classList.remove('sb-show'); } }, 0);
+  }));
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) closeAll(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); if (nav.contains(document.activeElement)) document.activeElement.blur(); } });
+  const toggle = nav.querySelector('.sb-toggle');
+  toggle.addEventListener('click', () => { const on = nav.classList.toggle('sb-show'); toggle.setAttribute('aria-expanded', on); if (!on) closeAll(); });
+
+  // Underline the class you're in (CS pages: from the #/g6 part of the address).
+  function markHere() {
+    let key = me && me.dataset.here || '';
+    const m = location.pathname.includes('/cs/') && location.hash.match(/^#\/g(\d)/);
+    if (m) key = 'cs' + m[1];
+    tops.forEach(li => li.classList.toggle('sb-here', li.dataset.key === key));
+  }
+  addEventListener('hashchange', () => { closeAll(); nav.classList.remove('sb-show'); markHere(); });
+  markHere();
+})();
