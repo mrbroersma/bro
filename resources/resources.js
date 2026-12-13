@@ -10,6 +10,10 @@ window.RESOURCES = [
       { title: 'MakeCode Arcade', url: 'https://arcade.makecode.com/', text: 'Build retro video games with blocks or JavaScript.' },
       { title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org/', text: 'Program the micro:bit and test it in the simulator.' },
       { title: 'Code.org', url: 'https://studio.code.org/', text: 'Lessons, puzzles and projects.' }
-    ] }
-  ]
+    ] },
+  { group: 'Science', sites: [
+    { title: 'PhET Simulations', url: 'https://phet.colorado.edu/', text: 'Free science simulations: build atoms, mix chemicals, test forces and more.' },
+    { title: 'Ptable', url: 'https://ptable.com/', text: 'An interactive periodic table. Click an element to see its properties.' }
+  ] }
+]
 ;
