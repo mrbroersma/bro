@@ -1,0 +1,22 @@
+// Rebuilds menu.js (the toolbar's units and lessons) from the three class sites in Websites/old-sites.
+// Run from this repo: node tools/build-menu.js ../../old-sites menu.js
+const fs=require('fs'),vm=require('vm'),path=require('path');
+const B=process.argv[2];
+function run(files,ctx){vm.createContext(ctx);for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});return ctx;}
+const stub={localStorage:{getItem(){return null},setItem(){},removeItem(){}},location:{search:'',hash:'',pathname:'/'},history:{replaceState(){}},document:{addEventListener(){}},URLSearchParams};
+const out={};
+// CS
+let c=run([B+'/cs_website/General/website/course.js',B+'/cs_website/General/website/grades/g6.js',B+'/cs_website/General/website/grades/g8.js'].map(String),{...stub,window:{}});
+vm.runInContext('this.__S=SITE;this.__T=THEMES',c);
+for(const g of c.__S.grades){out['cs'+g.n]=g.units.map(u=>({n:u.n,title:u.title,color:(c.__T[u.theme]||{}).main,url:`https://cs.dmcsemail.org/#/g${g.n}/u${u.n}`,lessons:(u.lessons||[]).map(l=>({n:l.n,title:l.title,url:`https://cs.dmcsemail.org/#/g${g.n}/u${u.n}/l${l.n}`}))}));}
+// CFDA
+const cf=B+'/cfda_website/cfda/';const html=fs.readFileSync(cf+'index.html','utf8');
+const files=[cf+'course.js',...[...html.matchAll(/src="(units\/[^"]+)"/g)].map(m=>cf+m[1])];
+let d=run(files,{...stub,window:{}});vm.runInContext('this.__C=COURSE',d);
+out.cfda=d.__C.units.map(u=>({n:u.n,title:u.title,color:u.colors&&u.colors.main,url:`https://cfda.dmcsemail.org/#/u${u.n}`,lessons:(u.lessons||[]).map(l=>({n:l.n,title:l.title,url:`https://cfda.dmcsemail.org/#/u${u.n}/l${l.n}`}))}));
+// Science
+const sw={};let s=run([B+'/sci_website/science/units.js'],{...stub,window:sw});
+out.sci8=sw.UNITS.map(u=>{const mf=B+`/sci_website/science/units/${u.slug}/materials.js`;const has=fs.existsSync(mf)&&/\d+\s*:/.test(fs.readFileSync(mf,'utf8'));
+ return {n:u.num,title:u.title,color:sw.SUBJECTS[u.subject].color,url:`https://science.dmcsemail.org/units/${u.slug}/`,lessons:u.topics.map((t,i)=>({n:i+1,title:t,url:has?`https://science.dmcsemail.org/units/${u.slug}/topic.html?t=${i+1}`:`https://science.dmcsemail.org/units/${u.slug}/`}))}});
+fs.writeFileSync(process.argv[3],'window.MENU = '+JSON.stringify(out,null,1)+';\n');
+for(const k in out)console.log(k,out[k].map(u=>u.n+':'+u.lessons.length).join(' '));
