@@ -67,6 +67,43 @@ window.MENU = {
    "lessons": []
   }
  ],
+ "cs7": [
+  {
+   "n": 1,
+   "title": "Sensing the School",
+   "color": "#13807A",
+   "url": "/cs/#/g7/u1",
+   "lessons": []
+  },
+  {
+   "n": 2,
+   "title": "How a Message Gets There",
+   "color": "#1F5FA8",
+   "url": "/cs/#/g7/u2",
+   "lessons": []
+  },
+  {
+   "n": 3,
+   "title": "Secret Messages",
+   "color": "#5B3FA0",
+   "url": "/cs/#/g7/u3",
+   "lessons": []
+  },
+  {
+   "n": 4,
+   "title": "Your Digital Footprint",
+   "color": "#B5520F",
+   "url": "/cs/#/g7/u4",
+   "lessons": []
+  },
+  {
+   "n": 5,
+   "title": "Design an App for Someone Else",
+   "color": "#2E7D32",
+   "url": "/cs/#/g7/u5",
+   "lessons": []
+  }
+ ],
  "cs8": [
   {
    "n": 1,

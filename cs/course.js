@@ -23,7 +23,7 @@ const SITE = {
   school: 'DeMotte Christian Middle School',
   grades: [],
   // Grades without a grade file yet show as "Coming soon" on the home page.
-  soon: [{ n: 7, title: 'Grade 7 Computer Science', text: 'Grade 7 lessons will be posted here later.' }],
+  soon: [],
   // Shown on the home page after the middle school grades.
   cfda: {
     title: 'CFDA: Computing Foundations for a Digital Age',
