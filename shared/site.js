@@ -8,6 +8,14 @@
   'use strict';
   const me = document.currentScript;
   const full = me && me.dataset.header === 'full';
+  // On another site (science.dmcsemail.org for now) every /... link must point back to bro.dmcsemail.org.
+  const origin = me && me.src ? new URL(me.src).origin : location.origin;
+  const BASE = origin === location.origin ? '' : origin;
+  const abs = u => (u && u[0] === '/' ? BASE + u : u);
+  if (BASE) {   // bring the styles and fonts along
+    document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${BASE}/shared/site.css">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;600&family=Cormorant+Garamond:wght@600;700&display=swap">`);
+  }
 
   // The toolbar, in order. home: where clicking the class name goes.
   const COURSES = [
@@ -22,26 +30,26 @@
 
   function lessonsPanel(u) {
     const list = u.lessons.length
-      ? `<ul class="sb-lessons">${u.lessons.map(l => `<li><a href="${esc(l.url)}"><span class="sb-ln">${l.n}</span><span>${esc(l.title)}</span></a></li>`).join('')}</ul>`
+      ? `<ul class="sb-lessons">${u.lessons.map(l => `<li><a href="${esc(abs(l.url))}"><span class="sb-ln">${l.n}</span><span>${esc(l.title)}</span></a></li>`).join('')}</ul>`
       : '<div class="sb-soon">Lessons coming soon.</div>';
     return `<div class="sb-fly${u.lessons.length > 10 ? ' sb-wide' : ''}"><div class="sb-fhead"><b>Unit ${u.n}: ${esc(u.title)}</b>
-      <a href="${esc(u.url)}">Open the unit page →</a></div>${list}</div>`;
+      <a href="${esc(abs(u.url))}">Open the unit page →</a></div>${list}</div>`;
   }
   function dropFor(c) {
     if (c.about) return '';
     const units = (window.MENU || {})[c.key] || [];
     if (!units.length) return `<div class="sb-drop"><div class="sb-head">${esc(c.label)}</div><div class="sb-soon">Units coming soon.</div></div>`;
     return `<div class="sb-drop"><div class="sb-head">${esc(c.label)} · Units</div><ul class="sb-units">${units.map(u =>
-      `<li style="--c:${esc(u.color || '#034BB7')}"><a href="${esc(u.url)}"><span class="sb-n">${u.n}</span><span class="sb-t">${esc(u.title)}</span><span class="sb-arrow">▸</span></a>${lessonsPanel(u)}</li>`).join('')}</ul></div>`;
+      `<li style="--c:${esc(u.color || '#034BB7')}"><a href="${esc(abs(u.url))}"><span class="sb-n">${u.n}</span><span class="sb-t">${esc(u.title)}</span><span class="sb-arrow">▸</span></a>${lessonsPanel(u)}</li>`).join('')}</ul></div>`;
   }
 
   const header = `<header class="sb-header${full ? '' : ' sb-compact'}"><div class="sb-wrap">
-      <a class="sb-home" href="/" aria-label="Mr. Broersma's homepage"><img class="sb-logo" src="/img/logo-horizontal-white.png" alt="DeMotte Christian Schools"></a>
-      <a class="sb-who" href="/"><div class="sb-name">Mr. Broersma</div><div class="sb-what">Science · Computer Science</div></a>
+      <a class="sb-home" href="${BASE}/" aria-label="Mr. Broersma's homepage"><img class="sb-logo" src="${BASE}/img/logo-horizontal-white.png" alt="DeMotte Christian Schools"></a>
+      <a class="sb-who" href="${BASE}/"><div class="sb-name">Mr. Broersma</div><div class="sb-what">Science · Computer Science</div></a>
     </div></header><div class="sb-stripe"></div>
     <nav class="sb-bar" aria-label="Classes"><div class="sb-wrap">
       <button class="sb-toggle" aria-expanded="false">☰ Menu</button>
-      <ul class="sb-top">${COURSES.map(c => `<li data-key="${c.key || 'about'}"><a href="${c.about ? '/' : esc(c.home)}">${esc(c.label)}${c.about ? '' : ' <span class="sb-caret">▾</span>'}</a>${dropFor(c)}</li>`).join('')}</ul>
+      <ul class="sb-top">${COURSES.map(c => `<li data-key="${c.key || 'about'}"><a href="${esc(abs(c.about ? '/' : c.home))}">${esc(c.label)}${c.about ? '' : ' <span class="sb-caret">▾</span>'}</a>${dropFor(c)}</li>`).join('')}</ul>
     </div></nav>`;
   document.body.insertAdjacentHTML('afterbegin', header);
 
