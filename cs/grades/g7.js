@@ -2,7 +2,7 @@
 // Lesson fields are described at the top of grades/g6.js.
 // Plan of record: the Grade 7 Course Overview doc and the Grade 6–CFDA scope and sequence (both approved).
 // Full year, twice a week, about 72 meetings. Full rollout fall 2027; the 2026–27 group may start Unit 1 in semester 2.
-// Lesson titles (2026-12-13): Unit 1 from the Unit 1 overview draft (7th_CS/Planning/g7-unit1-overview.md).
+// Lesson titles (2026-12-13): Unit 1 from the approved Unit 1 overview (7th_CS/Planning/g7-unit1-overview.md and its Google Doc).
 // Units 2–5 are DRAFT titles for the course map, not yet approved; change them when each unit overview is written.
 // Unit 5's tool (App Lab or other) is still open.
 
