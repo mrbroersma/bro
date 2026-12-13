@@ -236,7 +236,7 @@
 
       ${l.checklist ? `<div class="card step"><div class="num">${step++}</div><div>
         <h3>${esc(l.checklist.title)}</h3>${l.checklist.intro ? `<p>${esc(l.checklist.intro)}</p>` : ''}
-        <ol class="steps">${l.checklist.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></div>` : ''}
+        <ol class="steps"${l.checklist.start ? ` start="${l.checklist.start}"` : ''}>${l.checklist.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></div>` : ''}
 
       ${l.extra && typeof EXTRAS === 'object' && EXTRAS[l.extra] ? `<div class="card step"><div class="num">${step++}</div><div>${EXTRAS[l.extra].html()}</div></div>` : ''}
 
