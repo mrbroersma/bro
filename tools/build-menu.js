@@ -1,5 +1,5 @@
 // Rebuilds menu.js (the toolbar's units and lessons) from the three class sites in Websites/old-sites.
-// CS comes from this repo's cs/ folder; CFDA and Science still come from the old sites.
+// CS and Science come from this repo (cs/, science/); CFDA still comes from the old sites.
 // Run from this repo: node tools/build-menu.js ../../old-sites menu.js
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const B=process.argv[2];
@@ -17,8 +17,8 @@ const files=[cf+'course.js',...[...html.matchAll(/src="(units\/[^"]+)"/g)].map(m
 let d=run(files,{...stub,window:{}});vm.runInContext('this.__C=COURSE',d);
 out.cfda=d.__C.units.map(u=>({n:u.n,title:u.title,color:u.colors&&u.colors.main,url:`https://cfda.dmcsemail.org/#/u${u.n}`,lessons:(u.lessons||[]).map(l=>({n:l.n,title:l.title,url:`https://cfda.dmcsemail.org/#/u${u.n}/l${l.n}`}))}));
 // Science
-const sw={};let s=run([B+'/sci_website/science/units.js'],{...stub,window:sw});
-out.sci8=sw.UNITS.map(u=>{const mf=B+`/sci_website/science/units/${u.slug}/materials.js`;const has=fs.existsSync(mf)&&/\d+\s*:/.test(fs.readFileSync(mf,'utf8'));
- return {n:u.num,title:u.title,color:sw.SUBJECTS[u.subject].color,url:`https://science.dmcsemail.org/units/${u.slug}/`,lessons:u.topics.map((t,i)=>({n:i+1,title:t,url:has?`https://science.dmcsemail.org/units/${u.slug}/topic.html?t=${i+1}`:`https://science.dmcsemail.org/units/${u.slug}/`}))}});
+const sw={};const SCI=path.join(__dirname,'..','science');let s=run([SCI+'/units.js'],{...stub,window:sw});
+out.sci8=sw.UNITS.map(u=>{const mf=SCI+`/units/${u.slug}/materials.js`;const has=fs.existsSync(mf)&&/\d+\s*:/.test(fs.readFileSync(mf,'utf8'));
+ return {n:u.num,title:u.title,color:sw.SUBJECTS[u.subject].color,url:`/science/units/${u.slug}/`,lessons:u.topics.map((t,i)=>({n:i+1,title:t,url:has?`/science/units/${u.slug}/topic.html?t=${i+1}`:`/science/units/${u.slug}/`}))}});
 fs.writeFileSync(process.argv[3],'window.MENU = '+JSON.stringify(out,null,1)+';\n');
 for(const k in out)console.log(k,out[k].map(u=>u.n+':'+u.lessons.length).join(' '));

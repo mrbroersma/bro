@@ -12,7 +12,7 @@
   const origin = me && me.src ? new URL(me.src).origin : location.origin;
   const BASE = origin === location.origin ? '' : origin;
   const abs = u => (u && u[0] === '/' ? BASE + u : u);
-  if (BASE) {   // bring the styles and fonts along
+  if (!document.querySelector('link[href$="/shared/site.css"]')) {   // bring the styles and fonts along if the page doesn't link them
     document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${BASE}/shared/site.css">
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;600&family=Cormorant+Garamond:wght@600;700&display=swap">`);
   }
@@ -20,7 +20,7 @@
   // The toolbar, in order. home: where clicking the class name goes.
   const COURSES = [
     { label: 'About Me', about: true },   // a plain link to the homepage, no menu
-    { label: '8th Grade Science', key: 'sci8', home: 'https://science.dmcsemail.org/' },
+    { label: '8th Grade Science', key: 'sci8', home: '/science/' },
     { label: '6th Grade CS', key: 'cs6', home: '/cs/#/g6' },
     { label: '7th Grade CS', key: 'cs7', home: '/cs/#/' },
     { label: '8th Grade CS', key: 'cs8', home: '/cs/#/g8' },

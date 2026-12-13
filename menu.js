@@ -663,62 +663,62 @@ window.MENU = {
    "n": 1,
    "title": "Scientific Inquiry & Science Literacy",
    "color": "#1565C0",
-   "url": "https://science.dmcsemail.org/units/unit-1/",
+   "url": "/science/units/unit-1/",
    "lessons": [
     {
      "n": 1,
      "title": "What is Science?",
-     "url": "https://science.dmcsemail.org/units/unit-1/"
+     "url": "/science/units/unit-1/"
     },
     {
      "n": 2,
      "title": "Scientific Inquiry",
-     "url": "https://science.dmcsemail.org/units/unit-1/"
+     "url": "/science/units/unit-1/"
     },
     {
      "n": 3,
      "title": "Scientific Method",
-     "url": "https://science.dmcsemail.org/units/unit-1/"
+     "url": "/science/units/unit-1/"
     },
     {
      "n": 4,
      "title": "Variables & Controls",
-     "url": "https://science.dmcsemail.org/units/unit-1/"
+     "url": "/science/units/unit-1/"
     },
     {
      "n": 5,
      "title": "Data Collection",
-     "url": "https://science.dmcsemail.org/units/unit-1/"
+     "url": "/science/units/unit-1/"
     },
     {
      "n": 6,
      "title": "Data Analysis",
-     "url": "https://science.dmcsemail.org/units/unit-1/"
+     "url": "/science/units/unit-1/"
     },
     {
      "n": 7,
      "title": "Scientific Communication",
-     "url": "https://science.dmcsemail.org/units/unit-1/"
+     "url": "/science/units/unit-1/"
     },
     {
      "n": 8,
      "title": "Science Literacy",
-     "url": "https://science.dmcsemail.org/units/unit-1/"
+     "url": "/science/units/unit-1/"
     },
     {
      "n": 9,
      "title": "Experimental Design Lab",
-     "url": "https://science.dmcsemail.org/units/unit-1/"
+     "url": "/science/units/unit-1/"
     },
     {
      "n": 10,
      "title": "Unit Review",
-     "url": "https://science.dmcsemail.org/units/unit-1/"
+     "url": "/science/units/unit-1/"
     },
     {
      "n": 11,
      "title": "Unit Assessment",
-     "url": "https://science.dmcsemail.org/units/unit-1/"
+     "url": "/science/units/unit-1/"
     }
    ]
   },
@@ -726,82 +726,82 @@ window.MENU = {
    "n": 2,
    "title": "Matter, Atoms, and Molecules",
    "color": "#B71C1C",
-   "url": "https://science.dmcsemail.org/units/unit-2/",
+   "url": "/science/units/unit-2/",
    "lessons": [
     {
      "n": 1,
      "title": "Properties of Matter",
-     "url": "https://science.dmcsemail.org/units/unit-2/topic.html?t=1"
+     "url": "/science/units/unit-2/topic.html?t=1"
     },
     {
      "n": 2,
      "title": "Classification of Matter",
-     "url": "https://science.dmcsemail.org/units/unit-2/topic.html?t=2"
+     "url": "/science/units/unit-2/topic.html?t=2"
     },
     {
      "n": 3,
      "title": "History of Atomic Theory",
-     "url": "https://science.dmcsemail.org/units/unit-2/topic.html?t=3"
+     "url": "/science/units/unit-2/topic.html?t=3"
     },
     {
      "n": 4,
      "title": "Structure of the Atom",
-     "url": "https://science.dmcsemail.org/units/unit-2/topic.html?t=4"
+     "url": "/science/units/unit-2/topic.html?t=4"
     },
     {
      "n": 5,
      "title": "Atomic Number & Mass",
-     "url": "https://science.dmcsemail.org/units/unit-2/topic.html?t=5"
+     "url": "/science/units/unit-2/topic.html?t=5"
     },
     {
      "n": 6,
      "title": "Isotopes & Ions",
-     "url": "https://science.dmcsemail.org/units/unit-2/topic.html?t=6"
+     "url": "/science/units/unit-2/topic.html?t=6"
     },
     {
      "n": 7,
      "title": "The Periodic Table",
-     "url": "https://science.dmcsemail.org/units/unit-2/topic.html?t=7"
+     "url": "/science/units/unit-2/topic.html?t=7"
     },
     {
      "n": 8,
      "title": "Electron Energy Levels",
-     "url": "https://science.dmcsemail.org/units/unit-2/topic.html?t=8"
+     "url": "/science/units/unit-2/topic.html?t=8"
     },
     {
      "n": 9,
      "title": "Chemical Bonding",
-     "url": "https://science.dmcsemail.org/units/unit-2/topic.html?t=9"
+     "url": "/science/units/unit-2/topic.html?t=9"
     },
     {
      "n": 10,
      "title": "Ionic Compounds",
-     "url": "https://science.dmcsemail.org/units/unit-2/topic.html?t=10"
+     "url": "/science/units/unit-2/topic.html?t=10"
     },
     {
      "n": 11,
      "title": "Covalent Compounds",
-     "url": "https://science.dmcsemail.org/units/unit-2/topic.html?t=11"
+     "url": "/science/units/unit-2/topic.html?t=11"
     },
     {
      "n": 12,
      "title": "Molecular Models",
-     "url": "https://science.dmcsemail.org/units/unit-2/topic.html?t=12"
+     "url": "/science/units/unit-2/topic.html?t=12"
     },
     {
      "n": 13,
      "title": "Conservation of Matter",
-     "url": "https://science.dmcsemail.org/units/unit-2/topic.html?t=13"
+     "url": "/science/units/unit-2/topic.html?t=13"
     },
     {
      "n": 14,
      "title": "Unit Review",
-     "url": "https://science.dmcsemail.org/units/unit-2/topic.html?t=14"
+     "url": "/science/units/unit-2/topic.html?t=14"
     },
     {
      "n": 15,
      "title": "Unit Assessment",
-     "url": "https://science.dmcsemail.org/units/unit-2/topic.html?t=15"
+     "url": "/science/units/unit-2/topic.html?t=15"
     }
    ]
   },
@@ -809,62 +809,62 @@ window.MENU = {
    "n": 3,
    "title": "Chemical Reactions & Energy",
    "color": "#B71C1C",
-   "url": "https://science.dmcsemail.org/units/unit-3/",
+   "url": "/science/units/unit-3/",
    "lessons": [
     {
      "n": 1,
      "title": "Evidence of Chemical Change",
-     "url": "https://science.dmcsemail.org/units/unit-3/topic.html?t=1"
+     "url": "/science/units/unit-3/topic.html?t=1"
     },
     {
      "n": 2,
      "title": "Physical vs. Chemical Changes",
-     "url": "https://science.dmcsemail.org/units/unit-3/topic.html?t=2"
+     "url": "/science/units/unit-3/topic.html?t=2"
     },
     {
      "n": 3,
      "title": "Reactants & Products",
-     "url": "https://science.dmcsemail.org/units/unit-3/topic.html?t=3"
+     "url": "/science/units/unit-3/topic.html?t=3"
     },
     {
      "n": 4,
      "title": "Conservation of Mass",
-     "url": "https://science.dmcsemail.org/units/unit-3/topic.html?t=4"
+     "url": "/science/units/unit-3/topic.html?t=4"
     },
     {
      "n": 5,
      "title": "Balancing Reactions (Intro)",
-     "url": "https://science.dmcsemail.org/units/unit-3/topic.html?t=5"
+     "url": "/science/units/unit-3/topic.html?t=5"
     },
     {
      "n": 6,
      "title": "Thermal Energy",
-     "url": "https://science.dmcsemail.org/units/unit-3/topic.html?t=6"
+     "url": "/science/units/unit-3/topic.html?t=6"
     },
     {
      "n": 7,
      "title": "States of Matter",
-     "url": "https://science.dmcsemail.org/units/unit-3/topic.html?t=7"
+     "url": "/science/units/unit-3/topic.html?t=7"
     },
     {
      "n": 8,
      "title": "Heating & Cooling Curves",
-     "url": "https://science.dmcsemail.org/units/unit-3/topic.html?t=8"
+     "url": "/science/units/unit-3/topic.html?t=8"
     },
     {
      "n": 9,
      "title": "Endothermic & Exothermic Reactions",
-     "url": "https://science.dmcsemail.org/units/unit-3/topic.html?t=9"
+     "url": "/science/units/unit-3/topic.html?t=9"
     },
     {
      "n": 10,
      "title": "Unit Review",
-     "url": "https://science.dmcsemail.org/units/unit-3/topic.html?t=10"
+     "url": "/science/units/unit-3/topic.html?t=10"
     },
     {
      "n": 11,
      "title": "Unit Assessment",
-     "url": "https://science.dmcsemail.org/units/unit-3/topic.html?t=11"
+     "url": "/science/units/unit-3/topic.html?t=11"
     }
    ]
   },
@@ -872,67 +872,67 @@ window.MENU = {
    "n": 4,
    "title": "Genetics & Heredity",
    "color": "#2D6A4F",
-   "url": "https://science.dmcsemail.org/units/unit-4/",
+   "url": "/science/units/unit-4/",
    "lessons": [
     {
      "n": 1,
      "title": "DNA & Genes",
-     "url": "https://science.dmcsemail.org/units/unit-4/"
+     "url": "/science/units/unit-4/"
     },
     {
      "n": 2,
      "title": "Chromosomes",
-     "url": "https://science.dmcsemail.org/units/unit-4/"
+     "url": "/science/units/unit-4/"
     },
     {
      "n": 3,
      "title": "Traits & Inheritance",
-     "url": "https://science.dmcsemail.org/units/unit-4/"
+     "url": "/science/units/unit-4/"
     },
     {
      "n": 4,
      "title": "Dominant & Recessive Traits",
-     "url": "https://science.dmcsemail.org/units/unit-4/"
+     "url": "/science/units/unit-4/"
     },
     {
      "n": 5,
      "title": "Punnett Squares",
-     "url": "https://science.dmcsemail.org/units/unit-4/"
+     "url": "/science/units/unit-4/"
     },
     {
      "n": 6,
      "title": "Genotype & Phenotype",
-     "url": "https://science.dmcsemail.org/units/unit-4/"
+     "url": "/science/units/unit-4/"
     },
     {
      "n": 7,
      "title": "Sexual Reproduction",
-     "url": "https://science.dmcsemail.org/units/unit-4/"
+     "url": "/science/units/unit-4/"
     },
     {
      "n": 8,
      "title": "Asexual Reproduction",
-     "url": "https://science.dmcsemail.org/units/unit-4/"
+     "url": "/science/units/unit-4/"
     },
     {
      "n": 9,
      "title": "Mutations",
-     "url": "https://science.dmcsemail.org/units/unit-4/"
+     "url": "/science/units/unit-4/"
     },
     {
      "n": 10,
      "title": "Genetic Probability Lab",
-     "url": "https://science.dmcsemail.org/units/unit-4/"
+     "url": "/science/units/unit-4/"
     },
     {
      "n": 11,
      "title": "Unit Review",
-     "url": "https://science.dmcsemail.org/units/unit-4/"
+     "url": "/science/units/unit-4/"
     },
     {
      "n": 12,
      "title": "Unit Assessment",
-     "url": "https://science.dmcsemail.org/units/unit-4/"
+     "url": "/science/units/unit-4/"
     }
    ]
   },
@@ -940,62 +940,62 @@ window.MENU = {
    "n": 5,
    "title": "Evolution & Natural Selection",
    "color": "#2D6A4F",
-   "url": "https://science.dmcsemail.org/units/unit-5/",
+   "url": "/science/units/unit-5/",
    "lessons": [
     {
      "n": 1,
      "title": "Evidence for Evolution",
-     "url": "https://science.dmcsemail.org/units/unit-5/"
+     "url": "/science/units/unit-5/"
     },
     {
      "n": 2,
      "title": "Fossil Record",
-     "url": "https://science.dmcsemail.org/units/unit-5/"
+     "url": "/science/units/unit-5/"
     },
     {
      "n": 3,
      "title": "Comparative Anatomy",
-     "url": "https://science.dmcsemail.org/units/unit-5/"
+     "url": "/science/units/unit-5/"
     },
     {
      "n": 4,
      "title": "Genetic Evidence",
-     "url": "https://science.dmcsemail.org/units/unit-5/"
+     "url": "/science/units/unit-5/"
     },
     {
      "n": 5,
      "title": "Variation Within Populations",
-     "url": "https://science.dmcsemail.org/units/unit-5/"
+     "url": "/science/units/unit-5/"
     },
     {
      "n": 6,
      "title": "Natural Selection",
-     "url": "https://science.dmcsemail.org/units/unit-5/"
+     "url": "/science/units/unit-5/"
     },
     {
      "n": 7,
      "title": "Adaptations",
-     "url": "https://science.dmcsemail.org/units/unit-5/"
+     "url": "/science/units/unit-5/"
     },
     {
      "n": 8,
      "title": "Speciation",
-     "url": "https://science.dmcsemail.org/units/unit-5/"
+     "url": "/science/units/unit-5/"
     },
     {
      "n": 9,
      "title": "Human Perspectives on Origins",
-     "url": "https://science.dmcsemail.org/units/unit-5/"
+     "url": "/science/units/unit-5/"
     },
     {
      "n": 10,
      "title": "Unit Review",
-     "url": "https://science.dmcsemail.org/units/unit-5/"
+     "url": "/science/units/unit-5/"
     },
     {
      "n": 11,
      "title": "Unit Assessment",
-     "url": "https://science.dmcsemail.org/units/unit-5/"
+     "url": "/science/units/unit-5/"
     }
    ]
   },
@@ -1003,62 +1003,62 @@ window.MENU = {
    "n": 6,
    "title": "Weather & Climate",
    "color": "#BF5700",
-   "url": "https://science.dmcsemail.org/units/unit-6/",
+   "url": "/science/units/unit-6/",
    "lessons": [
     {
      "n": 1,
      "title": "Earth's Water Systems",
-     "url": "https://science.dmcsemail.org/units/unit-6/"
+     "url": "/science/units/unit-6/"
     },
     {
      "n": 2,
      "title": "Water Cycle",
-     "url": "https://science.dmcsemail.org/units/unit-6/"
+     "url": "/science/units/unit-6/"
     },
     {
      "n": 3,
      "title": "Atmosphere Basics",
-     "url": "https://science.dmcsemail.org/units/unit-6/"
+     "url": "/science/units/unit-6/"
     },
     {
      "n": 4,
      "title": "Air Masses & Fronts",
-     "url": "https://science.dmcsemail.org/units/unit-6/"
+     "url": "/science/units/unit-6/"
     },
     {
      "n": 5,
      "title": "Weather Variables",
-     "url": "https://science.dmcsemail.org/units/unit-6/"
+     "url": "/science/units/unit-6/"
     },
     {
      "n": 6,
      "title": "Weather Forecasting",
-     "url": "https://science.dmcsemail.org/units/unit-6/"
+     "url": "/science/units/unit-6/"
     },
     {
      "n": 7,
      "title": "Ocean Currents",
-     "url": "https://science.dmcsemail.org/units/unit-6/"
+     "url": "/science/units/unit-6/"
     },
     {
      "n": 8,
      "title": "Climate vs. Weather",
-     "url": "https://science.dmcsemail.org/units/unit-6/"
+     "url": "/science/units/unit-6/"
     },
     {
      "n": 9,
      "title": "Global Climate Patterns",
-     "url": "https://science.dmcsemail.org/units/unit-6/"
+     "url": "/science/units/unit-6/"
     },
     {
      "n": 10,
      "title": "Unit Review",
-     "url": "https://science.dmcsemail.org/units/unit-6/"
+     "url": "/science/units/unit-6/"
     },
     {
      "n": 11,
      "title": "Unit Assessment",
-     "url": "https://science.dmcsemail.org/units/unit-6/"
+     "url": "/science/units/unit-6/"
     }
    ]
   },
@@ -1066,67 +1066,67 @@ window.MENU = {
    "n": 7,
    "title": "Human Impact, Climate Change & Engineering",
    "color": "#1565C0",
-   "url": "https://science.dmcsemail.org/units/unit-7/",
+   "url": "/science/units/unit-7/",
    "lessons": [
     {
      "n": 1,
      "title": "Human Impact on Earth Systems",
-     "url": "https://science.dmcsemail.org/units/unit-7/"
+     "url": "/science/units/unit-7/"
     },
     {
      "n": 2,
      "title": "Natural Resources",
-     "url": "https://science.dmcsemail.org/units/unit-7/"
+     "url": "/science/units/unit-7/"
     },
     {
      "n": 3,
      "title": "Pollution",
-     "url": "https://science.dmcsemail.org/units/unit-7/"
+     "url": "/science/units/unit-7/"
     },
     {
      "n": 4,
      "title": "Climate Change Evidence",
-     "url": "https://science.dmcsemail.org/units/unit-7/"
+     "url": "/science/units/unit-7/"
     },
     {
      "n": 5,
      "title": "Causes of Climate Change",
-     "url": "https://science.dmcsemail.org/units/unit-7/"
+     "url": "/science/units/unit-7/"
     },
     {
      "n": 6,
      "title": "Mitigation & Adaptation",
-     "url": "https://science.dmcsemail.org/units/unit-7/"
+     "url": "/science/units/unit-7/"
     },
     {
      "n": 7,
      "title": "Engineering Design Process",
-     "url": "https://science.dmcsemail.org/units/unit-7/"
+     "url": "/science/units/unit-7/"
     },
     {
      "n": 8,
      "title": "Defining Problems",
-     "url": "https://science.dmcsemail.org/units/unit-7/"
+     "url": "/science/units/unit-7/"
     },
     {
      "n": 9,
      "title": "Building & Testing Solutions",
-     "url": "https://science.dmcsemail.org/units/unit-7/"
+     "url": "/science/units/unit-7/"
     },
     {
      "n": 10,
      "title": "Stewardship of Creation",
-     "url": "https://science.dmcsemail.org/units/unit-7/"
+     "url": "/science/units/unit-7/"
     },
     {
      "n": 11,
      "title": "Unit Review",
-     "url": "https://science.dmcsemail.org/units/unit-7/"
+     "url": "/science/units/unit-7/"
     },
     {
      "n": 12,
      "title": "Unit Assessment",
-     "url": "https://science.dmcsemail.org/units/unit-7/"
+     "url": "/science/units/unit-7/"
     }
    ]
   }
