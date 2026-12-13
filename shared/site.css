@@ -39,6 +39,7 @@
 .sb-top>li{position:relative;margin:0}
 .sb-top>li>a{display:flex;align-items:center;gap:6px;height:56px;padding:0 16px;text-decoration:none;color:var(--sb-navy);
   font-family:Lexend,Arial,sans-serif;font-weight:600;font-size:15.5px;border-bottom:4px solid transparent;white-space:nowrap}
+.sb-top>li>a:hover{color:var(--sb-blue)}
 .sb-top>li>a .sb-caret{font-size:11px;opacity:.6;transition:transform .15s}
 .sb-top>li.sb-open>a,.sb-top>li.sb-here>a{color:var(--sb-blue);border-bottom-color:var(--sb-blue)}
 .sb-top>li.sb-open>a{background:var(--sb-light)}

@@ -8,18 +8,16 @@
   'use strict';
   const me = document.currentScript;
   const full = me && me.dataset.header === 'full';
-  const onHome = location.pathname === '/' || location.pathname.endsWith('/index.html') && !location.pathname.includes('/cs/');
 
   // The toolbar, in order. home: where clicking the class name goes.
   const COURSES = [
-    { label: 'About Me', about: true },
+    { label: 'About Me', about: true },   // a plain link to the homepage, no menu
     { label: '8th Grade Science', key: 'sci8', home: 'https://science.dmcsemail.org/' },
     { label: '6th Grade CS', key: 'cs6', home: '/cs/#/g6' },
     { label: '7th Grade CS', key: 'cs7', home: '/cs/#/' },
     { label: '8th Grade CS', key: 'cs8', home: '/cs/#/g8' },
     { label: 'CFDA', key: 'cfda', home: 'https://cfda.dmcsemail.org/' }
   ];
-  const ABOUT = [['teach', 'Where I teach'], ['background', 'My background'], ['family', 'Family and life outside school'], ['faith', 'My favorite verse'], ['contact', 'Contact']];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   function lessonsPanel(u) {
@@ -30,8 +28,7 @@
       <a href="${esc(u.url)}">Open the unit page →</a></div>${list}</div>`;
   }
   function dropFor(c) {
-    if (c.about) return `<div class="sb-drop"><div class="sb-head">About me</div>${ABOUT.map(([id, t]) =>
-      `<a class="sb-plain" href="${onHome ? '' : '/'}#${id}">${t}</a>`).join('')}</div>`;
+    if (c.about) return '';
     const units = (window.MENU || {})[c.key] || [];
     if (!units.length) return `<div class="sb-drop"><div class="sb-head">${esc(c.label)}</div><div class="sb-soon">Units coming soon.</div></div>`;
     return `<div class="sb-drop"><div class="sb-head">${esc(c.label)} · Units</div><ul class="sb-units">${units.map(u =>
@@ -44,13 +41,13 @@
     </div></header><div class="sb-stripe"></div>
     <nav class="sb-bar" aria-label="Classes"><div class="sb-wrap">
       <button class="sb-toggle" aria-expanded="false">☰ Menu</button>
-      <ul class="sb-top">${COURSES.map(c => `<li data-key="${c.key || 'about'}"><a href="${c.about ? (onHome ? '#teach' : '/') : esc(c.home)}">${esc(c.label)} <span class="sb-caret">▾</span></a>${dropFor(c)}</li>`).join('')}</ul>
+      <ul class="sb-top">${COURSES.map(c => `<li data-key="${c.key || 'about'}"><a href="${c.about ? '/' : esc(c.home)}">${esc(c.label)}${c.about ? '' : ' <span class="sb-caret">▾</span>'}</a>${dropFor(c)}</li>`).join('')}</ul>
     </div></nav>`;
   document.body.insertAdjacentHTML('afterbegin', header);
 
   const nav = document.querySelector('.sb-bar');
   const top = nav.querySelector('.sb-top');
-  const tops = [...top.children];
+  const tops = [...top.children].filter(li => li.querySelector('.sb-drop'));   // About Me has no menu
   const small = () => matchMedia('(max-width:860px)').matches;
   let closeTimer, unitTimer;
 
@@ -102,7 +99,7 @@
     let key = me && me.dataset.here || '';
     const m = location.pathname.includes('/cs/') && location.hash.match(/^#\/g(\d)/);
     if (m) key = 'cs' + m[1];
-    tops.forEach(li => li.classList.toggle('sb-here', li.dataset.key === key));
+    [...top.children].forEach(li => li.classList.toggle('sb-here', li.dataset.key === key));
   }
   addEventListener('hashchange', () => { closeAll(); nav.classList.remove('sb-show'); markHere(); });
   markHere();
