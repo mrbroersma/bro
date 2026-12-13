@@ -55,7 +55,7 @@
   const g = n => '#/g' + n;
 
   function previewNote() {
-    return preview() ? `<div class="note">Preview mode is on for this Chromebook, so lessons show before they open, and guide buttons open the master guide instead of making a copy. <a href="#/preview">Turn it off</a></div>` : '';
+    return preview() ? `<div class="note">Preview mode is on for this Chromebook, so guide buttons and answer checks work before a lesson opens, and guide buttons open the master guide instead of making a copy. <a href="#/preview">Turn it off</a></div>` : '';
   }
 
   function home() {
@@ -83,11 +83,11 @@
   }
 
   // Grades whose units open as a drop-down on the grade page (trying it on Grade 6 first).
-  // Only lessons that are open in the registry show, and the project name is a link only once it's open.
+  // Every built lesson shows; ones not checked Open in the registry are tagged "Not open yet". The project name is a link only once it's open.
   const DROPDOWN_GRADES = [6];
   function unitDrop(gr, u) {
     const base = `${g(gr.n)}/u${u.n}`;
-    const open = u.lessons.filter(l => !['soon', 'closed'].includes(statusOf(l)));
+    const open = u.lessons.filter(l => statusOf(l) !== 'soon');
     const p = u.project;
     const projOpen = p && p.status !== 'soon' && isOpen(p.key);
     const proj = !p ? '' : projOpen
@@ -97,8 +97,8 @@
         <li><details class="unit" ${unitStyle(u)}><summary><span class="n">${u.n}</span><span class="t"><b>Unit ${u.n}: ${esc(u.title)}</b>
         <span class="small">${esc(u.question)}</span><span class="small proj">${proj}</span></span></summary>
         <div class="drop">
-          ${open.length ? `<ul class="lessons">${open.map(l => `<li><a href="${base}/l${l.n}"><span class="n">${l.n}</span><span class="t"><b>${esc(l.title)}</b>${l.q ? `<span class="small">${esc(l.q)}</span>` : ''}</span></a></li>`).join('')}</ul>`
-                        : '<p class="small">No lessons are open yet.</p>'}
+          ${open.length ? `<ul class="lessons">${open.map(l => `<li><a href="${base}/l${l.n}"><span class="n">${l.n}</span><span class="t"><b>${esc(l.title)}</b>${l.q ? `<span class="small">${esc(l.q)}</span>` : ''}</span>${statusOf(l) === 'closed' ? '<span class="pill closed">Not open yet</span>' : ''}</a></li>`).join('')}</ul>`
+                        : '<p class="small">No lessons are posted yet.</p>'}
           <p class="small"><a href="${base}">Unit ${u.n} page: study guide, slides and quizzes →</a></p>
         </div></details></li>`;
   }
@@ -185,7 +185,7 @@
       <ul class="lessons">${u.lessons.map(l => {
         const inner = `<span class="n">${l.n}</span><span class="t"><b>${esc(l.title)}</b>${l.q ? `<span class="small">${esc(l.q)}</span>` : ''}</span>${pill(l)}`;
         const st = statusOf(l);
-        return `<li>${st === 'soon' || st === 'closed' ? `<span class="off">${inner}</span>` : `<a href="${g(gr.n)}/u${u.n}/l${l.n}">${inner}</a>`}</li>`;
+        return `<li>${st === 'soon' ? `<span class="off">${inner}</span>` : `<a href="${g(gr.n)}/u${u.n}/l${l.n}">${inner}</a>`}</li>`;
       }).join('')}</ul>
       <p><a href="${g(gr.n)}">← All Grade ${gr.n} units</a></p>`;
   }
@@ -199,18 +199,24 @@
         <div class="gate" id="g${i}"><p><b>Stop.</b> Did you write your own answer in your guide first? Checking before you try is skipping the learning.</p>
         <button class="btn" data-show="${i}">Yes, show me</button></div>
         <div class="answer" id="a${i}" hidden>${c.html}</div></details>`).join('');
+    // Anyone can read a built lesson's page. Checking Open in the registry turns on the guide button and the answer checks.
+    // (The Apps Script also refuses to make a new copy of a closed guide, so a copied link can't get around this.)
+    const open = statusOf(l) !== 'closed';
     let step = 1;
     app.innerHTML = `
       <div class="hero"><div class="eyebrow">Grade ${gr.n} · Unit ${u.n} · Lesson ${l.n}${l.status === 'teacher' ? ' · With your teacher' : ''}</div>
       <h1>${esc(l.title)}</h1>${l.q ? `<div class="q">${esc(l.q)}</div>` : ''}</div>
       ${previewNote()}
+      ${!open ? `<div class="note">You can look through this lesson any time. Your guide opens when your teacher starts the lesson in class.</div>` : ''}
       ${l.status === 'teacher' ? `<div class="note">Your teacher runs today’s lesson. Open your guide and follow along.</div>` : ''}
 
       <div class="card step"><div class="num">${step++}</div><div>
         <h3>Sit with your partner and open your guide</h3>
         <p>Each person clicks the button. It makes <b>your own copy</b>, already shared with your teacher. Click it again any time to get back to the same copy.</p>
-        <a class="btn" href="${startUrl(l.key)}" target="_blank" rel="noopener">Open my Lesson ${l.n} guide</a>
-        <p class="small">Opens in a new tab. Keep this page open too. You’ll need it for the activities and to check answers.</p>
+        ${open ? `<a class="btn" href="${startUrl(l.key)}" target="_blank" rel="noopener">Open my Lesson ${l.n} guide</a>
+        <p class="small">Opens in a new tab. Keep this page open too. You’ll need it for the activities and to check answers.</p>`
+               : `<span class="locked">Not open yet</span>
+        <p class="small">Your teacher will open this guide when we start this lesson.</p>`}
       </div></div>
 
       ${(l.resources || []).filter(r => r.url).length ? `<div class="card step"><div class="num">${step++}</div><div>
@@ -221,7 +227,7 @@
 
       ${l.extra && typeof EXTRAS === 'object' && EXTRAS[l.extra] ? `<div class="card step"><div class="num">${step++}</div><div>${EXTRAS[l.extra].html()}</div></div>` : ''}
 
-      ${checks ? `<div class="card step"><div class="num">${step++}</div><div>
+      ${checks && open ? `<div class="card step"><div class="num">${step++}</div><div>
         <h3>Check your answers</h3>
         <p>Your guide tells you when to open each check. Don’t erase your first answers. Add a note if you missed something.</p>
         ${checks}</div></div>` : ''}
@@ -260,7 +266,7 @@
     if (!gr) home();
     else if (!m[2] || !u) grade(gr);
     else if (m[4]) study(gr, u);
-    else if (l && (statusOf(l) === 'ready' || statusOf(l) === 'teacher')) lesson(gr, u, l);
+    else if (l && statusOf(l) !== 'soon') lesson(gr, u, l);   // every built lesson has a page, open or not
     else unit(gr, u);
     window.scrollTo(0, 0);
   }
