@@ -16,7 +16,7 @@ SITE.grades.push({
     {
       n: 1, title: 'Sensing the School', theme: 'teal',
       question: 'What can a tiny computer measure, and can we trust its numbers?',
-      blurb: 'Program a micro:bit to measure light, temperature and sound. Find out how accurate its readings are, calibrate them, and run an experiment of your own.',
+      blurb: 'Meet the micro:bit: light up its LEDs, use its buttons and download your code to it. Then program it to measure light, temperature and sound. Find out how accurate its readings are, calibrate them, and run an experiment of your own.',
       project: { key: 'g7-u1-project', title: 'Sensor Experiment', status: 'soon',
         text: 'Your team designs and runs an experiment with a micro:bit sensor: what to measure, how to make the readings accurate, and what your numbers can and can’t tell you.' },
       lessons: []
