@@ -241,9 +241,96 @@ SITE.grades.push({
             'Wrap Up: Question 6 uses your own flowchart.'
           ]
         },
-        { n: 7, title: "Trace and Debug", key: 'g6-u2-l7', status: 'soon', q: "How do you find the mistake in someone else's algorithm?" },
-        { n: 8, title: "Algorithms All Around", key: 'g6-u2-l8', status: 'soon', q: "Where are algorithms hiding in the world around me?" },
-        { n: 9, title: "Troubleshoot Like a Tech", key: 'g6-u2-l9', status: 'soon', q: "How do tech support people find the problem so fast?" },
+        {
+          n: 7, title: "Trace and Debug", key: 'g6-u2-l7', status: 'ready',
+          q: "How do you find the mistake in someone else's algorithm?",
+          review: {
+            big: "Trace it exactly, compare what you expected with what happened, then fix and test again.",
+            text: [
+              "To find a bug, trace the flowchart with a test case and follow every arrow exactly as drawn. Write the <b>expected result</b> (what should happen) and the <b>actual result</b> (what really happens). If they don’t match, there’s a bug.",
+              "Three common flowchart bugs: a <b>dead end</b> (a path that never reaches an ending), an unlabeled branch (you can’t tell which arrow is Yes), and an <b>infinite loop</b> (a path that repeats forever because nothing changes). After a fix, run the same test case again."
+            ],
+            words: [
+              ["dead end", "A path that stops before it reaches an ending.", "“Go to C,” but there is no C"],
+              ["infinite loop", "A loop that never stops, because nothing changes each time around.", "Asking “Is it full?” over and over without adding water"],
+              ["expected result", "What should happen when you run a test case.", "Expected: Buy hot lunch"],
+              ["actual result", "What really happens when you follow the algorithm exactly.", "Actual: Stuck at C"]
+            ]
+          },
+          plan: ["Warm-up: Directions That Didn’t Work", "Read This First: Three Kinds of Bugs", "Part 1: Bug Hunt", "Part 2: Plant a Bug", "Part 3: Debug Your Partner’s Flowchart", "Wrap Up"],
+          checks: [{
+            label: "Check: Bug Hunt", when: "after Questions 2 and 3",
+            html: "<table><tr><th>Flowchart</th><th>Expected</th><th>Actual</th><th>Bug</th></tr><tr><td>1. No lunch, no money</td><td>Some way to get lunch, like asking the office</td><td>Stuck: “Go to C,” but there is no C</td><td><b>Dead end</b></td></tr><tr><td>2. 10°F outside</td><td>Indoor recess</td><td>Can’t tell which arrow to follow</td><td><b>Unlabeled branch</b></td></tr><tr><td>3. Empty bottle</td><td>Fill it, then put the cap on</td><td>Asks “Is the bottle full?” forever</td><td><b>Infinite loop</b></td></tr></table><p><b>Fixes (Question 3):</b> 1) Add C, or an ending such as “End 3: Ask the office for a lunch.” 2) Label Arrow 1 <b>Yes</b> and Arrow 2 <b>No</b>. 3) On the No path, add a step that changes something, such as “Press the button for 3 seconds,” before going back to A.</p>"
+          }, {
+            label: "Check: Debugging Steps", when: "after Question 7",
+            html: "<p>Check your debugging against this list:</p><ul><li>You wrote a test case for <b>every ending</b> of your partner’s flowchart.</li><li>For each test you wrote the expected result <b>and</b> the actual result from tracing it exactly.</li><li>A test that didn’t match pointed you to the bug, and you named it: dead end, unlabeled branch or infinite loop.</li><li>Your partner fixed the bug and ran the failed test again, and it matched.</li></ul>"
+          }],
+          finish: [
+            "Warm-up: Question 1 is answered.",
+            "Part 1: Question 2 has expected, actual and the kind of bug for all three flowcharts. Question 3 has a fix for each, and you opened the check.",
+            "Part 2: Question 4 has your flowchart with one planted bug. Question 5 says what you planted.",
+            "Part 3: Question 6 has at least three test cases for your partner’s flowchart. Question 7 is answered, and your own flowchart is fixed.",
+            "Wrap Up: Question 8 uses expected and actual."
+          ]
+        },
+        {
+          n: 8, title: "Algorithms All Around", key: 'g6-u2-l8', status: 'ready',
+          q: "Where are algorithms hiding in the world around me?",
+          review: {
+            big: "Every machine that “decides” is following an algorithm someone wrote.",
+            text: [
+              "A <b>system</b> is a set of parts that work together, like a traffic light or a vending machine. Systems take <b>inputs</b>, make decisions, and produce <b>outputs</b>.",
+              "An <b>edge case</b> is an unusual situation, like pressing a button before paying. A person can figure out what to do, but a computer only handles the cases someone planned for. That’s why programmers ask “What if…?” and test edge cases."
+            ],
+            words: [
+              ["system", "A set of parts that work together to do a job.", "A traffic light"],
+              ["input", "Information that goes into a system.", "A coin, a button press, a car driving up"],
+              ["output", "What comes out of a system or what it does.", "A snack drops, the light turns green"],
+              ["edge case", "An unusual situation the algorithm still has to handle.", "Pressing B4 when B4 is sold out"]
+            ]
+          },
+          plan: ["Warm-up: Machines That Decide", "Read This First: Inputs, Decisions, Outputs", "Part 1: Take It Apart", "Part 2: Draw a System", "Part 3: Edge Cases", "Wrap Up"],
+          checks: [{
+            label: "Check: Take It Apart", when: "after Question 2",
+            html: "<p>Your words can be different. Check that they mean the same thing.</p><table><tr><th>System</th><th>Inputs</th><th>Decisions</th><th>Outputs</th></tr><tr><td>Automatic door</td><td>A motion sensor sees a person</td><td>Is someone in front of the door? Is someone still in the doorway?</td><td>The door opens, waits, then closes</td></tr><tr><td>Crosswalk button</td><td>The button press · a timer</td><td>Was the button pressed? Is it time for the walk signal?</td><td>The WALK sign and countdown · the traffic light turns red</td></tr><tr><td>Microwave</td><td>The time you type · Start · the door sensor</td><td>Is the door closed? Has the time run out?</td><td>It heats · the countdown shows · it beeps and stops</td></tr></table>"
+          }],
+          finish: [
+            "Warm-up: Question 1 is answered.",
+            "Part 1: Question 2 has inputs, decisions and outputs for all three systems, and you opened the check.",
+            "Part 2: Question 3 has your flowchart with at least two decisions and every arrow labeled.",
+            "Part 3: Question 4 has three edge cases, and your flowchart handles all three.",
+            "Wrap Up: Question 5 uses one of your edge cases."
+          ]
+        },
+        {
+          n: 9, title: "Troubleshoot Like a Tech", key: 'g6-u2-l9', status: 'ready',
+          q: "How do tech support people find the problem so fast?",
+          review: {
+            big: "Start with the symptom. Ask yes-or-no questions until you find the cause.",
+            text: [
+              "A <b>help desk</b> is the team people call when their technology isn’t working. The <b>symptom</b> is what you see (“no sound”). The <b>cause</b> is why it happens (“the volume is muted”). One symptom can have many causes.",
+              "A <b>decision tree</b> is a flowchart of yes-or-no questions. Each answer rules out some causes until one is left. Techs put the easiest and most likely checks first, so most problems are fixed in the first question or two."
+            ],
+            words: [
+              ["help desk", "The people who help others fix technology problems.", "The school’s tech office"],
+              ["symptom", "What you notice that tells you something is wrong.", "“The video has no sound”"],
+              ["cause", "The reason the problem is happening.", "The Chromebook is muted"],
+              ["decision tree", "A flowchart of yes-or-no questions that leads to the cause of a problem.", "Is it muted? → Are headphones plugged in? → …"]
+            ]
+          },
+          plan: ["Warm-up: Call the Help Desk", "Read This First: Symptom, Then Cause", "Part 1: Symptom or Cause?", "Part 2: Use a Decision Tree", "Part 3: Build a Tree and Play Help Desk", "Wrap Up"],
+          checks: [{
+            label: "Check: Help Desk Tickets", when: "after Questions 2 to 4",
+            html: "<p><b>Question 2:</b> Battery at 0%: cause. “View only”: symptom. Shared with Viewer access: cause. Wrong letters: symptom. Keyboard language changed: cause.</p><table><tr><th>Ticket</th><th>Path</th><th>Fix</th></tr><tr><td>Google works, goggle.cmo doesn’t</td><td>A: Yes, B: Yes, C: No</td><td>End 4: Fix the spelling</td></tr><tr><td>Nothing loads, not even Google</td><td>A: Yes, B: No</td><td>End 2: Restart the Chromebook</td></tr><tr><td>Other sites work, spelled right</td><td>A: Yes, B: Yes, C: Yes</td><td>End 3: The site may be blocked. Tell the teacher.</td></tr></table><p><b>Question 4:</b> Wi-Fi comes first because it’s quick to check and a very likely cause. If there’s no Wi-Fi, nothing loads, so checking the spelling would be a waste of time.</p>"
+          }],
+          finish: [
+            "Warm-up: Question 1 is answered.",
+            "Part 1: Question 2 has Symptom or Cause for every statement.",
+            "Part 2: Question 3 has the path and fix for all three tickets. Question 4 is answered, and you opened the check.",
+            "Part 3: Question 5 has four questions in order. Question 6 is answered after playing help desk.",
+            "Wrap Up: Question 7 uses all three words."
+          ]
+        },
         { n: 10, title: "Project: Plan Your Flowchart", key: 'g6-u2-l10', status: 'soon', q: "What would a stuck classmate need to check first?" },
         { n: 11, title: "Project: Test Every Path", key: 'g6-u2-l11', status: 'soon', q: "Does every path lead to a fix?" },
         { n: 12, title: "Project: Help Desk Showcase", key: 'g6-u2-l12', status: 'soon', q: "Can someone fix the problem using only my flowchart?" }
