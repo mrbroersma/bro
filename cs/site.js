@@ -231,7 +231,7 @@
       <div class="card step"><div class="num">${step++}</div><div>
         <h3>Sit with your partner and open your guide</h3>
         <p>Each person clicks the button. It makes <b>your own copy</b>, already shared with your teacher. Click it again any time to get back to the same copy.</p>
-        ${open ? `<a class="btn" href="${startUrl(l.key)}" target="_blank" rel="noopener">Open my Lesson ${l.n} guide</a>
+        ${open ? `<a class="btn" href="${startUrl(l.key)}" target="_blank" rel="noopener">${esc(l.button || 'Open my Lesson ' + l.n + ' guide')}</a>
         <p class="small">Opens in a new tab. Keep this page open too. You’ll need it for the activities and to check answers.</p>`
                : `<span class="locked">Not open yet</span>
         <p class="small">Your teacher will open this guide when we start this lesson.</p>`}

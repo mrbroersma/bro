@@ -331,9 +331,27 @@ SITE.grades.push({
             "Wrap Up: Question 7 uses all three words."
           ]
         },
-        { n: 10, title: "Project: Plan Your Flowchart", key: 'g6-u2-l10', status: 'soon', q: "What would a stuck classmate need to check first?" },
-        { n: 11, title: "Project: Test Every Path", key: 'g6-u2-l11', status: 'soon', q: "Does every path lead to a fix?" },
-        { n: 12, title: "Project: Help Desk Showcase", key: 'g6-u2-l12', status: 'soon', q: "Can someone fix the problem using only my flowchart?" }
+        {
+          // Project days use the unit project's guide and registry row, so they open when the project opens.
+          n: 10, title: "Project Day 1: Plan Your Flowchart", key: 'g6-u2-project', status: 'ready', button: 'Open my project guide',
+          q: "What would a stuck classmate need to check first?",
+          about: ["Today you start the Help Desk Flowchart project. It uses one project guide for all three days, the same one you open from the Unit 2 page.", "Day 1: work through Parts 1 to 3. Pick a Chromebook problem, list its causes, put the checks in order and draw your flowchart."],
+          finish: ["Day 1: Question 1 names your problem and symptom. Question 2 lists at least four causes, with a check and a fix for each. Question 3 puts the checks in order.", "Day 1: Question 4 has your flowchart, and it passes every Check Yourself item."]
+        },
+        {
+          // Project days use the unit project's guide and registry row, so they open when the project opens.
+          n: 11, title: "Project Day 2: Test Every Path", key: 'g6-u2-project', status: 'ready', button: 'Open my project guide',
+          q: "Does every path lead to a fix?",
+          about: ["Open the same Help Desk Flowchart project guide you used on Day 1. Your work is still there.", "Day 2: work through Parts 4 to 6. Write a test case for every ending, have a classmate test your flowchart while you test theirs, then fix and retest."],
+          finish: ["Day 2: Question 5 has a test case for every ending. Question 6 has the results for every test and your tester’s name.", "Day 2: Questions 7 and 8 explain a change you made and how it retested."]
+        },
+        {
+          // Project days use the unit project's guide and registry row, so they open when the project opens.
+          n: 12, title: "Project Day 3: Help Desk Showcase", key: 'g6-u2-project', status: 'ready', button: 'Open my project guide',
+          q: "Can someone fix the problem using only my flowchart?",
+          about: ["Open the same Help Desk Flowchart project guide one more time.", "Day 3: Part 7 is the showcase. Classmates try to fix your problem using only your flowchart. Then finish the Wrap Up and check your work against the rubric at the end of the guide."],
+          finish: ["Day 3: Question 9 has feedback from at least two visitors. Questions 10 and 11 are answered.", "Every item in Before You Finish is checked, and you used the rubric to check your project."]
+        }
       ]
     },
     {
