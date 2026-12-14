@@ -30,17 +30,17 @@ SITE.grades.push({
       n: 1, title: 'Digital Launch', theme: 'blue',
       question: 'How do I work smart, safe and fair on a computer?',
       blurb: 'Log in, organize your Drive, format documents, keep your accounts safe and credit the work you use.',
-      project: { key: 'g6-u1-project', title: 'New Student Survival Guide', status: 'soon',
+      project: { key: 'g6-u1-project', title: 'New Student Survival Guide', status: 'ready',
         text: 'Build a short guide for a student who joins our class in the middle of the year.' },
       lessons: [
-        { n: 1, title: "Welcome to Computer Science", key: 'g6-u1-l1', status: 'soon', q: "What is computer science, anyway?" },
-        { n: 2, title: "Lock It Down", key: 'g6-u1-l2', status: 'soon', q: "How do I keep my account and my Chromebook safe?" },
-        { n: 3, title: "A Place for Everything", key: 'g6-u1-l3', status: 'soon', q: "Where did my file go?" },
-        { n: 4, title: "Make It Readable", key: 'g6-u1-l4', status: 'soon', q: "What makes a document easy to read?" },
-        { n: 5, title: "Show, Don't Tell", key: 'g6-u1-l5', status: 'soon', q: "How can a picture explain a step better than words?" },
-        { n: 6, title: "Whose Is It?", key: 'g6-u1-l6', status: 'soon', q: "Can I use any picture I find online?" },
-        { n: 7, title: "Fix It Yourself", key: 'g6-u1-l7', status: 'soon', q: "What should I try before I raise my hand?" },
-        { n: 8, title: "Survival Guide Showcase", key: 'g6-u1-l8', status: 'soon', q: "What does a new student need to know first?" }
+        { n: 1, title: "Welcome to Computer Science", key: 'g6-u1-l1', status: 'ready', q: "What is computer science, anyway?" },
+        { n: 2, title: "Lock It Down", key: 'g6-u1-l2', status: 'ready', q: "How do I keep my account and my Chromebook safe?" },
+        { n: 3, title: "A Place for Everything", key: 'g6-u1-l3', status: 'ready', q: "Where did my file go?" },
+        { n: 4, title: "Make It Readable", key: 'g6-u1-l4', status: 'ready', q: "What makes a document easy to read?" },
+        { n: 5, title: "Show, Don't Tell", key: 'g6-u1-l5', status: 'ready', q: "How can a picture explain a step better than words?" },
+        { n: 6, title: "Whose Is It?", key: 'g6-u1-l6', status: 'ready', q: "Can I use any picture I find online?" },
+        { n: 7, title: "Fix It Yourself", key: 'g6-u1-l7', status: 'ready', q: "What should I try before I raise my hand?" },
+        { n: 8, title: "Survival Guide Showcase", key: 'g6-u1-l8', status: 'ready', q: "What does a new student need to know first?" }
       ]
     },
     {
