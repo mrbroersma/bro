@@ -8,6 +8,13 @@ const SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbzbF
 // If it's empty, every lesson shows "Not open yet".
 const STATUS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS3Y6aJuPCsq3oookTnhnZ8WrRMWppMpDOjgdkTgL8hQom_gaMC6QbSFi6jKtg7VKR9tTEBIHD56Of2/pub?gid=7001&single=true&output=csv';
 
+// The new assignment system ("All My Classes" script + "Assignment Registry (new system)"), being tested.
+// Lessons whose key starts with one of NEW_KEYS use it; every other lesson keeps using the two settings above.
+// NEW_STATUS_URL: the new registry's Website tab, published to the web as CSV. Empty: those lessons show "Not open yet".
+const NEW_KEYS = ['g7-u1-'];
+const NEW_SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbxYTRUeeUmyBpnyJaWnOhgzpFA6ApII1OsIJqfnsyvryiAoQ7Uf2vOV3nvtY-reKOGm/exec';
+const NEW_STATUS_URL = '';
+
 // Unit color themes, the same six CFDA uses.
 const THEMES = {
   blue:   { main: '#1F5FA8', light: '#E3EDF8', dark: '#1F2A44' },

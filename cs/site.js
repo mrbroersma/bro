@@ -27,24 +27,33 @@
 
   // Which lessons are open, from the registry's published "Website" tab (STATUS_URL in course.js).
   // No STATUS_URL: nothing is open. Sheet unreachable: show everything that's built, like CFDA.
-  let OPEN = {};
-  async function loadStatus() {
-    if (!STATUS_URL) return;
+  // Lessons in NEW_KEYS read the new registry's tab (NEW_STATUS_URL) instead.
+  let OPEN = {}, NEW_OPEN = {};
+  async function readStatus(url) {
+    if (!url) return {};
     try {
-      const r = await fetch(STATUS_URL + (STATUS_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
-      if (!r.ok) { OPEN = null; return; }
+      const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return null;
       const map = {};
       (await r.text()).split(/\r?\n/).slice(1).forEach(line => {
         const [key, open] = line.split(',').map(x => x.replace(/"/g, '').trim());
         if (key) map[key.toLowerCase()] = (open || '').toUpperCase() === 'TRUE';
       });
-      OPEN = map;
-    } catch (e) { OPEN = null; }
+      return map;
+    } catch (e) { return null; }
   }
-  const isOpen = key => preview() || OPEN === null || OPEN[String(key).toLowerCase()] === true;
+  async function loadStatus() {
+    [OPEN, NEW_OPEN] = await Promise.all([readStatus(STATUS_URL),
+      typeof NEW_STATUS_URL === 'string' ? readStatus(NEW_STATUS_URL) : {}]);
+  }
+  const isNew = key => typeof NEW_KEYS !== 'undefined' && NEW_KEYS.some(p => String(key).toLowerCase().startsWith(p));
+  const isOpen = key => {
+    const map = isNew(key) ? NEW_OPEN : OPEN;
+    return preview() || map === null || map[String(key).toLowerCase()] === true;
+  };
   const statusOf = l => l.status === 'soon' ? 'soon' : (isOpen(l.key) ? l.status : 'closed');
   // In preview, guide buttons open the master guide for the teacher (the script checks it's the teacher).
-  const startUrl = key => SCRIPT_URL + '?a=' + encodeURIComponent(key) + (preview() ? '&preview=1' : '');
+  const startUrl = key => (isNew(key) ? NEW_SCRIPT_URL : SCRIPT_URL) + '?a=' + encodeURIComponent(key) + (preview() ? '&preview=1' : '');
 
   function theme(u) {
     const c = (u && THEMES[u.theme]) || { main: '#0048B0', light: '#E6EEF9', dark: '#0B1F44' };
