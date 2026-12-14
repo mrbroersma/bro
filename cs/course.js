@@ -13,7 +13,7 @@ const STATUS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS3Y6aJuPCsq
 // NEW_STATUS_URL: the new registry's Website tab, published to the web as CSV. Empty: those lessons show "Not open yet".
 const NEW_KEYS = ['g7-u1-'];
 const NEW_SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbxYTRUeeUmyBpnyJaWnOhgzpFA6ApII1OsIJqfnsyvryiAoQ7Uf2vOV3nvtY-reKOGm/exec';
-const NEW_STATUS_URL = '';
+const NEW_STATUS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSCjI57jUKDd7q4bxyAsVkO63cbknBT287kzyrmZUROg1YyBbmmDW-lgPHax49tZnjCou6IAoO5AWAT/pub?gid=1&single=true&output=csv';
 
 // Unit color themes, the same six CFDA uses.
 const THEMES = {
