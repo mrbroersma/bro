@@ -3,7 +3,9 @@
 //   title: the site's name   url: its address   text: one short line about what students do there
 window.RESOURCES = [
     { group: 'Games that teach coding', sites: [
-      { title: 'Compute It', url: 'https://compute-it.toxicode.fr/', text: 'You are the computer! Read each short program and steer your character along the path to win the level.' }
+      { title: 'Compute It', url: 'https://compute-it.toxicode.fr/', text: 'You are the computer! Read each short program and steer your character along the path to win the level.' },
+      { title: 'Little Dot Adventure', url: 'https://little-dot.toxicode.fr/', text: 'Guide the little dot to the orange spot. Plan each move, then reset and try again until you land it.' },
+      { title: 'Code with The Grinch', url: 'https://www.grinchhourofcode.com/game.html', text: 'Snap blocks together to program the Grinch\'s drone and sleigh through 20 levels, then build your own level.' }
     ] },
     { group: 'Places we build', sites: [
       { title: 'Scratch', url: 'https://scratch.mit.edu/', text: 'Make stories, games and animations with blocks.' },
