@@ -292,8 +292,6 @@
       <div class="hero home"><img src="logo-white.svg" alt="DeMotte Christian High School">
       <div class="words"><h1>${esc(COURSE.title)}</h1>
       <div class="q">Pick your unit, then today’s lesson. Each lesson page tells you exactly what to do.</div></div></div>
-      <ul class="lessons units"><li><a href="/resources/" style="--main:#13807A;--light:#E0F2F1"><span class="n">🌐</span><span class="t"><b>Websites &amp; Resources</b>
-        <span class="small">Coding games and other sites, shared with the middle school classes.</span></span></a></li></ul>
       ${A ? `<h2>About this course</h2><div class="card">${A.facts ? `<p class="eyebrow" style="color:var(--royal)">${esc(A.facts)}</p>` : ''}
         ${A.intro.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}
       <h2>Units</h2>
