@@ -108,7 +108,7 @@
         <div class="drop">
           ${open.length ? `<ul class="lessons">${open.map(l => `<li><a href="${base}/l${l.n}"><span class="n">${l.n}</span><span class="t"><b>${esc(l.title)}</b>${l.q ? `<span class="small">${esc(l.q)}</span>` : ''}</span>${statusOf(l) === 'closed' ? '<span class="pill closed">Not open yet</span>' : ''}</a></li>`).join('')}</ul>`
                         : '<p class="small">No lessons are posted yet.</p>'}
-          <p class="small"><a href="${base}">Unit ${u.n} page: study guide, slides and quizzes →</a></p>
+          <p class="small"><a href="${base}">Unit ${u.n} page: study guide and slides →</a></p>
         </div></details></li>`;
   }
 
@@ -184,11 +184,6 @@
       ${u.slides ? `<div class="card step"><div class="num">▶</div><div><h3>Unit slides</h3>
         <p class="small">The slides from class: each lesson's goal, key words and wrap-up question.</p>
         <a class="btn ghost" href="${esc(u.slides)}" target="_blank" rel="noopener">Open the Unit ${u.n} slides</a></div></div>` : ''}
-      ${(u.quizzes || []).map(q => `<div class="card step"><div class="num">✎</div><div><h3>${esc(q.title)}</h3>
-        <p class="small">${esc(q.text || '')}${studied.length ? ` Study with the <a href="${g(gr.n)}/u${u.n}/study">Unit ${u.n} study guide</a>.` : ''}</p>
-        ${isOpen(q.key) ? `<a class="btn" href="${startUrl(q.key)}" target="_blank" rel="noopener">Start ${esc(q.title)}</a>
-          <p class="small">Work on your own: no AI, notes or other tabs. You can submit once.</p>`
-                        : '<span class="locked">Not open yet</span>'}</div></div>`).join('')}
       <h2>Lessons</h2>
       ${u.lessons.length ? '' : '<p class="small">Lessons for this unit will be posted here soon.</p>'}
       <ul class="lessons">${u.lessons.map(l => {

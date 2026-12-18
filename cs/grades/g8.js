@@ -24,7 +24,6 @@ SITE.grades.push({
       slides: 'https://docs.google.com/presentation/d/1SfdfdJba-I_8z1zzPyj0gJTezZGITQA31Dq2TX-fgYA/edit?usp=sharing',
       question: 'How do programmers avoid writing the same code twice?',
       blurb: 'Draw patterns and animations on the micro:bit with loops inside loops, conditions that check more than one thing, and functions that take parameters. Then build a function library another team can use.',
-      quizzes: [{ key: 'g8-u1-quiz1', title: 'Quiz 1', text: 'Covers Lessons 1 to 5: coordinates, loops, conditions, animation and button events.' }],
       project: { key: 'g8-u1-project', title: 'Function Library', status: 'soon',
         text: 'Your team builds and documents a small library of micro:bit functions, tests it, and then builds a program with another team’s library and gives them credit.' },
       lessons: [

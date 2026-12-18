@@ -14,8 +14,7 @@
 //
 // A unit can have slides: the share link to its Google Slides deck (made in General/slides). Set the deck to
 // "Anyone at DeMotte Christian with the link can view" so students can open it from the unit page.
-// A unit can list quizzes: [{ key, title, text }]. Each shows on the unit page with a Start button while its
-// registry row is Open. The quiz itself is a Google Form built from the registry's Quiz Bank tab.
+// Quizzes and tests are Google Forms posted in Google Classroom, so they aren't listed here.
 
 SITE.grades.push({
   n: 6,
