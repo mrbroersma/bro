@@ -11,7 +11,7 @@ const STATUS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS3Y6aJuPCsq
 // The new assignment system ("All My Classes" script + "Assignment Registry (new system)"), being tested.
 // Lessons whose key starts with one of NEW_KEYS use it; every other lesson keeps using the two settings above.
 // NEW_STATUS_URL: the new registry's Website tab, published to the web as CSV. Empty: those lessons show "Not open yet".
-const NEW_KEYS = ['g7-', 'g8-', 'g6-u2-l2'];   // g6-u2-l2 moved 2026-12-13; all of Grade 8 moved 2026-12-17 (semester 2); the rest of Grade 6 stays on the old system
+const NEW_KEYS = ['g6-', 'g7-', 'g8-'];   // every CS grade is on the new system: Grade 7 2026-12-13, Grade 8 (semester 2) and Grade 6 2026-12-17
 const NEW_SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbxYTRUeeUmyBpnyJaWnOhgzpFA6ApII1OsIJqfnsyvryiAoQ7Uf2vOV3nvtY-reKOGm/exec';
 const NEW_STATUS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSCjI57jUKDd7q4bxyAsVkO63cbknBT287kzyrmZUROg1YyBbmmDW-lgPHax49tZnjCou6IAoO5AWAT/pub?gid=1&single=true&output=csv';
 
