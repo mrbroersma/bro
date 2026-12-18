@@ -102,6 +102,9 @@ h2 { font-family: var(--head); color: var(--navy); font-size: 1.6rem; margin: 0 
 .mbtn:hover, .mbtn:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(13,43,94,.12); outline: none; }
 .mbtn.slides { background: var(--cd); color: #fff; border-color: var(--cd); }
 .mbtn.slides .sub { color: rgba(255,255,255,.75); }
+.mbtn.wait { opacity: .45; pointer-events: none; }
+.mbtn.locked { background: #F3F4F6; color: var(--muted); border-style: dashed; cursor: default; }
+.mbtn.locked:hover { transform: none; box-shadow: none; }
 .mbtn.assign { border-color: var(--c); color: var(--c); }
 .mbtn.classroom { background: #1E8E3E; border-color: #1E8E3E; color: #fff; }
 .mbtn.classroom .sub { color: rgba(255,255,255,.8); }

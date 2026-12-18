@@ -352,7 +352,6 @@
     theme(u); crumbs([['Unit ' + u.n, u.title, '#/u' + u.n], ['Lesson ' + l.n, l.title, '#/u' + u.n + '/l' + l.n]]);
     document.title = 'Lesson ' + l.n + ': ' + l.title;
     const open = isOpen(l.key);   // Open in the registry: the guide button and the answer checks show
-    const total = (l.plan || []).reduce((a, p) => a + p[1], 0);
     const gl = typeof GEMS === 'undefined' ? {} : GEMS;
     const starterBox = (g, k) => `<p class="small">Open <a href="https://gemini.google.com/app" target="_blank" rel="noopener">gemini.google.com</a>, start a new chat, copy this, paste it in and press Enter.${g.after ? ' ' + esc(g.after) : ''}</p>
         <pre id="sp-${k}">${esc(g.starter)}</pre><button class="btn ghost" data-copy="sp-${k}">Copy starter prompt</button>`;
@@ -388,21 +387,13 @@
       ${(() => { const cf = cfFor(u), ids = cf && cf.lessons[l.n];
         return ids ? clientCard(u, cf.lessonBoxTitle || 'Your client: what you need today', ids, { link: true, note: cf.lessonNotes && cf.lessonNotes[l.n] }) : ''; })()}
 
-      ${l.plan ? `<div class="card step"><div class="num">2</div><div>
-        <h3>Work through the guide in order</h3>
-        <p>Partner A reads each step out loud. Partner B keeps time. Switch at each Part.</p>
-        <table class="plan"><tr><th>Part</th><th>Time</th></tr>
-        ${l.plan.map(p => `<tr><td>${esc(p[0])}</td><td>${p[1]} min</td></tr>`).join('')}
-        <tr><td><b>Total</b></td><td><b>${total} min</b></td></tr></table>
-        <p class="small">Stuck? 1) Reread the step. 2) Ask your partner. 3) Raise your hand.</p>
-      </div></div>` : ''}
 
-      ${checks && open ? `<div class="card step"><div class="num">3</div><div>
+      ${checks && open ? `<div class="card step"><div class="num">2</div><div>
         <h3>Check your answers</h3>
         <p>Your guide tells you when to open each check. Don’t erase your first answers. Add a note if you missed something.</p>
         ${checks}</div></div>` : ''}
 
-      ${l.finish ? `<div class="card step"><div class="num">${checks && open ? 4 : 3}</div><div>
+      ${l.finish ? `<div class="card step"><div class="num">${checks && open ? 3 : 2}</div><div>
         <h3>Before you finish</h3><ul class="finish">${l.finish.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
         <p class="small">Your guide saves by itself. There is nothing to turn in.</p></div></div>` : ''}
 

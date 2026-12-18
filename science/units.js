@@ -8,6 +8,10 @@ window.SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbwY
 
 // The new assignment system ("All My Classes" script). A topic whose materials say newScript: true
 // opens its guide here instead, using the new registry's key (like sci8-u2-t11). Moved one topic at a time.
+// STATUS_URL: the new registry's Website tab (published CSV of key,open). It also copies the old Science registry's
+// open boxes, so a topic's Activity Guide button shows only once its guide is checked Open (old or new registry).
+// A key missing from the list (or the list not loading) leaves the button showing; the guide script still checks Open.
+window.STATUS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSCjI57jUKDd7q4bxyAsVkO63cbknBT287kzyrmZUROg1YyBbmmDW-lgPHax49tZnjCou6IAoO5AWAT/pub?gid=1&single=true&output=csv';
 window.NEW_SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbxYTRUeeUmyBpnyJaWnOhgzpFA6ApII1OsIJqfnsyvryiAoQ7Uf2vOV3nvtY-reKOGm/exec';
 
 // TEACHER PREVIEW — open any page with ?preview on the end (bro.dmcsemail.org/science/?preview) to turn it on or
