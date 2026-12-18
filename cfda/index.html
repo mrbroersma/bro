@@ -344,13 +344,14 @@
       <ul class="lessons">${u.lessons.map(l => {
         const inner = `<span class="n">${l.n}</span><span class="t"><b>${esc(l.title)}</b>${l.q ? `<span class="small">${esc(l.q)}</span>` : ''}</span>${pill(l)}`;
         const st = statusOf(l);
-        return `<li>${st === 'soon' || st === 'closed' ? `<span class="off">${inner}</span>` : `<a href="#/u${u.n}/l${l.n}">${inner}</a>`}</li>`;
+        return `<li>${st === 'soon' ? `<span class="off">${inner}</span>` : `<a href="#/u${u.n}/l${l.n}">${inner}</a>`}</li>`;
       }).join('')}</ul>`;
   }
 
   function lesson(u, l) {
     theme(u); crumbs([['Unit ' + u.n, u.title, '#/u' + u.n], ['Lesson ' + l.n, l.title, '#/u' + u.n + '/l' + l.n]]);
     document.title = 'Lesson ' + l.n + ': ' + l.title;
+    const open = isOpen(l.key);   // Open in the registry: the guide button and the answer checks show
     const total = (l.plan || []).reduce((a, p) => a + p[1], 0);
     const gl = typeof GEMS === 'undefined' ? {} : GEMS;
     const starterBox = (g, k) => `<p class="small">Open <a href="https://gemini.google.com/app" target="_blank" rel="noopener">gemini.google.com</a>, start a new chat, copy this, paste it in and press Enter.${g.after ? ' ' + esc(g.after) : ''}</p>
@@ -378,8 +379,9 @@
         ${l.group
           ? `<p>This is a <b>group</b> guide. <b>One person</b> clicks the button and types in teammates’ emails. Everyone else clicks it after that and gets the same file.</p>`
           : `<p>Each person clicks the button. It makes <b>your own copy</b>, already shared with your teacher. Click it again any time to get back to the same copy.</p>`}
-        <a class="btn" href="${startUrl(l.key)}" target="_blank" rel="noopener">Open my Lesson ${l.n} guide</a>
-        <p class="small">Opens in a new tab. Keep this page open too. You’ll need it to check answers.</p>
+        ${open ? `<a class="btn" href="${startUrl(l.key)}" target="_blank" rel="noopener">Open my Lesson ${l.n} guide</a>
+        <p class="small">Opens in a new tab. Keep this page open too. You’ll need it to check answers.</p>`
+               : `<span class="locked">Your teacher will open this guide when we start this lesson.</span>`}
         ${gems}
         ${(l.links || []).map(k => `<p style="margin-top:12px"><a class="btn ghost" href="${esc(k[1])}" target="_blank" rel="noopener">${esc(k[0])}</a>${k[2] ? `<br><span class="small">${esc(k[2])}</span>` : ''}</p>`).join('')}
       </div></div>
@@ -395,12 +397,12 @@
         <p class="small">Stuck? 1) Reread the step. 2) Ask your partner. 3) Raise your hand.</p>
       </div></div>` : ''}
 
-      ${checks ? `<div class="card step"><div class="num">3</div><div>
+      ${checks && open ? `<div class="card step"><div class="num">3</div><div>
         <h3>Check your answers</h3>
         <p>Your guide tells you when to open each check. Don’t erase your first answers. Add a note if you missed something.</p>
         ${checks}</div></div>` : ''}
 
-      ${l.finish ? `<div class="card step"><div class="num">${checks ? 4 : 3}</div><div>
+      ${l.finish ? `<div class="card step"><div class="num">${checks && open ? 4 : 3}</div><div>
         <h3>Before you finish</h3><ul class="finish">${l.finish.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
         <p class="small">Your guide saves by itself. There is nothing to turn in.</p></div></div>` : ''}
 
@@ -577,7 +579,7 @@
     else if (m[3] && cfFor(u)) casePage(u);
     else if (m[2]) {
       const l = u.lessons.find(x => x.n === +m[2]);
-      l && (statusOf(l) === 'ready' || statusOf(l) === 'teacher') ? lesson(u, l) : unit(u);
+      l && statusOf(l) !== 'soon' ? lesson(u, l) : unit(u);   // closed lessons have a page too; only the guide and checks wait
     } else unit(u);
     if (keepScroll !== true) window.scrollTo(0, 0);
   }
