@@ -1,5 +1,5 @@
 // Shared settings for cs.dmcsemail.org. Loaded first; each grade file in grades/ adds itself to SITE.grades.
-// Layout and styles follow the CFDA site (cfda.dmcsemail.org) so every course looks the same.
+// Layout and styles follow the CFDA site (/cfda/) so every course looks the same.
 
 // The copy service (Apps Script web app). A guide button opens SCRIPT_URL?a=<key>.
 const SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbzbFMejt0eoHZ5VyjCDg1ZqWB5XvNC8V7-2oOq8iYImcwRpbBEMeIV5jUn0e_Hb8p0l/exec';
@@ -35,6 +35,6 @@ const SITE = {
   cfda: {
     title: 'CFDA: Computing Foundations for a Digital Age',
     text: 'High school computer science.',
-    url: 'https://cfda.dmcsemail.org/'
+    url: '/cfda/'
   }
 };

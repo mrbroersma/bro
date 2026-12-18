@@ -84,7 +84,7 @@
       <h2>Middle school</h2>
       <ul class="lessons units">${rows}</ul>
       <h2>High school</h2>
-      <ul class="lessons units"><li><a class="hs" href="${esc(SITE.cfda.url)}"><span class="n">HS</span><span class="t"><b>${esc(SITE.cfda.title)} ↗</b>
+      <ul class="lessons units"><li><a class="hs" href="${esc(SITE.cfda.url)}"><span class="n">HS</span><span class="t"><b>${esc(SITE.cfda.title)}</b>
         <span class="small">${esc(SITE.cfda.text)}</span></span></a></li></ul>
       ${`<h2>Websites</h2>
       <ul class="lessons units"><li><a class="web" href="/resources/"><span class="n">🌐</span><span class="t"><b>Websites &amp; Resources</b>

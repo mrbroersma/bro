@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFDA · Computing Foundations for a Digital Age</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/site.css">
+<style>
+  :root{--school:#0B1F44;--royal:#0048B0;--main:#0048B0;--light:#E6EEF9;--dark:#0B1F44;--ink:#1d2330;--muted:#5d6475;--line:#dfe2ea;--ok:#2E8B57;--okbg:#E8F4EC;--bg:#f5f7fb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:17px;line-height:1.55}
+  a{color:var(--main)}
+  .hero.home{background:linear-gradient(135deg,var(--school) 0%,#123a7a 60%,var(--royal) 100%);display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:28px}
+  .hero.home img{width:260px;max-width:100%;height:auto}
+  .hero.home .words{flex:1;min-width:240px}
+  .hero.home h1{font-size:clamp(24px,4vw,34px)}
+  nav.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;font-family:Lexend,Arial,sans-serif;font-size:15px}
+  nav.crumbs li{display:flex;align-items:center;min-width:0}
+  nav.crumbs li+li::before{content:"›";margin:0 10px;opacity:.6;font-size:18px}
+  .crumbbar{background:var(--light);border-bottom:1px solid var(--line)}
+  .crumbbar nav{max-width:960px;margin:0 auto;padding:10px 16px}
+  .crumbbar:has(ol:empty){display:none}
+  nav.crumbs a{color:var(--dark);text-decoration:none;font-weight:600;padding:4px 8px;margin:0 -8px;border-radius:6px}
+  nav.crumbs a:hover{background:rgba(0,0,0,.06)}
+  nav.crumbs li:first-child a{font-weight:700;letter-spacing:.02em}
+  nav.crumbs [aria-current]{color:var(--dark);opacity:.8;font-weight:400}
+  @media (max-width:560px){nav.crumbs .long{display:none}}
+  main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+  h1,h2,h3{font-family:Lexend,Arial,sans-serif;line-height:1.2;margin:0 0 .4em}
+  h1{font-size:clamp(26px,5vw,38px);color:var(--dark)}
+  h2{font-size:22px;color:var(--dark);margin-top:1.4em}
+  .hero{background:var(--main);color:#fff;border-radius:16px;padding:24px;margin-bottom:20px}
+  .hero h1{color:#fff}
+  .hero .q{font-size:19px;opacity:.95}
+  .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;opacity:.85;margin-bottom:6px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+  .step{display:flex;gap:16px}
+  .num{flex:0 0 40px;height:40px;border-radius:50%;background:var(--main);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Lexend,Arial;font-weight:700;font-size:18px}
+  .step>div:last-child{flex:1;min-width:0}
+  .btn{display:inline-block;background:var(--main);color:#fff;text-decoration:none;border:0;border-radius:10px;padding:13px 20px;font-weight:700;font-size:17px;cursor:pointer;font-family:inherit}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:#fff;color:var(--main);border:2px solid var(--main)}
+  .small{font-size:14px;color:var(--muted)}
+  .lessons{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .lessons a,.lessons .off,.lessons .row{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+  .lessons a:hover{border-color:var(--main);box-shadow:0 2px 0 var(--main)}
+  .lessons .n{flex:0 0 36px;height:36px;border-radius:9px;background:var(--light);color:var(--main);font-weight:700;display:flex;align-items:center;justify-content:center;font-family:Lexend,Arial}
+  .lessons .t{flex:1;min-width:0}
+  .lessons .t b{display:block}
+  .lessons .off{opacity:.6}
+  .units .t b{color:var(--main)}
+  .units .proj{display:block;margin-top:2px;font-weight:600;color:var(--main)}
+  .pill{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+  .pill.ready{background:var(--okbg);color:var(--ok)}
+  .pill.soon{background:#eef0f4;color:var(--muted)}
+  .pill.teacher{background:#FFF3D6;color:#8a5a00}
+  .pill.closed{background:#eef0f4;color:var(--muted)}
+  .locked{display:inline-block;background:#eef0f4;color:var(--muted);border-radius:10px;padding:13px 20px;font-weight:700}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--dark);color:#fff;font-weight:600}
+  .plan td:last-child{width:110px;white-space:nowrap}
+  .gem{border:2px solid var(--main);background:var(--light);border-radius:12px;padding:14px 16px;margin:14px 0 4px}
+  .gem h4{margin:0 0 4px;font-size:17px;color:var(--main)}
+  .gem p{margin:6px 0}
+  .gem pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #d5d8de;border-radius:8px;padding:10px;font-size:13px;max-height:180px;overflow:auto;font-family:inherit;margin:8px 0}
+  .gem details summary{cursor:pointer;font-weight:600;color:var(--main)}
+  details.check{border:2px solid var(--ok);background:var(--okbg);border-radius:12px;margin:10px 0;overflow:hidden}
+  details.check summary{cursor:pointer;padding:14px 16px;font-weight:700;color:var(--ok);list-style:none;display:flex;justify-content:space-between;gap:10px}
+  details.check summary::-webkit-details-marker{display:none}
+  details.check summary::after{content:"Open ▾";font-weight:600;font-size:14px}
+  details.check[open] summary::after{content:"Close ▴"}
+  .gate,.answer{background:#fff;padding:14px 16px;border-top:1px solid #cfe5d6}
+  .answer table th{background:var(--ok)}
+  .answer{overflow-x:auto}
+  @media (max-width:560px){.answer table{font-size:14px}.answer th,.answer td{padding:6px}}
+  ul.finish{padding-left:0;list-style:none}
+  ul.finish li{padding-left:30px;position:relative;margin:8px 0}
+  ul.finish li::before{content:"☐";position:absolute;left:4px;color:var(--main);font-size:19px;line-height:1.3}
+  .note{background:var(--light);border-left:5px solid var(--main);border-radius:8px;padding:12px 14px}
+  .client .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}
+  .client .pick button{text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;justify-content:flex-start}
+  .client .pick button:hover,.client .pick button:focus-visible{border-color:var(--main)}
+  .client .pick button b{display:block;color:var(--main)}
+  .confirm{background:#FFF3D6;border:2px solid #E0B44C;border-radius:12px;padding:14px 16px;margin-top:6px}
+  .confirm .btn{margin:6px 8px 0 0}
+  .chead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:var(--light);border-radius:10px;padding:10px 14px}
+  .chead b{color:var(--main)}
+  .linkbtn{background:none;border:0;color:var(--main);text-decoration:underline;cursor:pointer;font:inherit;font-weight:600;padding:4px 0}
+  .exh{margin-top:16px;scroll-margin-top:12px}
+  #client{scroll-margin-top:12px}
+  .jump{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 6px}
+  .jump button{display:flex;gap:8px;align-items:baseline;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit;font-size:14px;color:var(--ink)}
+  .jump button:hover,.jump button:focus-visible{border-color:var(--main)}
+  .jump button b{color:var(--main);flex:none}
+  .exh h4{margin:0 0 6px;font-family:Lexend,Arial,sans-serif;font-size:17px;color:var(--main)}
+  .exh p{margin:6px 0}
+  .msg{background:var(--light);border-left:4px solid var(--main);padding:10px 12px;border-radius:8px;margin:6px 0}
+  .scroll{overflow-x:auto}
+  .scroll.wide table{min-width:720px}
+  .xbanner{border-radius:16px;color:#fff;padding:22px 24px;margin-bottom:18px}
+  .xbanner h1{color:#fff;margin:0}.xbanner p{margin:6px 0 0}
+  .xstop{background:#FEF3C7;border:2px solid #D97706;border-radius:12px;padding:14px 18px;font-weight:700;margin:14px 0}
+  .xcheck{list-style:none;margin:0;padding:0}
+  .xcheck li{border-top:1px solid var(--line)}.xcheck li:first-child{border-top:0}
+  .xcheck label{display:flex;gap:14px;align-items:flex-start;padding:12px 4px;cursor:pointer}
+  .xcheck input{width:22px;height:22px;flex:0 0 auto;margin-top:3px;accent-color:var(--dark)}
+  .xcheck .sl{font-weight:700;display:inline-block;min-width:76px}
+  .xcheck .tg{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-left:4px;white-space:nowrap;background:#f7f8fb}
+  .xcheck input:checked ~ span{color:#9aa1ad;text-decoration:line-through}
+  .xclients{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0 14px}
+  .xclients button{font:inherit;font-weight:700;text-align:left;border:2px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;cursor:pointer;color:var(--ink)}
+  .xclients button small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+  .xclients button[aria-pressed="true"]{border-color:var(--dark);background:var(--dark);color:#fff}
+  .xclients button[aria-pressed="true"] small{color:#d6dae3}
+  .xprof h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:0}
+  .xprof ul{margin:6px 0 0;padding-left:22px}
+  .daypill{font-size:12px;color:#fff;border-radius:99px;padding:2px 10px;font-weight:700;white-space:nowrap}
+  .xmsg{font-family:ui-monospace,Consolas,monospace;font-size:15px;background:#f7f8fb;border:1px dashed #9aa1ad;border-radius:10px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .xbudget{font-size:22px;font-weight:700;margin:4px 0}
+  .xtags{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+  .xtags div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f7f8fb}
+  .xtags b{display:block}
+  .xdays a{border-left:6px solid var(--dc)}
+  .xdays .n{background:var(--dc);color:#fff}
+  footer{max-width:960px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:14px}
+  @media (max-width:560px){.step{gap:10px}.num{flex-basis:32px;height:32px;font-size:15px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<!-- Site header and class toolbar (shared/) -->
+<script src="/menu.js"></script>
+<script src="/shared/site.js" data-header="compact" data-here="cfda"></script>
+<div class="crumbbar"><nav class="crumbs" aria-label="You are here"><ol id="crumbs"></ol></nav></div>
+<main id="app"></main>
+<footer id="foot"></footer>
+<script src="course.js"></script>
+<script src="about.js"></script>
+<script src="units/u1.js"></script>
+<script src="units/u2.js"></script>
+<script src="units/u2-cases.js"></script>
+<script src="units/u3.js"></script>
+<script src="units/u3-cases.js"></script>
+<script src="units/u4.js"></script>
+<script src="units/u4-cases.js"></script>
+<script src="units/u5.js"></script>
+<script src="units/u6.js"></script>
+<script src="exam.js"></script>
+<script>
+(function () {
+  COURSE.units.sort((a, b) => a.n - b.n);
+  const app = document.getElementById('app');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // Breadcrumb trail: CFDA › Unit 1: AI Foundations › Lesson 1: Rules or Learning?
+  // Each part is [short label, long label (hidden on small screens), link]. The last part is the current page.
+  function crumbs(parts) {
+    const all = parts.length ? [['CFDA', '', '#/']].concat(parts) : [];
+    document.getElementById('crumbs').innerHTML = all.map((p, i) => {
+      const label = esc(p[0]) + (p[1] ? `<span class="long">: ${esc(p[1])}</span>` : '');
+      return i === all.length - 1 && all.length > 1
+        ? `<li><span aria-current="page">${label}</span></li>`
+        : `<li><a href="${p[2]}">${label}</a></li>`;
+    }).join('');
+  }
+  // In preview (#/preview on a teacher Chromebook), guide buttons open the master; the script checks it's the teacher.
+  // The site's lesson keys (u1l1, u1project, exam) are the registry's cfda- keys (cfda-u1-l1, cfda-u1-project, cfda-exam).
+  const regKey = key => 'cfda-' + String(key).toLowerCase().replace(/^u(\d+)(l\d+|project)$/, 'u$1-$2');
+  const startUrl = key => SCRIPT_URL + '?a=' + encodeURIComponent(regKey(key)) + (preview() ? '&preview=1' : '');
+
+  // ---- Client case files (Unit 2). Data: COURSE.caseFiles[unit] in units/u2-cases.js ----
+  // Each Chromebook remembers the client a student picked: {n: 3, ok: true}. ok = they confirmed it.
+  const mem = {};
+  const store = {
+    get(k) { try { const v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {} return mem[k] || null; },
+    set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  // Preview mode: visit #/preview to turn it on or off for this Chromebook. Lessons show before they open.
+  const preview = () => store.get('cfdaPreview') === '1';
+  const cfFor = u => (typeof COURSE.caseFiles === 'object' && COURSE.caseFiles[u.n]) || null;
+  const ckey = u => 'cfda-client-u' + u.n;
+  function clientState(u) {
+    const cf = cfFor(u); let st = null;
+    if (cf.single) return { c: cf.clients[0], ok: true };   // one case file for everyone (Unit 4): no picker
+    try { st = JSON.parse(store.get(ckey(u)) || 'null'); } catch (e) {}
+    const c = st && cf.clients.find(x => x.n === st.n);
+    return c ? { c, ok: !!st.ok } : null;
+  }
+  const cname = c => '#' + c.n + ' ' + c.card;
+  function exhibitHtml(cf, c, id, showUsed) {
+    if (id === 'catalog') return `<div class="exh"><h4>${esc(cf.catalogTitle || 'Computer Catalog')}</h4><div class="scroll wide">${cf.catalog}</div></div>`;
+    const e = c.exhibits.find(x => x.id === id);
+    const used = showUsed && cf.used && cf.used[e && e.id] ? ` <span class="small">· lessons ${esc(cf.used[e.id])}</span>` : '';
+    return e ? `<div class="exh" id="ex-${esc(e.id)}"><h4>${esc(e.label || 'Exhibit ' + e.id + ' · ' + e.title)}${used}</h4><div class="scroll">${e.html}</div></div>` : '';
+  }
+  // The client box: a picker, then a confirm step, then the client's exhibits.
+  function clientBox(u, ids, opts) {
+    const cf = cfFor(u); if (!cf) return '';
+    const st = clientState(u);
+    if (!st) return `
+      <p><b>Pick the client number your teacher gave your group.</b> Not sure? Ask before you click.</p>
+      <div class="pick">${cf.clients.map(c => `<button type="button" data-cpick="${c.n}" data-u="${u.n}"><b>#${c.n} ${esc(c.card)}</b><span class="small">${esc(c.budget)} · ${esc(c.about)}</span></button>`).join('')}</div>`;
+    if (!st.ok) return `
+      <div class="confirm"><p>You picked <b>${esc(cname(st.c))}</b> (${esc(st.c.budget)}).</p>
+        <p><b>Is this the client your teacher gave your group?</b> It should match the client at the top of your Project Guide.</p>
+        <button class="btn" type="button" data-cconfirm="1" data-u="${u.n}">Yes, that’s our client</button><button class="btn ghost" type="button" data-creset="1" data-u="${u.n}">Pick again</button></div>`;
+    const c = st.c;
+    return `
+      ${cf.single ? '' : `<div class="chead"><span>Your client: <b>${esc(cname(c))}</b> · ${esc(c.budget)}</span>
+        <button class="linkbtn" type="button" data-creset="1" data-u="${u.n}">Change client</button></div>`}
+      ${opts && opts.note ? `<div class="note" style="margin-top:12px">${esc(opts.note)}</div>` : ''}
+      ${ids.map(id => exhibitHtml(cf, c, id)).join('')}
+      ${opts && opts.link ? `<p style="margin-top:14px"><a href="#/u${u.n}/case">Open the whole case file →</a></p>` : ''}`;
+  }
+  function clientCard(u, title, ids, opts) {
+    return `<div class="card client" id="client"><h3>${esc(title)}</h3>${clientBox(u, ids, opts)}</div>`;
+  }
+  function casePage(u) {
+    const cf = cfFor(u);
+    theme(u); crumbs([['Unit ' + u.n, u.title, '#/u' + u.n], ['Case file', cf.title, '#/u' + u.n + '/case']]);
+    document.title = 'Unit ' + u.n + ': ' + cf.title;
+    const st = clientState(u);
+    if (cf.single) {
+      const ex = cf.clients[0].exhibits;
+      app.innerHTML = `
+      <div class="hero"><div class="eyebrow">Unit ${u.n} · ${esc(cf.project)}</div><h1>${esc(cf.title)}</h1>
+      <div class="q">Everything the family gave your team, in one place</div></div>
+      <div class="card">${cf.intro}<p class="small">${esc(cf.note)}</p></div>
+      <div class="card" id="client"><h3>Jump to an exhibit</h3>
+        <div class="jump">${ex.map(e => `<button type="button" data-jump="ex-${esc(e.id)}"><b>${esc(e.id === 'family' ? 'Family' : e.id)}</b><span>${esc(e.title)}</span></button>`).join('')}</div>
+        ${ex.map(e => exhibitHtml(cf, cf.clients[0], e.id, true) + '<p class="small"><button class="linkbtn" type="button" data-jump="client">↑ Back to the exhibit list</button></p>').join('')}
+        ${cf.catalog ? exhibitHtml(cf, cf.clients[0], 'catalog') : ''}</div>
+      <p><a href="#/u${u.n}">← All Unit ${u.n} lessons</a></p>`;
+      return;
+    }
+    app.innerHTML = `
+      <div class="hero"><div class="eyebrow">Unit ${u.n} · ${esc(cf.project || 'Tech Consultant')}</div><h1>${esc(cf.title)}</h1>
+      <div class="q">${st && st.ok ? esc(cname(st.c)) : 'Everything your client told you, in one place'}</div></div>
+      <p class="small">${esc(cf.note)}</p>
+      ${clientCard(u, 'Your client', st && st.ok ? st.c.exhibits.map(e => e.id).concat('catalog') : [])}
+      <p><a href="#/u${u.n}">← All Unit ${u.n} lessons</a></p>`;
+  }
+  app.addEventListener('click', e => {
+    const j = e.target.closest('[data-jump]');
+    if (j) { const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+    const b = e.target.closest('[data-cpick],[data-cconfirm],[data-creset]'); if (!b) return;
+    const u = COURSE.units.find(x => x.n === +b.dataset.u); if (!u) return;
+    if (b.dataset.cpick) store.set(ckey(u), JSON.stringify({ n: +b.dataset.cpick, ok: false }));
+    else if (b.dataset.cconfirm) { const st = clientState(u); if (st) store.set(ckey(u), JSON.stringify({ n: st.c.n, ok: true })); }
+    else store.del(ckey(u));
+    route(true);
+    const box = document.getElementById('client'); if (box) box.scrollIntoView({ block: 'start' });
+  });
+
+  // Which lessons the teacher has opened (from the Registry sheet's "Website" tab). null = unknown, treat all as open.
+  let OPEN = null;
+  const isOpen = key => preview() || !OPEN || OPEN[regKey(key)] !== false;
+  // 'soon' (not built yet) > 'closed' (built, but the teacher hasn't opened it) > 'teacher' / 'ready'
+  const statusOf = l => l.status === 'soon' ? 'soon' : (isOpen(l.key) ? l.status : 'closed');
+  async function loadStatus() {
+    if (typeof STATUS_URL === 'undefined' || !STATUS_URL) return;
+    try {
+      const r = await fetch(STATUS_URL + (STATUS_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const map = {};
+      (await r.text()).split(/\r?\n/).slice(1).forEach(line => {
+        const [key, open] = line.split(',').map(x => x.replace(/"/g, '').trim());
+        if (key) map[key.toLowerCase()] = (open || '').toUpperCase() !== 'FALSE';
+      });
+      OPEN = map;
+    } catch (e) { /* sheet unreachable: show everything that's built */ }
+  }
+
+  function theme(u) {
+    // Home uses the school's blues; each unit uses its own color theme.
+    const c = (u && u.colors) || {main:'#0048B0', light:'#E6EEF9', dark:'#0B1F44'};
+    const r = document.documentElement.style;
+    r.setProperty('--main', c.main); r.setProperty('--light', c.light); r.setProperty('--dark', c.dark);
+  }
+
+  function home() {
+    theme(null); crumbs([]);
+    document.title = 'CFDA Class Website';
+    const A = typeof ABOUT === 'undefined' ? null : ABOUT;
+    // Length and project name for each unit come from ABOUT.units in about.js.
+    const info = n => (A && A.units.find(x => x.n === String(n))) || {};
+    const extra = A ? A.units.filter(x => !COURSE.units.some(u => String(u.n) === x.n)) : [];
+    app.innerHTML = `
+      <div class="hero home"><img src="logo-white.svg" alt="DeMotte Christian High School">
+      <div class="words"><h1>${esc(COURSE.title)}</h1>
+      <div class="q">Pick your unit, then today’s lesson. Each lesson page tells you exactly what to do.</div></div></div>
+      <ul class="lessons units"><li><a href="/resources/" style="--main:#13807A;--light:#E0F2F1"><span class="n">🌐</span><span class="t"><b>Websites &amp; Resources</b>
+        <span class="small">Coding games and other sites, shared with the middle school classes.</span></span></a></li></ul>
+      ${A ? `<h2>About this course</h2><div class="card">${A.facts ? `<p class="eyebrow" style="color:var(--royal)">${esc(A.facts)}</p>` : ''}
+        ${A.intro.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}
+      <h2>Units</h2>
+      ${A ? `<p class="small">${esc(A.semesterNote)} ${esc(A.groupsNote)}</p>` : ''}
+      <ul class="lessons units">${COURSE.units.map(u => { const i = info(u.n); return `
+        <li><a href="#/u${u.n}" style="--main:${u.colors.main};--light:${u.colors.light}"><span class="n">${u.n}</span><span class="t"><b>Unit ${u.n}: ${esc(u.title)}</b>
+        <span class="small">${esc(u.question)}</span>${u.project || i.length ? `<span class="small proj">${[u.project ? 'Project: ' + (i.project || u.project.title) : '', i.length].filter(Boolean).map(esc).join(' · ')}</span>` : ''}</span></a></li>`; }).join('')}
+        ${extra.map(x => x.n === '★' && EX ? examRow(x) : `
+        <li><div class="row"><span class="n">${esc(x.n)}</span><span class="t"><b>${esc(x.title)}</b>
+        <span class="small">${esc(x.question)} ${esc(x.about)}</span><span class="small proj">${esc(x.project)} · ${esc(x.length)}</span></span></div></li>`).join('')}
+      </ul>${A ? moreHtml(A) : ''}`;
+  }
+
+  // Grading, supplies and AI rules under the unit list. Content lives in ABOUT in about.js.
+  function moreHtml(A) {
+    return `
+        <h2>How your grade works</h2>
+        <p class="small">${esc(A.gradingNote)}</p>
+        <table><tr><th>Category</th><th>Weight</th><th>What counts</th></tr>
+          ${A.grading.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>
+        <h2>What you need</h2>
+        <ul class="finish">${A.needs.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
+        <h2>Using AI in this class</h2>
+        <div class="note">${esc(A.ai)}</div>`;
+  }
+
+  function unit(u) {
+    theme(u); crumbs([['Unit ' + u.n, u.title, '#/u' + u.n]]);
+    document.title = 'Unit ' + u.n + ': ' + u.title;
+    const pill = l => ({
+      ready: '<span class="pill ready">Ready</span>',
+      teacher: '<span class="pill teacher">With your teacher</span>',
+      closed: '<span class="pill closed">Not open yet</span>',
+      soon: '<span class="pill soon">Coming soon</span>'
+    })[statusOf(l)];
+    const projSoon = u.project && u.project.status === 'soon';
+    const projOpen = u.project && !projSoon && isOpen(u.project.key);
+    app.innerHTML = `
+      <div class="hero"><div class="eyebrow">Unit ${u.n}</div><h1>${esc(u.title)}</h1><div class="q">${esc(u.question)}</div></div>
+      <p>${esc(u.blurb)}</p>
+      ${u.project ? `<div class="card step"><div class="num">★</div><div><h3>Unit project: ${esc(u.project.title)}</h3>
+        <p class="small">${esc(u.project.text)}</p>
+        ${projOpen ? `<a class="btn ghost" href="${startUrl(u.project.key)}" target="_blank" rel="noopener">Open our project guide</a>`
+                   : `<span class="locked">${projSoon ? 'Coming soon' : 'Not open yet'}</span>`}</div></div>` : ''}
+      ${cfFor(u) ? clientCard(u, cfFor(u).boxTitle || 'Your client', cfFor(u).unitIds || ['A'], { link: true }) : ''}
+      <h2>Lessons</h2>
+      ${u.lessons.length ? '' : '<p class="small">Lessons for this unit will be posted here soon.</p>'}
+      <ul class="lessons">${u.lessons.map(l => {
+        const inner = `<span class="n">${l.n}</span><span class="t"><b>${esc(l.title)}</b>${l.q ? `<span class="small">${esc(l.q)}</span>` : ''}</span>${pill(l)}`;
+        const st = statusOf(l);
+        return `<li>${st === 'soon' || st === 'closed' ? `<span class="off">${inner}</span>` : `<a href="#/u${u.n}/l${l.n}">${inner}</a>`}</li>`;
+      }).join('')}</ul>`;
+  }
+
+  function lesson(u, l) {
+    theme(u); crumbs([['Unit ' + u.n, u.title, '#/u' + u.n], ['Lesson ' + l.n, l.title, '#/u' + u.n + '/l' + l.n]]);
+    document.title = 'Lesson ' + l.n + ': ' + l.title;
+    const total = (l.plan || []).reduce((a, p) => a + p[1], 0);
+    const gl = typeof GEMS === 'undefined' ? {} : GEMS;
+    const starterBox = (g, k) => `<p class="small">Open <a href="https://gemini.google.com/app" target="_blank" rel="noopener">gemini.google.com</a>, start a new chat, copy this, paste it in and press Enter.${g.after ? ' ' + esc(g.after) : ''}</p>
+        <pre id="sp-${k}">${esc(g.starter)}</pre><button class="btn ghost" data-copy="sp-${k}">Copy starter prompt</button>`;
+    const gems = (l.gems || []).filter(k => gl[k]).map(k => { const g = gl[k]; return `
+      <div class="gem"><h4>🤖 Today’s Gem: ${esc(g.name)}</h4><p>${esc(g.what)}</p>
+        ${g.url
+          ? `<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">Open ${esc(g.name)}</a>
+             <details><summary class="small">Gem won’t open?</summary>${starterBox(g, k)}</details>`
+          : `<p><b>No Gem link yet.</b> Use the starter prompt instead. It works the same way.</p>${starterBox(g, k)}`}
+      </div>`; }).join('');
+    const checks = (l.checks || []).map((c, i) => `
+      <details class="check"><summary>${esc(c.label)} <span class="small" style="font-weight:400;color:var(--muted)">(${esc(c.when)})</span></summary>
+        <div class="gate" id="g${i}"><p><b>Stop.</b> Did you write your own answer in your guide first? Checking before you try is skipping the learning.</p>
+        <button class="btn" data-show="${i}">Yes, show me</button></div>
+        <div class="answer" id="a${i}" hidden>${c.html}</div></details>`).join('');
+    app.innerHTML = `
+      <div class="hero"><div class="eyebrow">Unit ${u.n} · Lesson ${l.n}${l.status === 'teacher' ? ' · With your teacher' : ' · Run it yourself'}</div>
+      <h1>${esc(l.title)}</h1>${l.q ? `<div class="q">${esc(l.q)}</div>` : ''}</div>
+
+      ${l.status === 'teacher' ? `<div class="note">Your teacher runs today’s lesson. Open your guide and follow along.</div>` : ''}
+
+      <div class="card step"><div class="num">1</div><div>
+        <h3>Sit with your ${l.group ? 'group' : 'partner'} and open your guide</h3>
+        ${l.group
+          ? `<p>This is a <b>group</b> guide. <b>One person</b> clicks the button and types in teammates’ emails. Everyone else clicks it after that and gets the same file.</p>`
+          : `<p>Each person clicks the button. It makes <b>your own copy</b>, already shared with your teacher. Click it again any time to get back to the same copy.</p>`}
+        <a class="btn" href="${startUrl(l.key)}" target="_blank" rel="noopener">Open my Lesson ${l.n} guide</a>
+        <p class="small">Opens in a new tab. Keep this page open too. You’ll need it to check answers.</p>
+        ${gems}
+        ${(l.links || []).map(k => `<p style="margin-top:12px"><a class="btn ghost" href="${esc(k[1])}" target="_blank" rel="noopener">${esc(k[0])}</a>${k[2] ? `<br><span class="small">${esc(k[2])}</span>` : ''}</p>`).join('')}
+      </div></div>
+      ${(() => { const cf = cfFor(u), ids = cf && cf.lessons[l.n];
+        return ids ? clientCard(u, cf.lessonBoxTitle || 'Your client: what you need today', ids, { link: true, note: cf.lessonNotes && cf.lessonNotes[l.n] }) : ''; })()}
+
+      ${l.plan ? `<div class="card step"><div class="num">2</div><div>
+        <h3>Work through the guide in order</h3>
+        <p>Partner A reads each step out loud. Partner B keeps time. Switch at each Part.</p>
+        <table class="plan"><tr><th>Part</th><th>Time</th></tr>
+        ${l.plan.map(p => `<tr><td>${esc(p[0])}</td><td>${p[1]} min</td></tr>`).join('')}
+        <tr><td><b>Total</b></td><td><b>${total} min</b></td></tr></table>
+        <p class="small">Stuck? 1) Reread the step. 2) Ask your partner. 3) Raise your hand.</p>
+      </div></div>` : ''}
+
+      ${checks ? `<div class="card step"><div class="num">3</div><div>
+        <h3>Check your answers</h3>
+        <p>Your guide tells you when to open each check. Don’t erase your first answers. Add a note if you missed something.</p>
+        ${checks}</div></div>` : ''}
+
+      ${l.finish ? `<div class="card step"><div class="num">${checks ? 4 : 3}</div><div>
+        <h3>Before you finish</h3><ul class="finish">${l.finish.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+        <p class="small">Your guide saves by itself. There is nothing to turn in.</p></div></div>` : ''}
+
+      <p><a href="#/u${u.n}">← All Unit ${u.n} lessons</a></p>`;
+    app.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+      const t = document.getElementById(b.dataset.copy).textContent;
+      const done = () => { b.textContent = 'Copied!'; setTimeout(() => b.textContent = 'Copy starter prompt', 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => { selectPre(b.dataset.copy); });
+      else selectPre(b.dataset.copy);
+    }));
+    app.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => {
+      const i = b.dataset.show;
+      document.getElementById('g' + i).hidden = true;
+      document.getElementById('a' + i).hidden = false;
+    }));
+  }
+
+  function selectPre(id) {
+    const r = document.createRange(); r.selectNodeContents(document.getElementById(id));
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  }
+
+  // ===== Semester exam (exam.js). Opened and closed by the "exam" row in the Registry. =====
+  const EX = typeof COURSE.exam === 'object' ? COURSE.exam : null;
+  const xstore = {
+    get(k) { try { return localStorage.getItem('exam-' + k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem('exam-' + k, v); } catch (e) { /* storage blocked: checkmarks just won't stick */ } }
+  };
+  const TAGNAME = {'🧠': '🧠 Own brain', '🤖': '🤖 Use AI', '🔍': '🔍 Use AI, then check', '✅': '✅ Finish'};
+  const examTheme = () => theme({ colors: { main: EX.dayColors[0], light: '#eef0f4', dark: EX.dayColors[0] } });
+  // The culminating project row on the home page (about.js) links to the exam once exam.js is loaded.
+  function examRow(x) {
+    const open = isOpen(EX.key);
+    const inner = `<span class="n">★</span><span class="t"><b>${esc(x.title)}: ${esc(EX.title.replace(/^Semester Exam: /, ''))}</b>
+        <span class="small">${esc(EX.intro)} ${esc(x.about.replace(/ Details will be shared later in the semester\./, ''))}</span><span class="small proj">${esc(x.project)} · ${esc(x.length)}</span></span>${open ? '' : '<span class="pill closed">Not open yet</span>'}`;
+    return `<li>${open ? `<a href="#/exam" style="--main:${EX.dayColors[0]};--light:#eef0f4">${inner}</a>` : `<div class="row">${inner}</div>`}</li>`;
+  }
+  const xul = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  function xpart(c, how) {
+    const [kind, f] = how.split(':');
+    if (kind === 'about') return `<p>${esc(c.who)}</p><p><b>People:</b></p>${xul(c.people)}<p><b>Technology they have now:</b></p>${xul(c.tech)}`;
+    if (kind === 'computer') return `<p class="xbudget">Budget: ${esc(c.budget)}</p><p class="small">${esc(c.budgetNote)}</p><p><b>The computer must be able to:</b></p>${xul(c.computer)}`;
+    if (kind === 'ul') return xul(c[f]);
+    if (kind === 'policy') return `<p>${esc(c[f])}</p>${c.policyUrl ? `<p><a class="btn" href="${esc(c.policyUrl)}" target="_blank" rel="noopener">Open the privacy policy</a></p>` : ''}`;
+    if (kind === 'msg') return `<div class="xmsg">${esc(c[f])}</div><p class="small">This is a practice example. Do not visit any links in it.</p>`;
+    if (kind === 'table') return `<table>${c[f].map((r, i) => `<tr>${r.map(v => i ? `<td>${esc(v)}</td>` : `<th>${esc(v)}</th>`).join('')}</tr>`).join('')}</table>`;
+    return `<p>${esc(c[f])}</p>`;
+  }
+  function xcard(c, p) {
+    return p[0] === 0
+      ? `<div class="card xprof"><h3>${esc(c.name)}: ${esc(p[1])}</h3>${xpart(c, p[2])}</div>`
+      : `<div class="card xprof"><h3>${esc(p[1])} <span class="daypill" style="background:${EX.dayColors[p[0]]}">Day ${p[0]}</span></h3>${xpart(c, p[2])}</div>`;
+  }
+  // day == null: the whole profile. A day page: that day's parts first, then the general profile (day 0), then the rest folded away.
+  function xprofile(c, day) {
+    if (day == null) return EX.profile.map(p => xcard(c, p)).join('');
+    const today = EX.profile.filter(p => p[0] === day), general = EX.profile.filter(p => p[0] === 0),
+      rest = EX.profile.filter(p => p[0] !== day && p[0] !== 0);
+    return today.map(p => xcard(c, p)).join('')
+      + `<h2>About your client</h2>` + general.map(p => xcard(c, p)).join('')
+      + (rest.length ? `<details class="card"><summary style="cursor:pointer;font-weight:700">The rest of ${esc(c.name)}'s profile (other days)</summary>${rest.map(p => xcard(c, p)).join('')}</details>` : '');
+  }
+  function xpicker(day) {
+    const cur = xstore.get('client') || '';
+    const c = EX.clients.find(x => x.id === cur);
+    return `<div class="xclients">${EX.clients.map(k => `<button type="button" data-xclient="${k.id}" aria-pressed="${k.id === cur}">${esc(k.name)}<small>${esc(k.kind)}</small></button>`).join('')}</div>
+      ${c ? xprofile(c, day) : '<p class="small">Tap your client above to see their profile.</p>'}`;
+  }
+  function xlinks(keys) {
+    const L = {
+      slides: `<a class="btn" href="${startUrl(EX.key)}" target="_blank" rel="noopener">Open my exam slides</a>`,
+      gem: EX.gem ? `<a class="btn ghost" href="${esc(EX.gem)}" target="_blank" rel="noopener">Open the Exam Gem</a>` : '',
+      ppp: '<a class="btn ghost" href="https://pcpartpicker.com/list/" target="_blank" rel="noopener">PCPartPicker</a>',
+      dell: '<a class="btn ghost" href="https://www.dell.com/en-us/shop/desktop-computers/scr/desktop" target="_blank" rel="noopener">Dell desktops</a>',
+      lenovo: '<a class="btn ghost" href="https://www.lenovo.com/us/en/d/desktops/" target="_blank" rel="noopener">Lenovo desktops</a>',
+      bestbuy: '<a class="btn ghost" href="https://www.bestbuy.com/site/computers-pcs/desktop-computers/abcat0501000.c?id=abcat0501000" target="_blank" rel="noopener">Best Buy desktops</a>',
+      commons: '<a class="btn ghost" href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>',
+      // Google Images with the Creative Commons usage-rights filter (tbs=il:cl) and SafeSearch on.
+      ccimages: `<form action="https://www.google.com/search" method="get" target="_blank" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%">
+        <input type="hidden" name="udm" value="2"><input type="hidden" name="tbs" value="il:cl"><input type="hidden" name="safe" value="active">
+        <input type="text" name="q" required placeholder="What image? (example: tractor in a cornfield)" aria-label="Image search" style="flex:1;min-width:220px;padding:10px;font:inherit;border:1px solid #9ca3af;border-radius:8px">
+        <button class="btn" type="submit">Search Creative Commons images</button></form>
+        <p class="small" style="width:100%;margin:4px 0 0">This search shows only Creative Commons images. Click an image, then <b>Visit</b> its page to find the title, author and license for your credit. No license on the page? Pick a different image.</p>`,
+      sheet: EX.dataSheet ? `<a class="btn ghost" href="${esc(EX.dataSheet)}" target="_blank" rel="noopener">Client data sheet (make a copy)</a>` : ''
+    };
+    return `<div style="display:flex;flex-wrap:wrap;gap:10px">${['slides'].concat(keys || []).map(k => L[k] || '').join('')}</div>`;
+  }
+  function xcrumbs(extra) { crumbs([['Exam', 'Semester exam', '#/exam']].concat(extra || [])); }
+  function examStart() {
+    examTheme(); xcrumbs(); document.title = EX.title;
+    app.innerHTML = `
+      <div class="xbanner" style="background:${EX.dayColors[0]}"><div class="eyebrow">Semester exam</div><h1>${esc(EX.title)}</h1><p>${esc(EX.intro)}</p></div>
+      <div class="xstop">Last 8 minutes of every class: Chromebook closed. You will get a paper checkpoint.</div>
+      <div class="card"><h3 style="margin-top:0">The rules</h3><ul>
+        <li>You work <b>alone</b>, and only <b>during class</b>.</li>
+        <li>Click <b>Open my exam slides</b>. It makes your own copy of the ${EX.slides}-slide template, already shared with your teacher. Click it again any day to get back to the same copy.</li>
+        <li>Each day has its own page below. It lists the slides to finish. Check them off as you go.</li>
+        <li>Every dashed box gets an answer. Replace the words “Type here.”</li>
+        <li>Do not add, delete or move slides.</li>
+        <li>If you miss a day, catch up on those slides and do that day’s paper checkpoint when you come back.</li>
+      </ul>${xlinks()}</div>
+      <div class="card"><h3 style="margin-top:0">The AI tags</h3><p>Every slide has one tag at the top right. Follow it.</p><div class="xtags">
+        <div><b>🧠 Own brain · No AI</b>Your thinking, your words. No Gemini at all.</div>
+        <div><b>🤖 Use AI</b>Use the Exam Gem. Then add a row to the AI Log on Slide ${EX.aiLogSlide}.</div>
+        <div><b>🔍 Use AI, then check it</b>Use the Exam Gem, then prove it with a real website. Log it on Slide ${EX.aiLogSlide}.</div>
+      </div></div>
+      <h2>The five days</h2>
+      <ul class="lessons xdays">${EX.days.map(d => `<li><a href="#/exam/d${d.n}" style="--dc:${EX.dayColors[d.n]}"><span class="n">${d.n}</span><span class="t"><b>Day ${d.n}: ${esc(d.title)}</b><span class="small">${esc(d.goal)}</span></span></a></li>`).join('')}
+        <li><a href="#/exam/clients" style="--dc:${EX.dayColors[0]}"><span class="n">★</span><span class="t"><b>All client profiles</b><span class="small">Everything about your client in one place.</span></span></a></li></ul>
+      <div class="card"><h3 style="margin-top:0">Pick your client</h3><p class="small">Your choice is saved on this Chromebook. Write your client on Slide 1.</p>${xpicker(null)}</div>`;
+  }
+  function examDay(d) {
+    examTheme(); xcrumbs([['Day ' + d.n, d.title, '#/exam/d' + d.n]]); document.title = 'Exam Day ' + d.n;
+    const items = d.tasks.map((t, i) => { const k = 'd' + d.n + '_' + i;
+      return `<li><label><input type="checkbox" data-xkey="${k}" ${xstore.get(k) === '1' ? 'checked' : ''}><span><span class="sl">${t[0] ? 'Slide ' + t[0] : 'Finish'}</span> ${esc(t[1])} <span class="tg">${TAGNAME[t[2]] || esc(t[2])}</span></span></label></li>`; }).join('');
+    const prev = d.n > 1 ? `<a href="#/exam/d${d.n - 1}">← Day ${d.n - 1}</a>` : '<a href="#/exam">← Exam home</a>';
+    const next = d.n < EX.days.length ? `<a href="#/exam/d${d.n + 1}">Day ${d.n + 1} →</a>` : '<a href="#/exam">Exam home →</a>';
+    app.innerHTML = `
+      <div class="xbanner" style="background:${EX.dayColors[d.n]}"><div class="eyebrow">Semester exam · Day ${d.n} of ${EX.days.length}</div><h1>${esc(d.title)}</h1><p>${esc(d.goal)}</p></div>
+      <div class="card"><h3 style="margin-top:0">Today’s slides</h3><ul class="xcheck" data-day="${d.n}">${items}</ul><p id="xprog" style="font-weight:700;margin:8px 0 0"></p></div>
+      <div class="card"><h3 style="margin-top:0">Links for today</h3>${xlinks(d.links)}</div>
+      <div class="xstop">Used AI today? Add a row to the AI Log (Slide ${EX.aiLogSlide}) before class ends.<br>Last 8 minutes: Chromebook closed, paper checkpoint.</div>
+      <h2>Your client: what you need today</h2>${xpicker(d.n)}
+      <p style="display:flex;justify-content:space-between">${prev}${next}</p>`;
+    xprog();
+  }
+  function xprog() {
+    const boxes = [...app.querySelectorAll('.xcheck input')], el = document.getElementById('xprog');
+    if (!el) return;
+    const done = boxes.filter(b => b.checked).length;
+    el.textContent = done === boxes.length ? 'All done for today. Go back and make your answers stronger.' : done + ' of ' + boxes.length + ' done';
+  }
+  function examClients() {
+    examTheme(); xcrumbs([['Clients', 'All client profiles', '#/exam/clients']]); document.title = 'Exam client profiles';
+    app.innerHTML = `<div class="xbanner" style="background:${EX.dayColors[0]}"><h1>All client profiles</h1><p>Everything about your client in one place.</p></div>${xpicker(null)}<p><a href="#/exam">← Exam home</a></p>`;
+  }
+  function examClosed() {
+    examTheme(); xcrumbs(); document.title = EX.title;
+    app.innerHTML = `<div class="xbanner" style="background:${EX.dayColors[0]}"><h1>${esc(EX.title)}</h1><p>The exam isn’t open yet. Your teacher will open it on Day 1.</p></div><p><a href="#/">← Back to the class website</a></p>`;
+  }
+  app.addEventListener('click', e => {
+    const b = e.target.closest('[data-xclient]');
+    if (!b) return;
+    xstore.set('client', b.dataset.xclient);
+    route(true);
+  });
+  app.addEventListener('change', e => {
+    const k = e.target.dataset && e.target.dataset.xkey;
+    if (k) { xstore.set(k, e.target.checked ? '1' : '0'); xprog(); }
+  });
+
+  function route(keepScroll) {
+    if (location.hash === '#/preview') {
+      preview() ? store.del('cfdaPreview') : store.set('cfdaPreview', '1');
+      location.replace('#/');
+      return;
+    }
+    render(keepScroll);
+    if (preview()) app.insertAdjacentHTML('afterbegin', '<div class="note" style="margin-bottom:16px">Preview mode is on for this Chromebook, so lessons show before they open, and guide buttons open the master instead of making a copy. <a href="#/preview">Turn it off</a></div>');
+  }
+  function render(keepScroll) {
+    const x = location.hash.match(/^#\/exam(?:\/(d(\d)|clients))?/);
+    if (x && EX) {
+      if (!isOpen(EX.key)) examClosed();
+      else if (x[2]) { const d = EX.days.find(y => y.n === +x[2]); d ? examDay(d) : examStart(); }
+      else if (x[1] === 'clients') examClients();
+      else examStart();
+      if (keepScroll !== true) window.scrollTo(0, 0);
+      return;
+    }
+    const m = location.hash.match(/^#\/u(\d+)(?:\/l(\d+)|\/(case))?/);
+    const u = m && COURSE.units.find(x => x.n === +m[1]);
+    if (!u) home();
+    else if (m[3] && cfFor(u)) casePage(u);
+    else if (m[2]) {
+      const l = u.lessons.find(x => x.n === +m[2]);
+      l && (statusOf(l) === 'ready' || statusOf(l) === 'teacher') ? lesson(u, l) : unit(u);
+    } else unit(u);
+    if (keepScroll !== true) window.scrollTo(0, 0);
+  }
+  document.getElementById('foot').textContent = COURSE.title + ' · ' + COURSE.school;
+  window.addEventListener('hashchange', () => route());
+  loadStatus().then(() => route());
+})();
+</script>
+</body>
+</html>

@@ -24,7 +24,7 @@
     { label: '6th Grade CS', key: 'cs6', home: '/cs/#/g6' },
     { label: '7th Grade CS', key: 'cs7', home: '/cs/#/g7' },
     { label: '8th Grade CS', key: 'cs8', home: '/cs/#/g8' },
-    { label: 'CFDA', key: 'cfda', home: 'https://cfda.dmcsemail.org/' },
+    { label: 'CFDA', key: 'cfda', home: '/cfda/' },
     { label: 'Websites & Resources', key: 'res', plain: '/resources/' }
   ];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

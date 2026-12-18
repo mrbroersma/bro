@@ -10,49 +10,49 @@ window.MENU = {
     {
      "n": 1,
      "title": "Welcome to Computer Science",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u1/l1"
     },
     {
      "n": 2,
      "title": "Lock It Down",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u1/l2"
     },
     {
      "n": 3,
      "title": "A Place for Everything",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u1/l3"
     },
     {
      "n": 4,
      "title": "Make It Readable",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u1/l4"
     },
     {
      "n": 5,
      "title": "Show, Don't Tell",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u1/l5"
     },
     {
      "n": 6,
      "title": "Whose Is It?",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u1/l6"
     },
     {
      "n": 7,
      "title": "Fix It Yourself",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u1/l7"
     },
     {
      "n": 8,
      "title": "Survival Guide Showcase",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u1/l8"
     }
    ]
@@ -103,37 +103,37 @@ window.MENU = {
     {
      "n": 7,
      "title": "Trace and Debug",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u2/l7"
     },
     {
      "n": 8,
      "title": "Algorithms All Around",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u2/l8"
     },
     {
      "n": 9,
      "title": "Troubleshoot Like a Tech",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u2/l9"
     },
     {
      "n": 10,
-     "title": "Project: Plan Your Flowchart",
-     "built": false,
+     "title": "Project Day 1: Plan Your Flowchart",
+     "built": true,
      "url": "/cs/#/g6/u2/l10"
     },
     {
      "n": 11,
-     "title": "Project: Test Every Path",
-     "built": false,
+     "title": "Project Day 2: Test Every Path",
+     "built": true,
      "url": "/cs/#/g6/u2/l11"
     },
     {
      "n": 12,
-     "title": "Project: Help Desk Showcase",
-     "built": false,
+     "title": "Project Day 3: Help Desk Showcase",
+     "built": true,
      "url": "/cs/#/g6/u2/l12"
     }
    ]
@@ -534,73 +534,73 @@ window.MENU = {
     {
      "n": 1,
      "title": "Send a Message",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u2/l1"
     },
     {
      "n": 2,
      "title": "Radio Groups",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u2/l2"
     },
     {
      "n": 3,
      "title": "Words, Not Just Numbers",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u2/l3"
     },
     {
      "n": 4,
      "title": "Who Is It For?",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u2/l4"
     },
     {
      "n": 5,
      "title": "Did It Arrive?",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u2/l5"
     },
     {
      "n": 6,
      "title": "Messages in Pieces",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u2/l6"
     },
     {
      "n": 7,
      "title": "Project: Write a Protocol",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u2/l7"
     },
     {
      "n": 8,
      "title": "Project: Build Your Protocol",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u2/l8"
     },
     {
      "n": 9,
      "title": "Project: Pass It On",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u2/l9"
     },
     {
      "n": 10,
      "title": "Lost and Crashing Messages",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u2/l10"
     },
     {
      "n": 11,
      "title": "Project: Fix and Share",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u2/l11"
     },
     {
      "n": 12,
      "title": "From Our Network to the Internet",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u2/l12"
     }
    ]
@@ -615,61 +615,61 @@ window.MENU = {
     {
      "n": 1,
      "title": "Hide the Message",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u3/l1"
     },
     {
      "n": 2,
      "title": "Crack the Code",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u3/l2"
     },
     {
      "n": 3,
      "title": "Better Ciphers",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u3/l3"
     },
     {
      "n": 4,
      "title": "Encrypt in Code",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u3/l4"
     },
     {
      "n": 5,
      "title": "Locks and Keys",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u3/l5"
     },
     {
      "n": 6,
      "title": "Protect Your Accounts",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u3/l6"
     },
     {
      "n": 7,
      "title": "Protect Your Device",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u3/l7"
     },
     {
      "n": 8,
      "title": "Project: Encrypted Messenger",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u3/l8"
     },
     {
      "n": 9,
      "title": "Project: Cipher Challenge",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u3/l9"
     },
     {
      "n": 10,
      "title": "Project: Messenger Showcase",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u3/l10"
     }
    ]
@@ -684,49 +684,49 @@ window.MENU = {
     {
      "n": 1,
      "title": "Your Digital Footprint",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u4/l1"
     },
     {
      "n": 2,
      "title": "Public or Private?",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u4/l2"
     },
     {
      "n": 3,
      "title": "Settings That Matter",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u4/l3"
     },
     {
      "n": 4,
      "title": "Why 13?",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u4/l4"
     },
     {
      "n": 5,
      "title": "What Your Clicks Teach the App",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u4/l5"
     },
     {
      "n": 6,
      "title": "Who's Left Out?",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u4/l6"
     },
     {
      "n": 7,
      "title": "Project: First Phone Guide",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u4/l7"
     },
     {
      "n": 8,
      "title": "Project: Share the Guide",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u4/l8"
     }
    ]
@@ -741,145 +741,145 @@ window.MENU = {
     {
      "n": 1,
      "title": "What Makes a Good App?",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l1"
     },
     {
      "n": 2,
      "title": "Meet the App Editor",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l2"
     },
     {
      "n": 3,
      "title": "Buttons and Events",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l3"
     },
     {
      "n": 4,
      "title": "Apps That Remember",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l4"
     },
     {
      "n": 5,
      "title": "Apps That Decide",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l5"
     },
     {
      "n": 6,
      "title": "Write It Once",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l6"
     },
     {
      "n": 7,
      "title": "More Than One Screen",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l7"
     },
     {
      "n": 8,
      "title": "Project: Interview Your Client",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l8"
     },
     {
      "n": 9,
      "title": "Project: Define the Problem",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l9"
     },
     {
      "n": 10,
      "title": "Project: Sketch on Paper",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l10"
     },
     {
      "n": 11,
      "title": "Project: Paper Prototype Test",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l11"
     },
     {
      "n": 12,
      "title": "Project: Build the Screens",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l12"
     },
     {
      "n": 13,
      "title": "Project: Make It Work",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l13"
     },
     {
      "n": 14,
      "title": "Project: Add the Logic",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l14"
     },
     {
      "n": 15,
      "title": "Apps for Everyone",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l15"
     },
     {
      "n": 16,
      "title": "Project: Credit and Comments",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l16"
     },
     {
      "n": 17,
      "title": "Project: Client Test",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l17"
     },
     {
      "n": 18,
      "title": "Project: Improve From What You Saw",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l18"
     },
     {
      "n": 19,
      "title": "Design a Better Device",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l19"
     },
     {
      "n": 20,
      "title": "Project: Fix and Polish",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l20"
     },
     {
      "n": 21,
      "title": "Project: Second Client Test",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l21"
     },
     {
      "n": 22,
      "title": "Project: User Directions",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l22"
     },
     {
      "n": 23,
      "title": "Project: Showcase Prep",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l23"
     },
     {
      "n": 24,
      "title": "Project: App Showcase",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g7/u5/l24"
     }
    ]
@@ -1324,97 +1324,97 @@ window.MENU = {
    "n": 1,
    "title": "AI Foundations",
    "color": "#5B3FA0",
-   "url": "https://cfda.dmcsemail.org/#/u1",
+   "url": "/cfda/#/u1",
    "lessons": [
     {
      "n": 1,
      "title": "Rules or Learning?",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u1/l1"
+     "url": "/cfda/#/u1/l1"
     },
     {
      "n": 2,
      "title": "How Machines Learn",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u1/l2"
+     "url": "/cfda/#/u1/l2"
     },
     {
      "n": 3,
      "title": "Bias In, Bias Out",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u1/l3"
+     "url": "/cfda/#/u1/l3"
     },
     {
      "n": 4,
      "title": "Build It: Train an AI",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u1/l4"
+     "url": "/cfda/#/u1/l4"
     },
     {
      "n": 5,
      "title": "Break It: Stress-Test Your AI",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u1/l5"
+     "url": "/cfda/#/u1/l5"
     },
     {
      "n": 6,
      "title": "How Generative AI Works",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u1/l6"
+     "url": "/cfda/#/u1/l6"
     },
     {
      "n": 7,
      "title": "Talking to Machines",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u1/l7"
+     "url": "/cfda/#/u1/l7"
     },
     {
      "n": 8,
      "title": "When AI Gets It Wrong",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u1/l8"
+     "url": "/cfda/#/u1/l8"
     },
     {
      "n": 9,
      "title": "Gemini Audit Workshop",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u1/l9"
+     "url": "/cfda/#/u1/l9"
     },
     {
      "n": 10,
      "title": "Using AI Responsibly",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u1/l10"
+     "url": "/cfda/#/u1/l10"
     },
     {
      "n": 11,
      "title": "Emerging Tech and Tradeoffs",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u1/l11"
+     "url": "/cfda/#/u1/l11"
     },
     {
      "n": 12,
      "title": "Real Cases: Faces, Fakes and News",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u1/l12"
+     "url": "/cfda/#/u1/l12"
     },
     {
      "n": 13,
      "title": "AI and the Future of Work",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u1/l13"
+     "url": "/cfda/#/u1/l13"
     },
     {
      "n": 14,
      "title": "Building a Fair Argument",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u1/l14"
+     "url": "/cfda/#/u1/l14"
     },
     {
      "n": 15,
      "title": "Tech on Trial and Our AI Agreement",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u1/l15"
+     "url": "/cfda/#/u1/l15"
     }
    ]
   },
@@ -1422,67 +1422,67 @@ window.MENU = {
    "n": 2,
    "title": "How Computers Work",
    "color": "#1F5FA8",
-   "url": "https://cfda.dmcsemail.org/#/u2",
+   "url": "/cfda/#/u2",
    "lessons": [
     {
      "n": 1,
      "title": "Computing Through Time",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u2/l1"
+     "url": "/cfda/#/u2/l1"
     },
     {
      "n": 2,
      "title": "Inside the Box",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u2/l2"
+     "url": "/cfda/#/u2/l2"
     },
     {
      "n": 3,
      "title": "Software and Operating Systems",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u2/l3"
+     "url": "/cfda/#/u2/l3"
     },
     {
      "n": 4,
      "title": "One Click, Start to Finish",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u2/l4"
+     "url": "/cfda/#/u2/l4"
     },
     {
      "n": 5,
      "title": "Reading the Spec Sheet",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u2/l5"
+     "url": "/cfda/#/u2/l5"
     },
     {
      "n": 6,
      "title": "Accessible by Design",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u2/l6"
+     "url": "/cfda/#/u2/l6"
     },
     {
      "n": 7,
      "title": "Make It Fit",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u2/l7"
+     "url": "/cfda/#/u2/l7"
     },
     {
      "n": 8,
      "title": "Fix It Yourself",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u2/l8"
+     "url": "/cfda/#/u2/l8"
     },
     {
      "n": 9,
      "title": "Pitch Workshop",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u2/l9"
+     "url": "/cfda/#/u2/l9"
     },
     {
      "n": 10,
      "title": "Tech Consultant Pitches",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u2/l10"
+     "url": "/cfda/#/u2/l10"
     }
    ]
   },
@@ -1490,67 +1490,67 @@ window.MENU = {
    "n": 3,
    "title": "Networks and the Internet",
    "color": "#13807A",
-   "url": "https://cfda.dmcsemail.org/#/u3",
+   "url": "/cfda/#/u3",
    "lessons": [
     {
      "n": 1,
      "title": "What Is a Network?",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u3/l1"
+     "url": "/cfda/#/u3/l1"
     },
     {
      "n": 2,
      "title": "Every Device Needs an Address",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u3/l2"
+     "url": "/cfda/#/u3/l2"
     },
     {
      "n": 3,
      "title": "Packets and Routers",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u3/l3"
+     "url": "/cfda/#/u3/l3"
     },
     {
      "n": 4,
      "title": "Protocols: The Rules of the Road",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u3/l4"
+     "url": "/cfda/#/u3/l4"
     },
     {
      "n": 5,
      "title": "Wires, Wi-Fi and Speed",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u3/l5"
+     "url": "/cfda/#/u3/l5"
     },
     {
      "n": 6,
      "title": "What’s in the Network Closet?",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u3/l6"
+     "url": "/cfda/#/u3/l6"
     },
     {
      "n": 7,
      "title": "Topology and Address Plans",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u3/l7"
+     "url": "/cfda/#/u3/l7"
     },
     {
      "n": 8,
      "title": "What If It Grows? What If It Breaks?",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u3/l8"
+     "url": "/cfda/#/u3/l8"
     },
     {
      "n": 9,
      "title": "How the Internet Changed Business",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u3/l9"
+     "url": "/cfda/#/u3/l9"
     },
     {
      "n": 10,
      "title": "Network Architect Walkthroughs",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u3/l10"
+     "url": "/cfda/#/u3/l10"
     }
    ]
   },
@@ -1558,115 +1558,115 @@ window.MENU = {
    "n": 4,
    "title": "Cybersecurity and Privacy",
    "color": "#B42B2B",
-   "url": "https://cfda.dmcsemail.org/#/u4",
+   "url": "/cfda/#/u4",
    "lessons": [
     {
      "n": 1,
      "title": "Why Cybersecurity Matters",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l1"
+     "url": "/cfda/#/u4/l1"
     },
     {
      "n": 2,
      "title": "Phishing and Social Engineering",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l2"
+     "url": "/cfda/#/u4/l2"
     },
     {
      "n": 3,
      "title": "Malware and Ransomware",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l3"
+     "url": "/cfda/#/u4/l3"
     },
     {
      "n": 4,
      "title": "Passwords, Passphrases and 2FA",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l4"
+     "url": "/cfda/#/u4/l4"
     },
     {
      "n": 5,
      "title": "Encryption: Locks and Keys",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l5"
+     "url": "/cfda/#/u4/l5"
     },
     {
      "n": 6,
      "title": "Security vs. Usability",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l6"
+     "url": "/cfda/#/u4/l6"
     },
     {
      "n": 7,
      "title": "Privacy vs. Security",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l7"
+     "url": "/cfda/#/u4/l7"
     },
     {
      "n": 8,
      "title": "What Apps Know About You",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l8"
+     "url": "/cfda/#/u4/l8"
     },
     {
      "n": 9,
      "title": "Privacy Policies and Permissions",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l9"
+     "url": "/cfda/#/u4/l9"
     },
     {
      "n": 10,
      "title": "Audit Check-In",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l10"
+     "url": "/cfda/#/u4/l10"
     },
     {
      "n": 11,
      "title": "Who Owns It?",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l11"
+     "url": "/cfda/#/u4/l11"
     },
     {
      "n": 12,
      "title": "Piracy, Creative Commons and the Law",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l12"
+     "url": "/cfda/#/u4/l12"
     },
     {
      "n": 13,
      "title": "AI-Powered Scams",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l13"
+     "url": "/cfda/#/u4/l13"
     },
     {
      "n": 14,
      "title": "When Privacy Breaks",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l14"
+     "url": "/cfda/#/u4/l14"
     },
     {
      "n": 15,
      "title": "Security Audit Report",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l15"
+     "url": "/cfda/#/u4/l15"
     },
     {
      "n": 16,
      "title": "Scams That Target Your Money",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l16"
+     "url": "/cfda/#/u4/l16"
     },
     {
      "n": 17,
      "title": "Online Actions, Real Consequences",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l17"
+     "url": "/cfda/#/u4/l17"
     },
     {
      "n": 18,
      "title": "Hooked by Design",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u4/l18"
+     "url": "/cfda/#/u4/l18"
     }
    ]
   },
@@ -1674,97 +1674,97 @@ window.MENU = {
    "n": 5,
    "title": "Data and Analysis",
    "color": "#B5520F",
-   "url": "https://cfda.dmcsemail.org/#/u5",
+   "url": "/cfda/#/u5",
    "lessons": [
     {
      "n": 1,
      "title": "Meet a Data Scientist",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u5/l1"
+     "url": "/cfda/#/u5/l1"
     },
     {
      "n": 2,
      "title": "It’s All Ones and Zeros",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u5/l2"
+     "url": "/cfda/#/u5/l2"
     },
     {
      "n": 3,
      "title": "Tables, Schemas and JSON",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u5/l3"
+     "url": "/cfda/#/u5/l3"
     },
     {
      "n": 4,
      "title": "The Data Behind the Data",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u5/l4"
+     "url": "/cfda/#/u5/l4"
     },
     {
      "n": 5,
      "title": "How Data Gets Collected",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u5/l5"
+     "url": "/cfda/#/u5/l5"
     },
     {
      "n": 6,
      "title": "Can Data Answer This?",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u5/l6"
+     "url": "/cfda/#/u5/l6"
     },
     {
      "n": 7,
      "title": "Surveys Without the Spin",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u5/l7"
+     "url": "/cfda/#/u5/l7"
     },
     {
      "n": 8,
      "title": "Test It, Then Launch It",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u5/l8"
+     "url": "/cfda/#/u5/l8"
     },
     {
      "n": 9,
      "title": "Messy Data",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u5/l9"
+     "url": "/cfda/#/u5/l9"
     },
     {
      "n": 10,
      "title": "Delete, Fix or Flag",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u5/l10"
+     "url": "/cfda/#/u5/l10"
     },
     {
      "n": 11,
      "title": "Pick the Right Chart",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u5/l11"
+     "url": "/cfda/#/u5/l11"
     },
     {
      "n": 12,
      "title": "Models and What-Ifs",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u5/l12"
+     "url": "/cfda/#/u5/l12"
     },
     {
      "n": 13,
      "title": "Don’t Overclaim It",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u5/l13"
+     "url": "/cfda/#/u5/l13"
     },
     {
      "n": 14,
      "title": "Case File Workshop",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u5/l14"
+     "url": "/cfda/#/u5/l14"
     },
     {
      "n": 15,
      "title": "Data Detectives Briefing",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u5/l15"
+     "url": "/cfda/#/u5/l15"
     }
    ]
   },
@@ -1772,127 +1772,127 @@ window.MENU = {
    "n": 6,
    "title": "Coding with AI",
    "color": "#2E7D32",
-   "url": "https://cfda.dmcsemail.org/#/u6",
+   "url": "/cfda/#/u6",
    "lessons": [
     {
      "n": 1,
      "title": "Algorithms Are Everywhere",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l1"
+     "url": "/cfda/#/u6/l1"
     },
     {
      "n": 2,
      "title": "Exact Instructions",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l2"
+     "url": "/cfda/#/u6/l2"
     },
     {
      "n": 3,
      "title": "Reading Python",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l3"
+     "url": "/cfda/#/u6/l3"
     },
     {
      "n": 4,
      "title": "Variables, Input and Output",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l4"
+     "url": "/cfda/#/u6/l4"
     },
     {
      "n": 5,
      "title": "Decisions: Conditionals",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l5"
+     "url": "/cfda/#/u6/l5"
     },
     {
      "n": 6,
      "title": "Repeating: Loops",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l6"
+     "url": "/cfda/#/u6/l6"
     },
     {
      "n": 7,
      "title": "Collecting: Lists",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l7"
+     "url": "/cfda/#/u6/l7"
     },
     {
      "n": 8,
      "title": "Trace It",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l8"
+     "url": "/cfda/#/u6/l8"
     },
     {
      "n": 9,
      "title": "Decomposition",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l9"
+     "url": "/cfda/#/u6/l9"
     },
     {
      "n": 10,
      "title": "Project Workshop: Pick and Plan",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l10"
+     "url": "/cfda/#/u6/l10"
     },
     {
      "n": 11,
      "title": "Prompting for Code",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l11"
+     "url": "/cfda/#/u6/l11"
     },
     {
      "n": 12,
      "title": "Project Workshop: First Version",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l12"
+     "url": "/cfda/#/u6/l12"
     },
     {
      "n": 13,
      "title": "Testing",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l13"
+     "url": "/cfda/#/u6/l13"
     },
     {
      "n": 14,
      "title": "Debugging",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l14"
+     "url": "/cfda/#/u6/l14"
     },
     {
      "n": 15,
      "title": "Good Code Habits",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l15"
+     "url": "/cfda/#/u6/l15"
     },
     {
      "n": 16,
      "title": "Add a Feature by Hand",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l16"
+     "url": "/cfda/#/u6/l16"
     },
     {
      "n": 17,
      "title": "Comparing Algorithms",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l17"
+     "url": "/cfda/#/u6/l17"
     },
     {
      "n": 18,
      "title": "Project Workshop: Test Log and Polish",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l18"
+     "url": "/cfda/#/u6/l18"
     },
     {
      "n": 19,
      "title": "Demo Prep",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l19"
+     "url": "/cfda/#/u6/l19"
     },
     {
      "n": 20,
      "title": "Demo Day: Tool Showcase",
      "built": true,
-     "url": "https://cfda.dmcsemail.org/#/u6/l20"
+     "url": "/cfda/#/u6/l20"
     }
    ]
   }
