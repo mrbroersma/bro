@@ -130,7 +130,7 @@ details.study .body{padding:0 16px 12px}
 .lessons a.proj-link{display:inline;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--main);text-decoration:underline}
 .lessons a.proj-link:hover{box-shadow:none}
 
-/* Blocks you know */
+/* Block guide */
 .blocks{display:grid;gap:12px}
 .block{display:flex;gap:16px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
 .block:first-child{border-top:0;padding-top:0}

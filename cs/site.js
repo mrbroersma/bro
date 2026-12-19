@@ -158,7 +158,7 @@
       <p><a href="${base}">← All Unit ${u.n} lessons</a></p>`;
   }
 
-  // "Blocks you know": a picture of each new block, its drawer and what it does, from every lesson's blocks list.
+  // Block guide: a picture of each new block, its drawer and what it does, from every lesson's blocks list.
   // Pictures are in /img/blocks/mb-<name>.png (made with General/design/makecode-blocks/render.js).
   const DRAWER = { Basic: '#1E90FF', Input: '#D400D4', Led: '#5C2D91', Loops: '#00AA00', Logic: '#00A4A6', Variables: '#DC143C', Math: '#9400D3', Functions: '#3455DB', Radio: '#E3008C' };
   function blockRows(bs) {
@@ -173,11 +173,11 @@
 
   function blocksPage(gr, u) {
     const base = `${g(gr.n)}/u${u.n}`;
-    theme(u); crumbs([['Grade ' + gr.n, '', g(gr.n)], ['Unit ' + u.n, u.title, base], ['Blocks you know', '', `${base}/blocks`]]);
-    document.title = `Unit ${u.n} Blocks You Know: ${u.title}`;
+    theme(u); crumbs([['Grade ' + gr.n, '', g(gr.n)], ['Unit ' + u.n, u.title, base], ['Block guide', '', `${base}/blocks`]]);
+    document.title = `Unit ${u.n} Block Guide: ${u.title}`;
     const ls = blockLessons(u);
     app.innerHTML = `
-      <div class="hero"><div class="eyebrow">Grade ${gr.n} · Unit ${u.n}</div><h1>Blocks You Know</h1><div class="q">Every MakeCode block in this unit: what it looks like, which drawer it’s in and what it does.</div></div>
+      <div class="hero"><div class="eyebrow">Grade ${gr.n} · Unit ${u.n}</div><h1>Block Guide</h1><div class="q">Every MakeCode block in this unit: what it looks like, which drawer it’s in and what it does.</div></div>
       ${previewNote()}
       ${ls.length ? ls.map(l => `<div class="card study"><h3><a href="${base}/l${l.n}">Lesson ${l.n}: ${esc(l.title)}</a></h3>${blockRows(l.blocks)}</div>`).join('')
                   : '<p class="small">No blocks are listed for this unit yet.</p>'}
@@ -208,9 +208,9 @@
       ${studied.length ? `<div class="card step"><div class="num">📖</div><div><h3>Study guide</h3>
         <p class="small">The big ideas and key words from every lesson so far, on one page. Use it to review for a quiz or test.</p>
         <a class="btn ghost" href="${g(gr.n)}/u${u.n}/study">Open the Unit ${u.n} study guide</a></div></div>` : ''}
-      ${blockLessons(u).length ? `<div class="card step"><div class="num">🧩</div><div><h3>Blocks you know</h3>
+      ${blockLessons(u).length ? `<div class="card step"><div class="num">🧩</div><div><h3>Block guide</h3>
         <p class="small">Every MakeCode block in this unit, with a picture, its drawer and what it does. Look here when you can’t find a block.</p>
-        <a class="btn ghost" href="${g(gr.n)}/u${u.n}/blocks">Open Blocks You Know</a></div></div>` : ''}
+        <a class="btn ghost" href="${g(gr.n)}/u${u.n}/blocks">Open the Unit ${u.n} block guide</a></div></div>` : ''}
       ${u.slides ? `<div class="card step"><div class="num">▶</div><div><h3>Unit slides</h3>
         <p class="small">The slides from class: each lesson's goal, key words and wrap-up question.</p>
         <a class="btn ghost" href="${esc(u.slides)}" target="_blank" rel="noopener">Open the Unit ${u.n} slides</a></div></div>` : ''}

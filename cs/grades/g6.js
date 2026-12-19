@@ -12,7 +12,7 @@
 //           at the bottom of the lesson page and on the unit page. Use the guide's Quick Review and Key Words.
 //   extra   optional name of an interactive tool shown on the page (see route-activity.js)
 //   blocks  [[picture, name, drawer, what it does], ...]: new MakeCode blocks, shown on the lesson page and the unit's
-//           Blocks You Know page. picture is /img/blocks/mb-<picture>.png (General/design/makecode-blocks/render.js)
+//           Block Guide page. picture is /img/blocks/mb-<picture>.png (General/design/makecode-blocks/render.js)
 //
 // A unit can have slides: the share link to its Google Slides deck (made in General/slides). Set the deck to
 // "Anyone at DeMotte Christian with the link can view" so students can open it from the unit page.
