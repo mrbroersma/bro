@@ -21,11 +21,11 @@ SITE.grades.push({
   units: [
     {
       n: 1, title: 'Code Studio', theme: 'blue',
-      slides: 'https://docs.google.com/presentation/d/1SfdfdJba-I_8z1zzPyj0gJTezZGITQA31Dq2TX-fgYA/edit?usp=sharing',
+      slides: 'https://docs.google.com/presentation/d/12zTZXG3A9MM6_LsjzBwiSIG-6QNHKyexQEbO0B6CySs/edit?usp=sharing',
       question: 'How do programmers avoid writing the same code twice?',
       blurb: 'Draw patterns and animations on the micro:bit with loops inside loops, conditions that check more than one thing, and functions that take parameters. Then build a function library another team can use.',
-      project: { key: 'g8-u1-project', title: 'Function Library', status: 'soon',
-        text: 'Your team builds and documents a small library of micro:bit functions, tests it, and then builds a program with another team’s library and gives them credit.' },
+      project: { key: 'g8-u1-project', title: 'Function Library', status: 'ready',
+        text: 'Five class meetings (Lessons 9 to 12 and 14). Your pair plans, builds, tests and comments a small library of micro:bit functions, then builds a new program with another pair’s library and gives them credit. Due Fri Jan 29.' },
       lessons: [
         {
           n: 1, title: 'Hello, micro:bit', key: 'g8-u1-l1', status: 'ready',
@@ -212,15 +212,233 @@ SITE.grades.push({
             "Wrap Up: Question 5 explains what speed remembers, what changes it and how forever uses it."
           ]
         },
-        { n: 6, title: 'Find the Bug', key: 'g8-u1-l6', status: 'soon', q: 'How do programmers find a mistake they can’t see?' },
-        { n: 7, title: 'Write It Once', key: 'g8-u1-l7', status: 'soon', q: 'Why do programmers turn repeated code into a function?' },
-        { n: 8, title: 'Functions That Take Input', key: 'g8-u1-l8', status: 'soon', q: 'How can one function draw something different every time?' },
-        { n: 9, title: 'Plan the Library', key: 'g8-u1-l9', status: 'soon', q: 'What makes a function easy for someone else to use?' },
-        { n: 10, title: 'Build the Library', key: 'g8-u1-l10', status: 'soon', q: 'How do you turn a plan into working functions?' },
-        { n: 11, title: 'Test the Library', key: 'g8-u1-l11', status: 'soon', q: 'How do you know a function works for every input?' },
-        { n: 12, title: 'Swap and Credit', key: 'g8-u1-l12', status: 'soon', q: 'How do programmers build on each other’s code fairly?' },
-        { n: 13, title: 'Same Program, Typed Code', key: 'g8-u1-l13', status: 'soon', q: 'What changes, and what stays the same, when blocks become text?' },
-        { n: 14, title: 'Library Showcase', key: 'g8-u1-l14', status: 'soon', q: 'What makes a library worth sharing?' }
+        {
+          n: 6, title: 'Find the Bug', key: 'g8-u1-l6', status: 'ready',
+          q: 'How do programmers find a mistake they can’t see?',
+          review: {
+            big: "Predict, run, compare, change one thing, retest.",
+            text: [
+              "Every programmer writes bugs. A <b>bug</b> is a mistake that makes a program do the wrong thing, and to <b>debug</b> is to find it and fix it. Instead of guessing, you used a routine: <b>predict</b> what the program will do, <b>run</b> it, <b>compare</b> what you wanted with what happened, <b>change one thing</b>, and <b>retest</b>.",
+              "Bug 1 was an <b>off-by-one</b> bug: <b>for index from 0 to 3</b> runs only 4 times, so one LED stayed off. You also fixed a wrong condition and a block in the wrong place, used Debug mode to watch a variable, and wrote each one in a <b>bug log</b>."
+            ],
+            words: [
+              ["bug", "A mistake in a program that makes it do the wrong thing.", "The dot never moves"],
+              ["debug", "To find a bug and fix it.", "Change 3 to 4, then test again"],
+              ["off-by-one", "A bug where a loop runs one time too few or too many.", "for index from 0 to 3 lights 4 LEDs, not 5"],
+              ["bug log", "A table that records each bug and how you fixed it.", "Bug 2: expected 1 LED, got 2"]
+            ]
+          },
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Build each broken program from its picture, find the bug and fix it. Test in the simulator, then on your micro:bit.' }, CODE_COACH],
+          plan: ['Warm-up: The Flat Cookies', 'Read This First: How Programmers Find Bugs', 'Part 1: Bug 1, The Short Row', 'Part 2: Bugs 2 and 3, Keep a Bug Log', 'Wrap Up'],
+          checks: [{
+            label: 'Check: Bug 1', when: 'after Question 2',
+            html: '<p><b>Predict and run:</b> only <b>4</b> LEDs light, (0, 0) to (3, 0). (4, 0) stays off.</p><p><b>Why:</b> <b>for index from 0 to 3</b> runs 4 times: index is 0, 1, 2, 3. It never gets to 4. That’s an <b>off-by-one</b> bug.</p><p><b>Fix:</b> change the 3 to <b>4</b>. Then all 5 LEDs light.</p><p>If yours is different, add one sentence to Question 2 saying what you see now.</p>'
+          }, {
+            label: 'Check: Bugs 2 and 3', when: 'after Question 3',
+            html: '<p><b>Bug 2:</b> two LEDs light, (3, 0) and (4, 0). <b>index &gt; 2</b> is true when index is 3 or 4. <b>Fix:</b> click the &gt; and pick <b>=</b>, so it says <b>index = 2</b>. Then only (2, 0) lights.</p><p><b>Bug 3:</b> the dot sits still at (1, 2). <b>change x by 1</b> is in <b>on start</b>, so it runs only once. In Debug mode, x stays at 1. <b>Fix:</b> move change x by 1 into <b>forever</b>, under pause. Then x goes up every frame and the dot slides right.</p><p>If yours is different, add one sentence to Question 3 saying what you see now.</p>'
+          }],
+          finish: [
+            'Warm-up: Question 1 is answered.',
+            'Part 1: Question 2 has all four rows, and you opened the check.',
+            'Part 2: Question 3 has rows 2 and 3 of the bug log, and you opened the check. Question 4 has your share link, screenshot and what the dot did.',
+            'Wrap Up: Question 5 names a step and a bug.'
+          ]
+        },
+        {
+          n: 7, title: 'Write It Once', key: 'g8-u1-l7', status: 'ready',
+          q: 'Why do programmers turn repeated code into a function?',
+          blocks: [
+            ['function', 'function [name]', 'Advanced › Functions', 'Defines a function: a group of blocks with a name. Click Make a Function… and type a name.'],
+            ['call', 'call [name]', 'Advanced › Functions', 'Runs the function. Put it anywhere you want those blocks to run.']
+          ],
+          review: {
+            big: "Write it once in a function. Call it wherever you need it.",
+            text: [
+              "When the same blocks show up in two places, a change means changing both, and missing one makes a bug. A <b>function</b> is a group of blocks with a name, found in <b>Advanced › Functions</b>. You <b>define</b> it once by naming it and putting the blocks inside.",
+              "Then you <b>call</b> it, which runs it, from anywhere in the program. Your flashBox function was called from button A and button B. When you changed the box inside flashBox, both buttons changed, and you only changed one place."
+            ],
+            words: [
+              ["function", "A group of blocks with a name, so you can use them again.", "function flashBox"],
+              ["define", "To build a function: name it and put the blocks inside.", "Put show leds, pause and clear screen in flashBox"],
+              ["call", "To run a function from somewhere else in the program.", "call flashBox in on button A pressed"]
+            ]
+          },
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Functions are in Advanced › Functions. Build flashBox, call it from both buttons, then test on your micro:bit.' }, CODE_COACH],
+          plan: ['Warm-up: Say It Once', 'Read This First: What Is a Function?', 'Part 1: Make a Function', 'Part 2: Change It Once', 'Wrap Up'],
+          checks: [{
+            label: 'Check: Spot the Repeat', when: 'after Question 2',
+            html: '<p><b>The same in both buttons:</b> <b>show leds</b> (the box), <b>pause (ms) 500</b> and <b>clear screen</b>. Only the show icon at the end is different.</p><p><b>Without a function:</b> 2 places to change, one in each button.</p><p><b>With flashBox:</b> 1 place, inside the function.</p><p>If yours is different, add one sentence to Question 2 saying what you see now.</p>'
+          }],
+          finish: [
+            'Warm-up: Question 1 is answered.',
+            'Part 1: Question 2 is filled in and you opened the check. Question 3 says what each button did.',
+            'Part 2: Question 4 has your prediction and what happened. Question 5 has your share link and screenshot.',
+            'Wrap Up: Question 6 uses the words define and call.'
+          ]
+        },
+        {
+          n: 8, title: 'Functions That Take Input', key: 'g8-u1-l8', status: 'ready',
+          q: 'How can one function draw something different every time?',
+          blocks: [
+            ['function-param', 'function [name] [parameter]', 'Advanced › Functions', 'Makes a function with a parameter, a blank you fill in each time you call it. Click Make a Function…, then Number to add one.'],
+            ['call-param', 'call [name] [value]', 'Advanced › Functions', 'Runs the function and fills in its parameter with the value you type.']
+          ],
+          review: {
+            big: "A parameter is a blank in a function. You fill it in each time you call it.",
+            text: [
+              "You gave a function a <b>parameter</b>: a name in the function block, like <b>y</b> in drawRow (y). Inside the function, y stood for whatever number the call gave it. The number you put in the call is the <b>argument</b>. call drawRow [0] lit the top row, and call drawRow [4] lit the bottom row, with the same function.",
+              "Then you built dot (x, y), a function with two parameters. The first <b>value</b> in the call went to x and the second went to y, so button A and button B lit the dot in two different places with only one plot block."
+            ],
+            words: [
+              ["parameter", "A name in a function that stands for a value the call fills in.", "y in function drawRow (y)"],
+              ["argument", "The value you put in the call.", "call drawRow 2: the argument is 2"],
+              ["value", "A number (or other piece of data) a block uses.", "0, 2 and 4 are values for y"]
+            ]
+          },
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: "Parts 1 and 2: build drawRow (y), then dot (x, y), and test them in the simulator and on your micro:bit." }, CODE_COACH],
+          plan: ["Warm-up: Same Order, Different Choice", "Read This First: A Blank to Fill In", "Part 1: One Parameter", "Part 2: Two Parameters", "Wrap Up"],
+          checks: [{
+            label: "Check: One Parameter", when: "after Question 2",
+            html: "<table><tr><th>The call</th><th>Which LEDs light</th></tr><tr><td>call drawRow [0]</td><td>The top row: (0, 0) to (4, 0)</td></tr><tr><td>call drawRow [4]</td><td>The bottom row: (0, 4) to (4, 4)</td></tr><tr><td>call drawRow [2]</td><td>The middle row: (0, 2) to (4, 2)</td></tr></table><p>The argument becomes y, and y is the row. y goes <b>down</b>, so 0 is the top and 4 is the bottom. If yours is different, add one sentence saying what you see now.</p>"
+          }, {
+            label: "Check: Two Parameters", when: "after Question 3",
+            html: "<table><tr><th>Button</th><th>The call</th><th>Where the dot appears</th></tr><tr><td>A</td><td>call dot [1] [3]</td><td>(1, 3): second from the left, fourth row down</td></tr><tr><td>B</td><td>call dot [3] [1]</td><td>(3, 1): fourth from the left, second row down</td></tr></table><p>The first value in the call goes to the first parameter (x) and the second goes to y. Swapping them moves the dot. If yours is different, add one sentence saying what you see now.</p>"
+          }],
+          finish: [
+            "Warm-up: Question 1 is answered.",
+            "Part 1: Question 2 has a prediction and a result for every call, and you opened the check.",
+            "Part 2: Question 3 has your predictions and results, and you opened the check. Question 4 has your share link and screenshot.",
+            "Wrap Up: Question 5 explains parameter and argument with drawRow."
+          ]
+        },
+        {
+          // Project days use the unit project's guide and registry row, so they open when the project opens.
+          n: 9, title: 'Plan the Library', key: 'g8-u1-project', status: 'ready', button: 'Open my project guide',
+          q: 'What makes a function easy for someone else to use?',
+          about: ['Today you start the Function Library project. It uses one project guide for all five project days, the same one you open from the Unit 1 page.', 'Day 1: pick a theme with your partner, plan 3 or 4 functions (name, parameters, what it does, an example call) and write pseudocode for one of them. Show your plan to your teacher.'],
+          review: {
+            big: 'Plan first. A clear name and a clear example call make a function easy for anyone to use.',
+            text: [
+              'We started our Function Library project. A <b>library</b> is a set of functions on one theme, like a toolbox, that other programmers can use without knowing how each one works inside.',
+              'We planned each function: its name, its parameters, what it does and an example call. Then we wrote <b>pseudocode</b>, a plan in plain words, one step per line, before building anything.'
+            ],
+            words: [
+              ['library', 'A set of functions on one theme that other programmers can use.', 'A Shapes library with row(y) and box()'],
+              ['pseudocode', 'A plan for a program written in plain words, one step per line.', 'for x from 0 to 4, plot x [x] y [y]']
+            ]
+          },
+          finish: ['Day 1: Questions 1 to 3 have your theme, a plan for 3 or 4 functions and pseudocode for your two-parameter function.', 'Day 1: your plan passes every Check Yourself item, and your teacher saw it.']
+        },
+        {
+          // Project days use the unit project's guide and registry row, so they open when the project opens.
+          n: 10, title: 'Build the Library', key: 'g8-u1-project', status: 'ready', button: 'Open my project guide',
+          q: 'How do you turn a plan into working functions?',
+          about: ['Open the same Function Library project guide you used on Day 1. Your plan is still there.', 'Day 2: build one function at a time, test it right away and add a comment to it. Then build a demo that calls every function.'],
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Build your library in one project. Functions are under Advanced › Functions.' }, CODE_COACH],
+          review: {
+            big: 'Build one function, test it, comment it. Then build the next one.',
+            text: [
+              'We built our library one function at a time and tested each one right away with a <b>call</b> block, so a bug could only be in the function we just built.',
+              'We added a <b>comment</b> to every function (right-click › Add Comment). A good comment says what the function does, what each parameter means and gives an example call.'
+            ],
+            words: [
+              ['comment', 'A note in the program for people to read. The micro:bit skips it.', '“row: lights row y. y is 0 to 4.”'],
+              ['documentation', 'The comments and notes that explain how to use code.', 'Every function’s comment, together']
+            ]
+          },
+          finish: ['Day 2: Question 4 has your share link, a screenshot and the list of functions you built.', 'Day 2: every function has a comment, and Question 5 names a bug you fixed.']
+        },
+        {
+          // Project days use the unit project's guide and registry row, so they open when the project opens.
+          n: 11, title: 'Test the Library', key: 'g8-u1-project', status: 'ready', button: 'Open my project guide',
+          q: 'How do you know a function works for every input?',
+          about: ['Open the same Function Library project guide one more time.', 'Day 3: write 3 test cases for each function, including an edge case. Fill in what you expect before you run each one, then fix anything that fails and test it again.'],
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Run each test case in the simulator, then on your micro:bit.' }, CODE_COACH],
+          review: {
+            big: 'Write what you expect before you run it. Test the edges, not only the easy middle.',
+            text: [
+              'We tested every function with <b>test cases</b>: a call, the result we <b>expected</b>, and the <b>actual</b> result. If they match, the test passes.',
+              'We included <b>edge cases</b>, tests at the very edge like 0, 4 or a number that is too big. When a test failed, we changed one thing and ran it again.'
+            ],
+            words: [
+              ['test case', 'One call with the result you expect, then the result you actually got.', 'row(2): expect the middle row'],
+              ['expected', 'What should happen, written before you run the test.', 'Nothing lights'],
+              ['actual', 'What really happened when you ran the test.', 'Nothing lit'],
+              ['edge case', 'A test at the very edge of what the function allows.', 'row(0), row(4) or row(7)']
+            ]
+          },
+          finish: ['Day 3: Question 6 has 3 test cases for each function, with at least one edge case each, and Expected filled in before Actual.', 'Day 3: Question 7 explains a failed test and the fix, or which edge case you worried about most.']
+        },
+        {
+          // Project days use the unit project's guide and registry row, so they open when the project opens.
+          n: 12, title: 'Swap and Credit', key: 'g8-u1-project', status: 'ready', button: 'Open my project guide',
+          q: 'How do programmers build on each other’s code fairly?',
+          about: ['Open the same Function Library project guide.', 'Day 4: trade share links with another pair. Build a new program with their library using only their comments, give them credit in a comment, and give them feedback on their comments.'],
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Open the other pair’s share link and click Edit Code to make your own copy.' }, CODE_COACH],
+          review: {
+            big: 'Use other people’s code the way they explain it, and always give them credit by name.',
+            text: [
+              'We traded libraries with another pair and built something new with their functions, reading only their comments. That showed us how clear their comments were, and how clear ours needed to be.',
+              'We gave them <b>credit</b> with a comment at the top of our program, like “Uses the Shapes library by Ana and Ben.” Then we gave them <b>feedback</b> on one comment that was easy and one that was confusing.'
+            ],
+            words: [
+              ['credit', 'Naming the people whose work you used.', '“Uses the Emoji library by Ana and Ben”'],
+              ['reuse', 'Using code someone already wrote instead of writing it again.', 'Calling their row() in your program'],
+              ['feedback', 'Kind, specific comments that help someone improve.', '“Your box comment should say what size means.”']
+            ]
+          },
+          finish: ['Day 4: Question 8 has whose library you used, your new program’s share link, what it does and your credit line.', 'Day 4: Question 9 gives the other pair feedback on their comments.']
+        },
+// (Lesson 13 goes here, from g8-u1-l13.js.),
+        {
+          n: 13, title: 'Same Program, Typed Code', key: 'g8-u1-l13', status: 'ready',
+          q: 'What changes, and what stays the same, when blocks become text?',
+          review: {
+            big: "Blocks and typed code are two ways to write the same program.",
+            text: [
+              "You opened your Lesson 4 program and switched MakeCode from Blocks to <b>JavaScript</b>, a typed programming language. Every block became a line of <b>typed code</b>, in the same order. plot x [x] y [2] became led.plot(x, 2): the drawer, the block, then the blanks inside ( ) with a comma between them. The { and } marks show what is inside forever and if.",
+              "Then you changed the program by typing. Changing 200 to 50 changed the pause block too, so typed code and blocks are the same program. When you deleted a ) on purpose, MakeCode showed a red line. That’s a <b>syntax</b> error: typed code has spelling and punctuation rules that blocks handle for you."
+            ],
+            words: [
+              ["JavaScript", "A typed programming language. MakeCode can show your blocks in it.", "led.plot(x, 2)"],
+              ["typed code", "A program written as text instead of blocks.", "basic.pause(200)"],
+              ["syntax", "The spelling and punctuation rules of typed code.", "Every ( needs a matching )"]
+            ]
+          },
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: "Open your L4 Move project and use the switch at the top to go between Blocks and JavaScript." }, CODE_COACH],
+          plan: ["Warm-up: Two Ways to Say It", "Read This First: Blocks Become Text", "Part 1: Match Blocks to Lines", "Part 2: Type a Change", "Wrap Up"],
+          checks: [{
+            label: "Check: Blocks to Lines", when: "after Questions 2 and 3",
+            html: "<table><tr><th>Block</th><th>JavaScript</th></tr><tr><td>set x to [0]</td><td>let x = 0</td></tr><tr><td>clear screen</td><td>basic.clearScreen()</td></tr><tr><td>plot x [x] y [2]</td><td>led.plot(x, 2)</td></tr><tr><td>pause (ms) [200]</td><td>basic.pause(200)</td></tr><tr><td>change x by [1]</td><td>x += 1</td></tr><tr><td>if [x &gt; 4] then</td><td>if (x &gt; 4) {</td></tr></table><p><b>{ and }</b> mark where the inside of a block starts and stops. Everything between them runs inside forever (or inside the if). If you added speed in Lesson 5, your pause line says basic.pause(speed). If yours is different, add one sentence saying what you see now.</p>"
+          }, {
+            label: "Check: Type a Change", when: "after Question 4",
+            html: "<p><b>led.plot(x, 2) → led.plot(2, x):</b> the plot block now says plot x [2] y [x], and the dot moves <b>down</b> the middle column instead of across the middle row.</p><p><b>Deleting a ):</b> MakeCode shows a red squiggly line where the problem is, and it can’t turn the code back into blocks until you fix it. That’s a syntax error. If yours is different, add one sentence saying what you see now.</p>"
+          }],
+          finish: [
+            "Warm-up: Question 1 is answered.",
+            "Part 1: Question 2 has a line of JavaScript for every block. Question 3 says what { and } do, and you opened the check.",
+            "Part 2: Question 4 has what happened after each change, your share link and your screenshot, and you opened the check.",
+            "Wrap Up: Question 5 names two things that stayed the same and one that changed."
+          ]
+        },
+        {
+          // Project days use the unit project's guide and registry row, so they open when the project opens.
+          n: 14, title: 'Library Showcase', key: 'g8-u1-project', status: 'ready', button: 'Open my project guide',
+          q: 'What makes a library worth sharing?',
+          about: ['Open the same Function Library project guide for the last time.', 'Day 5: demo your library, show your test table and one bug you fixed, and visit two other pairs. Then write your own reflection and check your work against the rubric at the end of the guide.'],
+          review: {
+            big: 'A library is worth sharing when it works, it’s tested, and the comments let anyone use it.',
+            text: [
+              'We gave a <b>demo</b> of our library: our demo program called every function, and we showed our test table and one bug we fixed.',
+              'We wrote a <b>reflection</b> on our own part of the project: one design choice we made and why, and what we would change with one more day.'
+            ],
+            words: [
+              ['demo', 'Showing a program working and explaining it.', 'Pressing A and B to run every function'],
+              ['reflection', 'Thinking back on your work: what you did, why, and what you’d change.', '“I added a speed parameter because…”']
+            ]
+          },
+          finish: ['Day 5: Question 10 has feedback from at least two visitors. Question 11 is your own reflection.', 'Every item in Before You Finish is checked, and you checked your project against the rubric.']
+        }
       ]
     },
     {

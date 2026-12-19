@@ -160,7 +160,7 @@
 
   // Block guide: a picture of each new block, its drawer and what it does, from every lesson's blocks list.
   // Pictures are in /img/blocks/mb-<name>.png (made with General/design/makecode-blocks/render.js).
-  const DRAWER = { Basic: '#1E90FF', Input: '#D400D4', Led: '#5C2D91', Loops: '#00AA00', Logic: '#00A4A6', Variables: '#DC143C', Math: '#9400D3', Functions: '#3455DB', Radio: '#E3008C' };
+  const DRAWER = { Basic: '#1E90FF', Input: '#D400D4', Led: '#5C2D91', Loops: '#00AA00', Logic: '#00A4A6', Variables: '#DC143C', Math: '#9400D3', Functions: '#3455DB', Advanced: '#3455DB', Radio: '#E3008C' };
   function blockRows(bs) {
     return `<div class="blocks">${bs.map(([img, name, drawer, does]) => `<div class="block">
       <span class="pic"><img src="/img/blocks/mb-${esc(img)}.png" alt="${esc(name)} block" loading="lazy" onload="this.style.width=Math.round(this.naturalWidth/4)+'px'"></span>
