@@ -255,6 +255,6 @@ SITE.grades.push({
     ['Activity guides', '30%', 'Your daily activity guide for each lesson'],
     ['Quizzes and checkpoints', '25%', 'Short quizzes about every five lessons, and project milestones such as plans, prototypes and user tests']
   ],
-  needs: ['Your charged Chromebook, every day', 'Your school Google account', 'Your class Code.org account, which your teacher sets up for you', 'A willingness to try things, get them wrong and try again', 'micro:bits are provided in class and stay in the classroom.'],
+  needs: ['A class Chromebook (they stay in our room, so there’s nothing to bring)', 'Your school Google account', 'Your class Code.org account, which your teacher sets up for you', 'A willingness to try things, get them wrong and try again', 'micro:bits are provided in class and stay in the classroom.'],
   ai: 'You will not use AI chatbots in seventh grade. In Unit 4 you will look at how apps use what you do online. In eighth grade you will train an AI model yourself.'
 });

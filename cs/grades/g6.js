@@ -434,6 +434,6 @@ SITE.grades.push({
     ['Activity guides', '30%', 'Your daily activity guide for each lesson'],
     ['Quizzes and checkpoints', '25%', 'Short quizzes about every five lessons, and project milestones such as plans and playtests']
   ],
-  needs: ['Your charged Chromebook, every day', 'Your school Google account', 'Your class Scratch account, which your teacher sets up for you', 'A willingness to try things, get them wrong and try again'],
+  needs: ['A class Chromebook (they stay in our room, so there’s nothing to bring)', 'Your school Google account', 'Your class Scratch account, which your teacher sets up for you', 'A willingness to try things, get them wrong and try again'],
   ai: 'You will not use AI chatbots in sixth grade. You will learn how computers follow instructions exactly and how they store pictures as numbers. That is the starting point for understanding how AI works.'
 });
