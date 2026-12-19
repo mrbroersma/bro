@@ -30,6 +30,14 @@ SITE.grades.push({
         {
           n: 1, title: 'Hello, micro:bit', key: 'g8-u1-l1', status: 'ready',
           q: 'How does a micro:bit know which light to turn on?',
+          blocks: [
+            ['on-start', 'on start', 'Basic', 'Runs the blocks inside it one time, when the micro:bit turns on.'],
+            ['show-icon', 'show icon', 'Basic', 'Shows a picture you pick from the list, like a heart or a smiley.'],
+            ['show-leds', 'show leds', 'Basic', 'Shows your own picture. Click the squares to turn LEDs on or off.'],
+            ['plot', 'plot x [ ] y [ ]', 'Led', 'Turns on one LED at (x, y). x goes across, y goes down.'],
+            ['unplot', 'unplot x [ ] y [ ]', 'Led', 'Turns off one LED at (x, y).'],
+            ['on-button', 'on button [A] pressed', 'Input', 'Runs the blocks inside it every time the button is pressed. Click A to pick B or A+B.']
+          ],
           review: {
             big: "Every LED has an address: (x, y).",
             text: [
@@ -61,6 +69,10 @@ SITE.grades.push({
         {
           n: 2, title: 'Loops Inside Loops', key: 'g8-u1-l2', status: 'ready',
           q: 'How can two loops work together to cover a whole grid?',
+          blocks: [
+            ['for-index', 'for [index] from 0 to [4]', 'Loops', 'Repeats the blocks inside it. index counts 0, 1, 2, 3, 4. Put a loop inside another loop to cover a grid.'],
+            ['pause', 'pause (ms) [100]', 'Basic', 'Waits before the next block. 1000 ms is 1 second.']
+          ],
           review: {
             big: "A loop repeats. A loop inside a loop can cover a whole grid.",
             text: [
@@ -92,6 +104,11 @@ SITE.grades.push({
         {
           n: 3, title: 'Two Conditions at Once', key: 'g8-u1-l3', status: 'ready',
           q: 'How can a program check more than one thing before it acts?',
+          blocks: [
+            ['if-then', 'if [true] then', 'Logic', 'Runs the blocks inside it only when the condition is true.'],
+            ['compare', '[0] = [0]', 'Logic', 'A condition: asks if two numbers are equal. Drag a variable into one side. Click = to pick < or >.'],
+            ['or-and', '[ ] or [ ]', 'Logic', 'Joins two conditions. or: at least one is true. and: both are true. Click or to pick and.']
+          ],
           review: {
             big: "The loop visits every LED. The if block decides which ones light.",
             text: [
@@ -124,6 +141,13 @@ SITE.grades.push({
         {
           n: 4, title: "Make It Move", key: 'g8-u1-l4', status: 'ready',
           q: "How do variables turn a picture into an animation?",
+          blocks: [
+            ['forever', 'forever', 'Basic', 'Repeats the blocks inside it again and again. Each time through is one frame.'],
+            ['set-var', 'set [x] to [0]', 'Variables', 'Puts a number in a variable. Click Make a Variable first to name it.'],
+            ['change-var', 'change [x] by [1]', 'Variables', 'Adds to a variable. change x by 1 moves a dot one LED.'],
+            ['clear-screen', 'clear screen', 'Basic › … more', 'Turns off every LED.'],
+            ['greater', '[x] > [4]', 'Logic', 'The = block with > picked. Asks if the first number is bigger.']
+          ],
           review: {
             big: "Change a variable a little each frame, and the picture moves.",
             text: [
@@ -157,6 +181,9 @@ SITE.grades.push({
         {
           n: 5, title: "Buttons and Choices", key: 'g8-u1-l5', status: 'ready',
           q: "How can a program react to what the user does?",
+          blocks: [
+            ['if-else', 'if [ ] then … else', 'Logic', 'Runs the top part if the condition is true, and the else part if it is false.']
+          ],
           review: {
             big: "Buttons change the state. The forever loop shows what the state says.",
             text: [

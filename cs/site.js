@@ -158,6 +158,33 @@
       <p><a href="${base}">← All Unit ${u.n} lessons</a></p>`;
   }
 
+  // "Blocks you know": a picture of each new block, its drawer and what it does, from each open lesson's blocks list.
+  // Pictures are in /img/blocks/mb-<name>.png (made with General/design/makecode-blocks/render.js).
+  const DRAWER = { Basic: '#1E90FF', Input: '#D400D4', Led: '#5C2D91', Loops: '#00AA00', Logic: '#00A4A6', Variables: '#DC143C', Math: '#9400D3', Functions: '#3455DB', Radio: '#E3008C' };
+  function blockRows(bs) {
+    return `<div class="blocks">${bs.map(([img, name, drawer, does]) => `<div class="block">
+      <span class="pic"><img src="/img/blocks/mb-${esc(img)}.png" alt="${esc(name)} block" loading="lazy" onload="this.style.width=Math.round(this.naturalWidth/4)+'px'"></span>
+      <div><b>${esc(name)}</b> <span class="drawer" style="background:${DRAWER[drawer.split(' ')[0]] || '#5d6475'}">${esc(drawer)}</span>
+      <p class="small">${esc(does)}</p></div></div>`).join('')}</div>`;
+  }
+  function blockLessons(u) {
+    return u.lessons.filter(l => (l.blocks || []).length && !['soon', 'closed'].includes(statusOf(l)));
+  }
+
+  function blocksPage(gr, u) {
+    const base = `${g(gr.n)}/u${u.n}`;
+    theme(u); crumbs([['Grade ' + gr.n, '', g(gr.n)], ['Unit ' + u.n, u.title, base], ['Blocks you know', '', `${base}/blocks`]]);
+    document.title = `Unit ${u.n} Blocks You Know: ${u.title}`;
+    const ls = blockLessons(u);
+    app.innerHTML = `
+      <div class="hero"><div class="eyebrow">Grade ${gr.n} · Unit ${u.n}</div><h1>Blocks You Know</h1><div class="q">Every MakeCode block from the lessons so far: what it looks like, which drawer it’s in and what it does.</div></div>
+      ${previewNote()}
+      ${ls.length ? ls.map(l => `<div class="card study"><h3><a href="${base}/l${l.n}">Lesson ${l.n}: ${esc(l.title)}</a></h3>${blockRows(l.blocks)}</div>`).join('')
+                  : '<p class="small">This page fills in as lessons open.</p>'}
+      <p class="small">The drawer is the list of block colors on the left side of MakeCode. The blank spots [ ] are where you type a number or drop a block.</p>
+      <p><a href="${base}">← All Unit ${u.n} lessons</a></p>`;
+  }
+
   function unit(gr, u) {
     theme(u); crumbs([['Grade ' + gr.n, '', g(gr.n)], ['Unit ' + u.n, u.title, `${g(gr.n)}/u${u.n}`]]);
     document.title = `Grade ${gr.n} Unit ${u.n}: ${u.title}`;
@@ -181,6 +208,9 @@
       ${studied.length ? `<div class="card step"><div class="num">📖</div><div><h3>Study guide</h3>
         <p class="small">The big ideas and key words from every lesson so far, on one page. Use it to review for a quiz or test.</p>
         <a class="btn ghost" href="${g(gr.n)}/u${u.n}/study">Open the Unit ${u.n} study guide</a></div></div>` : ''}
+      ${blockLessons(u).length ? `<div class="card step"><div class="num">🧩</div><div><h3>Blocks you know</h3>
+        <p class="small">Every MakeCode block from the lessons so far, with a picture, its drawer and what it does. Look here when you can’t find a block.</p>
+        <a class="btn ghost" href="${g(gr.n)}/u${u.n}/blocks">Open Blocks You Know</a></div></div>` : ''}
       ${u.slides ? `<div class="card step"><div class="num">▶</div><div><h3>Unit slides</h3>
         <p class="small">The slides from class: each lesson's goal, key words and wrap-up question.</p>
         <a class="btn ghost" href="${esc(u.slides)}" target="_blank" rel="noopener">Open the Unit ${u.n} slides</a></div></div>` : ''}
@@ -253,6 +283,10 @@
         <h3>Before you finish</h3><ul class="finish">${l.finish.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
         <p class="small">Your guide saves by itself. There is nothing to turn in.</p></div></div>` : ''}
 
+      ${(l.blocks || []).length ? `<details class="study"><summary>🧩 New blocks in this lesson</summary>
+        <div class="body">${blockRows(l.blocks)}
+        <p class="small"><a href="${base}/blocks">See every block from Unit ${u.n} →</a></p></div></details>` : ''}
+
       ${l.review && !l.about ? `<details class="study"><summary>📖 Study guide for this lesson</summary>
         <div class="body">${studyGuide(l.review)}
         <p class="small"><a href="${base}/study">See the whole Unit ${u.n} study guide →</a></p></div></details>` : ''}
@@ -276,13 +310,14 @@
     if (h === '#/links') { location.replace('/resources/'); return; }   // the old Websites page moved to /resources/
     const old = h.match(/^#\/grade-(\d)/);
     if (old) { location.replace('#/g' + old[1]); return; }
-    const m = h.match(/^#\/g(\d)(?:\/u(\d+)(?:\/(?:l(\d+)|(study)))?)?\/?$/);
+    const m = h.match(/^#\/g(\d)(?:\/u(\d+)(?:\/(?:l(\d+)|(study)|(blocks)))?)?\/?$/);
     const gr = m && SITE.grades.find(x => x.n === +m[1]);
     const u = gr && m[2] && gr.units.find(x => x.n === +m[2]);
     const l = u && m[3] && u.lessons.find(x => x.n === +m[3]);
     if (!gr) home();
     else if (!m[2] || !u) grade(gr);
     else if (m[4]) study(gr, u);
+    else if (m[5]) blocksPage(gr, u);
     else if (l && statusOf(l) !== 'soon') lesson(gr, u, l);   // every built lesson has a page, open or not
     else unit(gr, u);
     window.scrollTo(0, 0);
