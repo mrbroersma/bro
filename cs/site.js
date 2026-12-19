@@ -158,7 +158,7 @@
       <p><a href="${base}">← All Unit ${u.n} lessons</a></p>`;
   }
 
-  // "Blocks you know": a picture of each new block, its drawer and what it does, from each open lesson's blocks list.
+  // "Blocks you know": a picture of each new block, its drawer and what it does, from every lesson's blocks list.
   // Pictures are in /img/blocks/mb-<name>.png (made with General/design/makecode-blocks/render.js).
   const DRAWER = { Basic: '#1E90FF', Input: '#D400D4', Led: '#5C2D91', Loops: '#00AA00', Logic: '#00A4A6', Variables: '#DC143C', Math: '#9400D3', Functions: '#3455DB', Radio: '#E3008C' };
   function blockRows(bs) {
@@ -168,7 +168,7 @@
       <p class="small">${esc(does)}</p></div></div>`).join('')}</div>`;
   }
   function blockLessons(u) {
-    return u.lessons.filter(l => (l.blocks || []).length && !['soon', 'closed'].includes(statusOf(l)));
+    return u.lessons.filter(l => (l.blocks || []).length);   // every lesson with blocks, open or not (Dan, Dec 19)
   }
 
   function blocksPage(gr, u) {
@@ -177,10 +177,10 @@
     document.title = `Unit ${u.n} Blocks You Know: ${u.title}`;
     const ls = blockLessons(u);
     app.innerHTML = `
-      <div class="hero"><div class="eyebrow">Grade ${gr.n} · Unit ${u.n}</div><h1>Blocks You Know</h1><div class="q">Every MakeCode block from the lessons so far: what it looks like, which drawer it’s in and what it does.</div></div>
+      <div class="hero"><div class="eyebrow">Grade ${gr.n} · Unit ${u.n}</div><h1>Blocks You Know</h1><div class="q">Every MakeCode block in this unit: what it looks like, which drawer it’s in and what it does.</div></div>
       ${previewNote()}
       ${ls.length ? ls.map(l => `<div class="card study"><h3><a href="${base}/l${l.n}">Lesson ${l.n}: ${esc(l.title)}</a></h3>${blockRows(l.blocks)}</div>`).join('')
-                  : '<p class="small">This page fills in as lessons open.</p>'}
+                  : '<p class="small">No blocks are listed for this unit yet.</p>'}
       <p class="small">The drawer is the list of block colors on the left side of MakeCode. The blank spots [ ] are where you type a number or drop a block.</p>
       <p><a href="${base}">← All Unit ${u.n} lessons</a></p>`;
   }
@@ -209,7 +209,7 @@
         <p class="small">The big ideas and key words from every lesson so far, on one page. Use it to review for a quiz or test.</p>
         <a class="btn ghost" href="${g(gr.n)}/u${u.n}/study">Open the Unit ${u.n} study guide</a></div></div>` : ''}
       ${blockLessons(u).length ? `<div class="card step"><div class="num">🧩</div><div><h3>Blocks you know</h3>
-        <p class="small">Every MakeCode block from the lessons so far, with a picture, its drawer and what it does. Look here when you can’t find a block.</p>
+        <p class="small">Every MakeCode block in this unit, with a picture, its drawer and what it does. Look here when you can’t find a block.</p>
         <a class="btn ghost" href="${g(gr.n)}/u${u.n}/blocks">Open Blocks You Know</a></div></div>` : ''}
       ${u.slides ? `<div class="card step"><div class="num">▶</div><div><h3>Unit slides</h3>
         <p class="small">The slides from class: each lesson's goal, key words and wrap-up question.</p>
