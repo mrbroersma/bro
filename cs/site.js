@@ -244,11 +244,11 @@
       ${!open ? `<div class="note">You can look through this lesson any time. Your guide opens when your teacher starts the lesson in class.</div>` : ''}
       ${l.status === 'teacher' ? `<div class="note">Your teacher runs today’s lesson. Open your guide and follow along.</div>` : ''}
 
-      ${l.about ? `<div class="card step"><div class="num">${step++}</div><div>
-        <h3>What this lesson is about</h3>${l.about.map(t => `<p>${esc(t)}</p>`).join('')}
+      ${l.about || l.last ? `<div class="card step"><div class="num">${step++}</div><div>
+        <h3>What this lesson is about</h3>${l.last ? `<p class="recap"><b>Last time</b> ${esc(l.last.replace(/^Last (time|class|unit), /, ''))}</p>` : ''}${(l.about || []).map(t => `<p>${esc(t)}</p>`).join('')}
         ${l.review && l.review.big ? `<p class="big">${esc(l.review.big)}</p>` : ''}</div></div>` : ''}
 
-      ${l.about && l.review && (l.review.words || []).length ? `<div class="card step"><div class="num">${step++}</div><div>
+      ${l.review && (l.review.words || []).length ? `<div class="card step"><div class="num">${step++}</div><div>
         <h3>Key words</h3>
         <table class="words"><tr><th>Word</th><th>What it means</th><th>Example</th></tr>
         ${l.review.words.map(([w, m, e]) => `<tr><td><b>${esc(w)}</b></td><td>${esc(m)}</td><td>${esc(e)}</td></tr>`).join('')}</table></div></div>` : ''}
@@ -279,17 +279,12 @@
         <p>Your guide tells you when to open each check. Don’t erase your first answers. Add a note if you missed something.</p>
         ${checks}</div></div>` : ''}
 
-      ${l.finish ? `<div class="card step"><div class="num">${step++}</div><div>
-        <h3>Before you finish</h3><ul class="finish">${l.finish.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-        <p class="small">Your guide saves by itself. There is nothing to turn in.</p></div></div>` : ''}
+      ${(l.blocks || []).length ? `<div class="card study"><h3>🧩 New blocks in this lesson</h3>${blockRows(l.blocks)}
+        <p class="small"><a href="${base}/blocks">See every block from Unit ${u.n} →</a></p></div>` : ''}
 
-      ${(l.blocks || []).length ? `<details class="study"><summary>🧩 New blocks in this lesson</summary>
-        <div class="body">${blockRows(l.blocks)}
-        <p class="small"><a href="${base}/blocks">See every block from Unit ${u.n} →</a></p></div></details>` : ''}
-
-      ${l.review && !l.about ? `<details class="study"><summary>📖 Study guide for this lesson</summary>
-        <div class="body">${studyGuide(l.review)}
-        <p class="small"><a href="${base}/study">See the whole Unit ${u.n} study guide →</a></p></div></details>` : ''}
+      ${l.review ? `<div class="card study"><h3>📖 Review: study this for the quiz</h3>
+        <p class="big">${esc(l.review.big)}</p>${(l.review.text || []).map(t => `<p>${t}</p>`).join('')}
+        <p class="small"><a href="${base}/study">See the whole Unit ${u.n} study guide →</a></p></div>` : ''}
 
       <p><a href="${base}">← All Unit ${u.n} lessons</a></p>`;
     app.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => {
