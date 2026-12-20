@@ -3,8 +3,8 @@
 
 COURSE.units.push({
   n: 1,
-  title: 'AI Foundations',
-  question: 'How does AI “think,” and when should we trust it?',
+  title: 'AI and Emerging Technology',
+  question: 'How does AI work, and when should we trust it?',
   colors: { main: '#5B3FA0', light: '#EEE8F8', dark: '#1F2A44' },
   blurb: 'Find out how AI actually learns, build and break an AI of your own, audit Gemini, and decide for yourself when AI can be trusted.',
   project: {
@@ -19,7 +19,7 @@ COURSE.units.push({
       plan: [
         ['Warm-up: AI or Not?', 3], ['Read This First + Key Words', 5], ['Part 1: Write the Rules', 10],
         ['Part 2: You Are the AI (Blorp and Zib)', 10], ['Part 3: Sort It Out', 5],
-        ['Part 4: What I Believe About AI (on your own)', 6], ['Wrap Up', 3]
+        ['Part 4: What I Believe About AI (on your own)', 4], ['Wrap Up', 3]
       ],
       checks: [
         {
@@ -56,7 +56,7 @@ COURSE.units.push({
       finish: [
         'Every part of your guide is filled in, including Part 4 on your own.',
         'All three checks are done, with notes added where you missed something.',
-        'Question 13 (Think about it) is answered.',
+        'Question 11 (Think about it) is answered.',
         'Done early? Do the “Done Early?” challenge at the end of your guide.'
       ]
     },
@@ -95,19 +95,18 @@ COURSE.units.push({
       n: 3, title: 'Bias In, Bias Out', key: 'u1l3', status: 'ready',
       q: 'Where do AI mistakes come from?',
       plan: [
-        ['Warm-up: What Does a Shoe Look Like?', 4], ['Read This First + Key Words', 7], ['Part 1: Dataset Detectives', 14],
+        ['Warm-up: What Does a Shoe Look Like?', 4], ['Read This First + Key Words', 7], ['Part 1: Dataset Detectives', 11],
         ['Part 2: Edge Case Hunt (your project)', 10], ['Part 3: Whose Job Is It?', 4], ['Wrap Up', 3]
       ],
       checks: [
         {
-          label: 'Check: Dataset Detectives', when: 'after all four cases and Question 2 are filled in',
+          label: 'Check: Dataset Detectives', when: 'after all three cases and Question 2 are filled in',
           html: '<p>Your wording can be different. Look for the same big ideas.</p>' +
             '<table><tr><th>Case</th><th>Who or what is missing</th><th>Who it might fail</th><th>Data that would fix it</th></tr>' +
             '<tr><td>A · Voice assistant</td><td>Kids, teens, older adults, other regions and accents</td><td>Kids, older adults, people with accents</td><td>Recordings from every age, region and accent</td></tr>' +
             '<tr><td>B · Skin-check app</td><td>Darker skin (only about 10% of the photos)</td><td>People with darker skin. It might miss a serious problem.</td><td>Many more photos of every skin tone, checked by doctors</td></tr>' +
-            '<tr><td>C · Produce scanner</td><td>Other stores, other lighting, bagged produce</td><td>Shoppers at stores with different lights</td><td>Photos from many stores, lighting and angles</td></tr>' +
-            '<tr><td>D · Pedestrian detector</td><td>Night, rain, snow, fog; narrow streets; wheelchairs, strollers, bikes</td><td>People crossing at night or in bad weather</td><td>Video in every weather and time of day, with all kinds of people</td></tr></table>' +
-            '<p>For Question 2, there’s no single right answer. Many people pick <b>D</b> (someone could be hit by a car) or <b>B</b> (a missed health problem). What matters is your reason.</p>'
+            '<tr><td>C · Pedestrian detector</td><td>Night, rain, snow, fog; narrow streets; wheelchairs, strollers, bikes</td><td>People crossing at night or in bad weather</td><td>Video in every weather and time of day, with all kinds of people</td></tr></table>' +
+            '<p>For Question 2, there’s no single right answer. Many people pick <b>C</b> (someone could be hit by a car) or <b>B</b> (a missed health problem). What matters is your reason.</p>'
         }
       ],
       finish: [
@@ -119,79 +118,39 @@ COURSE.units.push({
       ]
     },
     {
-      n: 4, title: 'Build It: Train an AI', key: 'u1l4', status: 'ready',
-      q: 'Can I teach a computer to recognize something?',
+      n: 4, title: 'Build It, Break It', key: 'u1l4', status: 'ready',
+      q: 'Can I teach a computer, and where does it fail?',
       plan: [
-        ['Warm-up: How Many Pictures Does It Take?', 3], ['Read This First: How to Train an AI', 7], ['Part 1: Quick Model (10 samples)', 9],
-        ['Part 2: Better Model (50+ varied samples)', 15], ['Part 3: Save It and Use the Help', 4], ['Wrap Up', 3]
+        ['Warm-up: How Many Pictures Does It Take?', 3], ['Read This First: Train It, Then Test It', 6], ['Part 1: Build It (50+ varied samples)', 12],
+        ['Part 2: Break It (6-test log)', 12], ['Part 3: Fix It and Retest', 8], ['Wrap Up', 3]
       ],
       checks: [
         {
-          label: 'Check: How Many Pictures?', when: 'after Read This First',
+          label: 'Check: How Many Pictures?', when: 'after Question 1',
           html: '<p>There’s no exact right number. A strong answer says about <b>50 or more</b> of each, and that the pictures should show ' +
             '<b>different hands, angles and backgrounds</b>. Variety matters as much as the number, so the AI learns the hand sign and not the room.</p>' +
             '<p>Remember the huskies and wolves: when every wolf photo had snow behind it, the model learned “snow = wolf.”</p>'
         },
         {
-          label: 'Check: Quick Model', when: 'after your quick-model table and Question 2',
-          html: '<p>Your results will be different, but most quick models look something like this:</p>' +
-            '<table><tr><th>Test</th><th>Typical result</th><th>Why</th></tr>' +
-            '<tr><td>1 · Normal</td><td>Pass, usually with high confidence</td><td>It looks just like the training samples.</td></tr>' +
-            '<tr><td>2 · New person</td><td>Often fails or drops in confidence</td><td>The model learned one person’s hand or grip.</td></tr>' +
-            '<tr><td>3 · New angle</td><td>Mixed</td><td>It only saw one view.</td></tr>' +
-            '<tr><td>4 · New place</td><td>Often fails</td><td>The model learned the background along with the object.</td></tr></table>' +
-            '<p><b>A strong Question 2:</b> “Our quick model failed tests 2 and 4 because its samples only showed one person’s hand in front of one wall, so it learned the hand and the wall instead of the sign.”</p>'
-        },
-        {
-          label: 'Check: Help Pages', when: 'after Question 5',
-          html: '<p><b>Question 5:</b> No. Teachable Machine trains right in your browser, so the pictures stay on your Chromebook. ' +
-            'If you save the project to Google Drive, it’s saved in <b>your own</b> Drive. Any answer with a link to a Teachable Machine or Google page counts.</p>' +
-            '<p><b>Question 6</b> can be any real tip with a source, like how to open a saved project or delete a sample.</p>'
-        }
-      ],
-      finish: [
-        'Both results tables and Questions 1 to 6 are filled in.',
-        'Project Guide Steps 1 and 2 are filled in, with a screenshot of your model working.',
-        'Your Teachable Machine project is saved to Google Drive. You need it in Lesson 5.',
-        'All three checks are done, and the Think about it question is answered.'
-      ]
-    },
-    {
-      n: 5, title: 'Break It: Stress-Test Your AI', key: 'u1l5', status: 'ready',
-      q: 'How do we find out where an AI fails?',
-      plan: [
-        ['Warm-up: Predict the Break (open your saved project)', 3], ['Read This First: How to Test an AI', 6], ['Part 1: Run Your Test Log (Project Guide)', 14],
-        ['Part 2: Fix It and Retest', 8], ['Part 3: Rules vs. Learning', 8], ['Wrap Up', 3]
-      ],
-      checks: [
-        {
-          label: 'Check: Fix It', when: 'after Question 3',
+          label: 'Check: Fix It', when: 'after Question 5',
           html: '<p>The best fix matches the <b>pattern</b> in your failures.</p>' +
             '<table><tr><th>If most failures…</th><th>Best fix</th></tr>' +
             '<tr><td>Happened in one situation (dim light, one spot, one person’s hand)</td><td><b>Add</b> new samples of that situation</td></tr>' +
             '<tr><td>Mixed up the same two classes</td><td><b>Remove</b> blurry or wrong samples</td></tr>' +
             '<tr><td>Guessed one class far too often</td><td><b>Balance</b> the number of samples in each class</td></tr>' +
             '<tr><td>Guessed even when nothing was there</td><td><b>Add “Nothing”</b> as its own class</td></tr></table>' +
-            '<p><b>A strong Question 3:</b> “We chose Add, because 4 of our 5 failures happened in the dim corner, so we recorded new samples there. We didn’t choose Balance because our classes already had about 60 samples each.”</p>'
-        },
-        {
-          label: 'Check: Rules', when: 'after your rules and Question 4',
-          html: '<p>Strong rules are things a computer could actually check. For rock-paper-scissors:</p>' +
-            '<p>“IF no fingers are straight THEN rock. IF all five fingers are straight THEN paper. IF exactly two fingers are straight and spread apart THEN scissors.”</p>' +
-            '<p>Rules like “IF it looks like a fist” don’t count, because a computer can’t check “looks like.” ' +
-            'Rules usually get the normal cases right and break on partly hidden hands, odd angles or new objects. ' +
-            'For Question 7, either choice earns full credit if you give a clear reason and a situation where the other version would win.</p>'
+            '<p><b>A strong Question 5:</b> “We chose Add, because 4 of our 5 failures happened in the dim corner, so we recorded new samples there. We didn’t choose Balance because our classes already had about 60 samples each.”</p>'
         }
       ],
       finish: [
-        'Your group’s Project Guide test log has at least 10 tests, each changing only one thing.',
-        'Project Guide Questions 1 to 7 are answered, and you retrained and reran 3 failed tests.',
-        'Questions 1 to 4 in this guide are answered, and both checks are done.',
-        'The Think about it question is answered.'
+        'Questions 1 to 7 in this guide are answered, and both checks are done.',
+        'Project Guide Steps 1 and 2 are filled in, with a screenshot of your model working.',
+        'The Project Guide test log has 6 tests, each changing only one thing, including your 2 starred edge cases.',
+        'You retrained, reran 3 tests that failed, and answered Project Guide Questions 1 to 3.'
       ]
     },
     {
-      n: 6, title: 'How Generative AI Works', key: 'u1l6', status: 'ready',
+      n: 5, title: 'How Generative AI Works', key: 'u1l5', status: 'ready',
       q: 'How does Gemini write sentences?', gems: ['nextword'],
       plan: [
         ['Warm-up: Finish the Sentence', 4], ['Read This First: How Gemini Writes', 8], ['Part 1: Be the Language Model', 12],
@@ -234,7 +193,7 @@ COURSE.units.push({
       ]
     },
     {
-      n: 7, title: 'Talking to Machines', key: 'u1l7', status: 'ready',
+      n: 6, title: 'Talking to Machines', key: 'u1l6', status: 'ready',
       q: 'How do I get better answers from AI?', gems: ['promptcoach'],
       plan: [
         ['Warm-up: What’s Missing?', 4], ['Read This First: Four Parts of a Strong Prompt', 7], ['Part 1: Prompt Makeover (Gemini)', 12],
@@ -262,7 +221,7 @@ COURSE.units.push({
           html: '<p>A weak prompt with an image (“explain this”) usually gets a general summary of everything in the picture. A strong prompt tells Gemini what to do with it, for example: ' +
             '“Act as a study partner. This is a photo of my notes on cell parts for a 10th grade biology test. Make 5 quiz questions from these notes, one at a time.”</p>' +
             '<p><b>What Gemini misreads:</b> messy handwriting, small numbers, arrows and table lines are the most common problems. Always compare the answer to the image. ' +
-            'If it made something up, that’s the same problem as Lesson 6: it predicts what sounds right.</p>' +
+            'If it made something up, that’s the same problem as Lesson 5: it predicts what sounds right.</p>' +
             '<p><b>Question 5:</b> An image is better when typing it all would take too long or the layout matters, like a table, a diagram or a page of notes. ' +
             'It’s risky when the picture shows people, names, grades, addresses or anything private, or when Gemini could misread something important and you don’t check it.</p>'
         }
@@ -276,7 +235,7 @@ COURSE.units.push({
       ]
     },
     {
-      n: 8, title: 'When AI Gets It Wrong', key: 'u1l8', status: 'ready',
+      n: 7, title: 'When AI Gets It Wrong', key: 'u1l7', status: 'ready',
       q: 'How do I know if an AI answer is true?',
       plan: [
         ['Warm-up: Would You Trust This?', 4], ['Read This First: Catching AI Mistakes', 7], ['Part 1: Fact or Fabrication?', 13],
@@ -319,7 +278,7 @@ COURSE.units.push({
       ]
     },
     {
-      n: 9, title: 'Gemini Audit Workshop', key: 'u1l9', status: 'ready', group: true,
+      n: 8, title: 'Gemini Audit Workshop', key: 'u1l8', status: 'ready', group: true,
       q: 'How accurate is Gemini on a topic I know well?',
       plan: [
         ['Read This First: How an Audit Works', 5], ['Step 1: Plan Your Audit', 7],
@@ -343,7 +302,7 @@ COURSE.units.push({
       ]
     },
     {
-      n: 10, title: 'Using AI Responsibly', key: 'u1l10', status: 'ready',
+      n: 9, title: 'Using AI Responsibly', key: 'u1l9', status: 'ready',
       q: 'When should I use AI, and when shouldn’t I?',
       plan: [
         ['Warm-up: OK or Not OK?', 4], ['Read This First: Using AI the Right Way', 8], ['Part 1: Support or Replace?', 11],
@@ -388,7 +347,7 @@ COURSE.units.push({
       ]
     },
     {
-      n: 11, title: 'Emerging Tech and Tradeoffs', key: 'u1l11', status: 'ready',
+      n: 10, title: 'Tradeoffs: Cars and Jobs', key: 'u1l10', status: 'ready',
       q: 'Is every new technology worth it?',
       plan: [
         ['Warm-up: Would You Ride?', 4], ['Read This First: Every Technology Is a Tradeoff', 9], ['Part 1: Driverless Cars: Who Wins and Who Loses?', 9],
@@ -423,7 +382,7 @@ COURSE.units.push({
       ]
     },
     {
-      n: 12, title: 'Real Cases: Faces, Fakes and News', key: 'u1l12', status: 'ready',
+      n: 11, title: 'Real Cases: Faces, Fakes and News', key: 'u1l11', status: 'ready',
       q: 'What happens when AI is used in the real world?',
       plan: [
         ['Warm-up: Faces at the Front Door', 4], ['Read This First: Faces, Fakes and News', 9], ['Part 1: Case Files', 12],
@@ -458,34 +417,7 @@ COURSE.units.push({
       ]
     },
     {
-      n: 13, title: 'AI and the Future of Work', key: 'u1l13', status: 'ready',
-      q: 'Will AI take my future job?',
-      plan: [
-        ['Warm-up: Grow or Shrink?', 4], ['Read This First: AI and Jobs', 9], ['Part 1: Break a Job Into Tasks', 11],
-        ['Part 2: Ask Gemini, Then Check', 10], ['Part 3: Project Check-In (with your group)', 8], ['Wrap Up', 3]
-      ],
-      checks: [
-        {
-          label: 'Check: Task Labels', when: 'after both task tables and Question 2',
-          html: '<p>Here’s a sample table for a nurse. Compare how you labeled your own careers.</p>' +
-            '<table><tr><th>Task</th><th>Label</th><th>Why</th></tr>' +
-            '<tr><td>Scheduling appointments</td><td>Automate</td><td>Repetitive and follows clear rules</td></tr>' +
-            '<tr><td>Writing notes after each patient visit</td><td>Augment</td><td>AI can draft notes; the nurse checks them</td></tr>' +
-            '<tr><td>Watching monitors for warning signs</td><td>Augment</td><td>AI can alert faster; the nurse decides what to do</td></tr>' +
-            '<tr><td>Giving shots and checking wounds</td><td>Human</td><td>Hands-on and needs judgment</td></tr>' +
-            '<tr><td>Comforting a scared patient or family</td><td>Human</td><td>Needs care and trust</td></tr></table>' +
-            '<p><b>A strong Question 2:</b> “We think nursing will mostly change, not disappear, because only one of five tasks could be automated, and the hands-on and caring tasks still need a person.”</p>'
-        }
-      ],
-      finish: [
-        'Both task tables, the Gemini check table and Questions 1 to 3 are filled in.',
-        'You checked one of Gemini’s claims with a real source.',
-        'Your group added Evidence 2 and 3, and who benefits and who is harmed, to the Project Guide.',
-        'The Think about it question is answered.'
-      ]
-    },
-    {
-      n: 14, title: 'Building a Fair Argument', key: 'u1l14', status: 'ready', group: true, gems: ['devil'],
+      n: 12, title: 'Building a Fair Argument', key: 'u1l12', status: 'ready', group: true, gems: ['devil'],
       q: 'How do I make a case people will trust?',
       plan: [
         ['Warm-up: Which Argument Wins?', 3], ['Read This First: The Parts of a Fair Argument', 7], ['Step 1: Face the Devil’s Advocate', 8],
@@ -506,7 +438,7 @@ COURSE.units.push({
       ]
     },
     {
-      n: 15, title: 'Tech on Trial and Our AI Agreement', key: 'u1l15', status: 'teacher', q: 'What did we decide about AI?',
+      n: 13, title: 'Verdicts and Our AI Agreement', key: 'u1l13', status: 'teacher', q: 'What did we decide about AI?',
       plan: [
         ['Warm-up: Looking Back', 3], ['Part 1: Tech on Trial Jury Notes (watch every trial)', 24], ['Part 2: Vote on Our Class AI Use Agreement', 8],
         ['Part 3: Final Reflection (Project Guide, with your group)', 7], ['Wrap Up', 3]

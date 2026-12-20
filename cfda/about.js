@@ -9,7 +9,7 @@ const ABOUT = {
   semesterNote: 'The semester is about 18 weeks long. Dates may shift a little for assemblies, testing and snow days.',
   groupsNote: 'You will work in a project group of up to 4 people that stays together for the whole unit. Every project has a rubric you will see before you start.',
   units: [
-    { n: '1', title: 'AI Foundations', length: '3 weeks', question: 'How does AI “think,” and when should we trust it?',
+    { n: '1', title: 'AI and Emerging Technology', length: '3 weeks', question: 'How does AI work, and when should we trust it?',
       project: 'AI Field Test', about: 'Train your own image-recognition AI in Google’s Teachable Machine, then try to break it. Audit Gemini by asking it 10 questions about a topic your group knows well and scoring its answers. The unit ends with “Tech on Trial,” a short case for or against a real technology, and with our class AI Use Agreement.' },
     { n: '2', title: 'How Computers Work', length: '2 weeks', question: 'What is actually inside the box, and how do the parts work together?',
       project: 'Tech Consultant', about: 'Your group gets a client with a budget and a need, such as a grandparent with low vision or a student who edits video. Research and recommend the right computer, set it up for their needs, write them a simple troubleshooting guide and pitch your choice to the class.' },
