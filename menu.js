@@ -1322,7 +1322,7 @@ window.MENU = {
  "cfda": [
   {
    "n": 1,
-   "title": "AI Foundations",
+   "title": "AI and Emerging Technology",
    "color": "#5B3FA0",
    "url": "/cfda/#/u1",
    "lessons": [
@@ -1346,75 +1346,63 @@ window.MENU = {
     },
     {
      "n": 4,
-     "title": "Build It: Train an AI",
+     "title": "Build It, Break It",
      "built": true,
      "url": "/cfda/#/u1/l4"
     },
     {
      "n": 5,
-     "title": "Break It: Stress-Test Your AI",
+     "title": "How Generative AI Works",
      "built": true,
      "url": "/cfda/#/u1/l5"
     },
     {
      "n": 6,
-     "title": "How Generative AI Works",
+     "title": "Talking to Machines",
      "built": true,
      "url": "/cfda/#/u1/l6"
     },
     {
      "n": 7,
-     "title": "Talking to Machines",
+     "title": "When AI Gets It Wrong",
      "built": true,
      "url": "/cfda/#/u1/l7"
     },
     {
      "n": 8,
-     "title": "When AI Gets It Wrong",
+     "title": "Gemini Audit Workshop",
      "built": true,
      "url": "/cfda/#/u1/l8"
     },
     {
      "n": 9,
-     "title": "Gemini Audit Workshop",
+     "title": "Using AI Responsibly",
      "built": true,
      "url": "/cfda/#/u1/l9"
     },
     {
      "n": 10,
-     "title": "Using AI Responsibly",
+     "title": "Tradeoffs: Cars and Jobs",
      "built": true,
      "url": "/cfda/#/u1/l10"
     },
     {
      "n": 11,
-     "title": "Emerging Tech and Tradeoffs",
+     "title": "Real Cases: Faces, Fakes and News",
      "built": true,
      "url": "/cfda/#/u1/l11"
     },
     {
      "n": 12,
-     "title": "Real Cases: Faces, Fakes and News",
+     "title": "Building a Fair Argument",
      "built": true,
      "url": "/cfda/#/u1/l12"
     },
     {
      "n": 13,
-     "title": "AI and the Future of Work",
+     "title": "Verdicts and Our AI Agreement",
      "built": true,
      "url": "/cfda/#/u1/l13"
-    },
-    {
-     "n": 14,
-     "title": "Building a Fair Argument",
-     "built": true,
-     "url": "/cfda/#/u1/l14"
-    },
-    {
-     "n": 15,
-     "title": "Tech on Trial and Our AI Agreement",
-     "built": true,
-     "url": "/cfda/#/u1/l15"
     }
    ]
   },
