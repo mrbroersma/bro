@@ -926,55 +926,55 @@ window.MENU = {
     {
      "n": 6,
      "title": "Find the Bug",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u1/l6"
     },
     {
      "n": 7,
      "title": "Write It Once",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u1/l7"
     },
     {
      "n": 8,
      "title": "Functions That Take Input",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u1/l8"
     },
     {
      "n": 9,
      "title": "Plan the Library",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u1/l9"
     },
     {
      "n": 10,
      "title": "Build the Library",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u1/l10"
     },
     {
      "n": 11,
      "title": "Test the Library",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u1/l11"
     },
     {
      "n": 12,
      "title": "Swap and Credit",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u1/l12"
     },
     {
      "n": 13,
      "title": "Same Program, Typed Code",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u1/l13"
     },
     {
      "n": 14,
      "title": "Library Showcase",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u1/l14"
     }
    ]
