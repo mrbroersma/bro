@@ -432,6 +432,7 @@ SITE.grades.push({
       n: 4, title: 'Pixels, Color and Binary', theme: 'purple',
       question: 'How does a computer turn 0s and 1s into a picture?',
       blurb: 'Find out how a screen builds a picture from pixels, and how a computer stores each color as a number.',
+      slides: 'https://docs.google.com/presentation/d/1h-UJmsUhXa4S9y8M6aO4o0ZS_97FuPBetX0Sl19NmQk/edit?usp=sharing',
       project: { key: 'g6-u4-project', title: 'Sprite Studio', status: 'ready',
         text: 'Design a set of pixel sprites with a color key. They become the characters in your Unit 5 game.' },
       lessons: [
