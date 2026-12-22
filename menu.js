@@ -310,133 +310,133 @@ window.MENU = {
     {
      "n": 1,
      "title": "What Makes a Game Fun?",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l1"
     },
     {
      "n": 2,
      "title": "Meet MakeCode Arcade",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l2"
     },
     {
      "n": 3,
      "title": "When Sprites Touch",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l3"
     },
     {
      "n": 4,
      "title": "Keeping Score",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l4"
     },
     {
      "n": 5,
      "title": "Surprise!",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l5"
     },
     {
      "n": 6,
      "title": "Win, Lose and Game Over",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l6"
     },
     {
      "n": 7,
      "title": "Project: Pitch Your Game",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l7"
     },
     {
      "n": 8,
      "title": "Project: Build the Core Loop",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l8"
     },
     {
      "n": 9,
      "title": "Worlds Bigger Than the Screen",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l9"
     },
     {
      "n": 10,
      "title": "Chasers and Projectiles",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l10"
     },
     {
      "n": 11,
      "title": "Project: Add the Challenge",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l11"
     },
     {
      "n": 12,
      "title": "Tell the Player",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l12"
     },
     {
      "n": 13,
      "title": "Test Like a Pro",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l13"
     },
     {
      "n": 14,
      "title": "Project: Bug Hunt",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l14"
     },
     {
      "n": 15,
      "title": "Games for Everyone",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l15"
     },
     {
      "n": 16,
      "title": "Project: Playtest Day",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l16"
     },
     {
      "n": 17,
      "title": "Project: Improve From Feedback",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l17"
     },
     {
      "n": 18,
      "title": "Comments and Credits",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l18"
     },
     {
      "n": 19,
      "title": "Project: Polish",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l19"
     },
     {
      "n": 20,
      "title": "Project: Final Test Pass",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l20"
     },
     {
      "n": 21,
      "title": "Project: Final Playtest",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l21"
     },
     {
      "n": 22,
      "title": "Project: Turn In and Reflect",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u5/l22"
     }
    ]

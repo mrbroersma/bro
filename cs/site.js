@@ -160,11 +160,13 @@
 
   // Block guide: a picture of each new block, its drawer and what it does, from every lesson's blocks list.
   // Pictures are in /img/blocks/: mb-<name>.png for MakeCode (General/design/makecode-blocks), sc-<name>.png for Scratch (General/design/scratch-blocks).
+  // MakeCode Arcade pictures are ar-<name>.png (General/design/arcade-games), listed with the ar- in front.
   // A Scratch unit has tool: 'Scratch' and lists its pictures with the sc- in front.
   const DRAWER = { Basic: '#1E90FF', Input: '#D400D4', Led: '#5C2D91', Loops: '#00AA00', Logic: '#00A4A6', Variables: '#DC143C', Math: '#9400D3', Functions: '#3455DB', Advanced: '#3455DB', Radio: '#E3008C' };
+  const ARCADE = { Sprites: '#3B6BDB', Controller: '#C43A18', Game: '#7745C4', Music: '#C40BA6', Scene: '#4B6584', Info: '#B24F6D', Loops: '#127A43', Logic: '#1D78BD', Variables: '#C92A48', Math: '#8240C9' };
   const SCRATCH = { Motion: '#3373CC', Looks: '#774DCB', Events: '#8F6B00', Control: '#A35F00', Sensing: '#27718F', Operators: '#2F7D2F', Variables: '#B8530A' };
   function blockRows(bs) {
-    const sc = n => n.startsWith('sc-'), color = (img, d) => (sc(img) ? SCRATCH : DRAWER)[d.split(' ')[0]] || '#5d6475';
+    const sc = n => /^(sc|ar)-/.test(n), color = (img, d) => (img.startsWith('ar-') ? ARCADE : sc(img) ? SCRATCH : DRAWER)[d.split(' ')[0]] || '#5d6475';
     return `<div class="blocks">${bs.map(([img, name, drawer, does]) => `<div class="block">
       <span class="pic"><img src="/img/blocks/${sc(img) ? '' : 'mb-'}${esc(img)}.png" alt="${esc(name)} block" loading="lazy" onload="this.style.width=Math.round(this.naturalWidth/${sc(img) ? 3 : 4})+'px'"></span>
       <div><b>${esc(name)}</b> <span class="drawer" style="background:${color(img, drawer)}">${esc(drawer)}</span>

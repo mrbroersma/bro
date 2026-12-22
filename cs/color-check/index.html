@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="See how your game might look to a player who is colorblind.">
+<title>Color Check · Computer Science</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/site.css">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  :root{--main:#B42B2B;--light:#F9E3E1;--dark:#5E1515}
+  .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .pics canvas{width:100%;border:1px solid var(--line);border-radius:10px;image-rendering:pixelated;background:#fff}
+  .pics p{margin:0 0 6px;font-weight:700}
+</style>
+</head>
+<body>
+<script src="/menu.js"></script>
+<script src="/shared/site.js" data-header="compact"></script>
+<main id="app" tabindex="-1">
+  <div class="hero"><div class="eyebrow">Grade 6 · Unit 5</div><h1>Color Check</h1><div class="q">Paste a picture of your game to see how it might look to a player who is colorblind.</div></div>
+  <div class="card"><h2>How to use it</h2><ol><li>Take a screenshot of your game: press <b>Ctrl + Shift + Show windows</b>, drag a box around the game screen and choose <b>Capture</b>.</li><li>Click anywhere on this page. Press <b>Ctrl + V</b>.</li><li>Compare the pictures. Can you still tell the good things from the bad things?</li></ol>
+  <p id="msg" class="small" aria-live="polite">This is an example. Paste your own picture to replace it. Your picture stays on this computer.</p></div>
+  <div class="card pics" id="pics"></div>
+</main>
+<script>
+(() => {
+  // Color matrices for full red-, green- and blue-blindness (Machado, Oliveira and Fernandes, 2009), used on linear RGB.
+  const T = [['What most people see', null],
+    ['Trouble seeing red', [0.152286, 1.052583, -0.204868, 0.114503, 0.786281, 0.099216, -0.003882, -0.048116, 1.051998]],
+    ['Trouble seeing green', [0.367322, 0.860646, -0.227968, 0.280085, 0.672501, 0.047413, -0.011820, 0.042940, 0.968881]],
+    ['Trouble seeing blue', [1.255528, -0.076749, -0.178779, -0.078411, 0.930809, 0.147602, 0.004733, 0.691367, 0.303900]],
+    ['No color at all', [0.2126, 0.7152, 0.0722, 0.2126, 0.7152, 0.0722, 0.2126, 0.7152, 0.0722]]];
+  const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, srgb = v => { v = Math.max(0, Math.min(1, v)); return 255 * (v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055); };
+  const change = (m, r, g, b) => { if (!m) return [r, g, b]; const [a, c, d] = [lin(r), lin(g), lin(b)]; return [0, 3, 6].map(i => srgb(m[i] * a + m[i + 1] * c + m[i + 2] * d)); };
+  const show = src => {
+    const k = Math.min(1, 640 / src.width), w = Math.round(src.width * k), h = Math.round(src.height * k); const box = document.getElementById('pics'); box.replaceChildren();
+    for (const [name, m] of T) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(src, 0, 0, w, h); const d = x.getImageData(0, 0, w, h); for (let i = 0; i < d.data.length; i += 4) { const q = change(m, d.data[i], d.data[i + 1], d.data[i + 2]); d.data[i] = q[0]; d.data[i + 1] = q[1]; d.data[i + 2] = q[2]; } x.putImageData(d, 0, 0); c.setAttribute('role', 'img'); c.setAttribute('aria-label', name); const e = document.createElement('div'), p = document.createElement('p'); p.textContent = name; e.append(p, c); box.append(e); }
+  };
+  const demo = document.createElement('canvas'); demo.width = 320; demo.height = 240; const x = demo.getContext('2d'); x.fillStyle = '#7a5a2e'; x.fillRect(0, 0, 320, 240);
+  [[60, 60, '#78dc52'], [160, 90, '#ff2121'], [250, 60, '#78dc52'], [80, 170, '#ff2121'], [200, 180, '#78dc52'], [280, 160, '#ff2121']].forEach(([a, b, c]) => { x.fillStyle = c; x.beginPath(); x.arc(a, b, 18, 0, 7); x.fill(); });
+  show(demo); window.colorCheck = { change, T };
+  addEventListener('paste', async e => { const f = [...e.clipboardData.items].find(i => i.type.startsWith('image/')); if (!f) { document.getElementById('msg').textContent = 'That wasn’t a picture. Take a screenshot first, then press Ctrl + V.'; return; } e.preventDefault(); show(await createImageBitmap(f.getAsFile())); document.getElementById('msg').textContent = 'Here’s your picture. Can you still tell the good things from the bad things?'; });
+})();
+</script>
+</body>
+</html>

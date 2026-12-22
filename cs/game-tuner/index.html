@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn the parts of a small game on and off to see what makes it fun.">
+<title>Game Tuner · Computer Science</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/site.css">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  :root{--main:#B42B2B;--light:#F9E3E1;--dark:#5E1515}
+  .play{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+  canvas{background:#0e2038;border-radius:12px;width:480px;max-width:100%;touch-action:none}
+  .sw{display:flex;flex-direction:column;gap:12px;flex:1 1 260px}
+  .sw label{display:flex;gap:10px;align-items:flex-start;font-size:17px;cursor:pointer}
+  .sw input[type=checkbox]{width:22px;height:22px;accent-color:var(--main);flex:none}
+  .sw select{font:16px Inter,Arial;padding:6px;border-radius:8px}
+</style>
+</head>
+<body>
+<script src="/menu.js"></script>
+<script src="/shared/site.js" data-header="compact"></script>
+<main id="app" tabindex="-1">
+  <div class="hero"><div class="eyebrow">Grade 6 · Unit 5</div><h1>Game Tuner</h1><div class="q">Turn parts of this game on and off. Which ones make it fun?</div></div>
+  <div class="card"><div class="play"><canvas id="c" width="480" height="360" tabindex="0" aria-label="Game screen. Use the arrow keys to move."></canvas>
+  <div class="sw"><p style="margin:0"><b>Arrow keys</b> move the yellow circle.</p>
+  <label><input type="checkbox" id="goal"><span><b>Goal</b>: collect 10 stars to win</span></label>
+  <label><input type="checkbox" id="foe"><span><b>Challenge</b>: a red square chases you</span></label>
+  <label><input type="checkbox" id="fb"><span><b>Feedback</b>: sounds, flashes and points</span></label>
+  <label>Chaser speed <select id="sp"><option value="0.6">slow</option><option value="1.3" selected>medium</option><option value="3.4">very fast</option></select></label>
+  <button class="btn" id="go" type="button">Start over</button><p id="msg" aria-live="polite" style="font-weight:700;min-height:28px;margin:0"></p></div></div></div>
+</main>
+<script>
+(() => {
+  const $ = i => document.getElementById(i), cv = $('c'), x = cv.getContext('2d'), K = {}; let p, s, e, score, over, flash = 0, pop = null, ac, last = 0;
+  const put = () => ({ x: 25 + Math.random() * 430, y: 25 + Math.random() * 310 });
+  const reset = () => { p = { x: 240, y: 180 }; e = { x: 30, y: 30 }; s = put(); score = 0; over = false; flash = 0; pop = null; $('msg').textContent = ''; };
+  const beep = (f, t = .12) => { if (!$('fb').checked) return; try { ac = ac || new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.value = .08; o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + t); } catch (z) {} };
+  const end = t => { over = true; $('msg').textContent = t + ' Click Start over to play again.'; };
+  addEventListener('keydown', k => { if (k.key.startsWith('Arrow') && !/SELECT/.test(document.activeElement.tagName)) { K[k.key] = 1; k.preventDefault(); } }); addEventListener('keyup', k => { K[k.key] = 0; }); addEventListener('blur', () => { for (const k in K) K[k] = 0; });
+  $('go').onclick = () => { reset(); $('go').blur(); cv.focus(); }; ['goal', 'foe', 'fb', 'sp'].forEach(i => { $(i).onchange = () => { reset(); $(i).blur(); cv.focus(); }; });
+  const star = (a, b) => { x.fillStyle = '#ffe28a'; x.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 5 : 12, t = i * Math.PI / 5 - Math.PI / 2; x.lineTo(a + r * Math.cos(t), b + r * Math.sin(t)); } x.fill(); };
+  const step = d => {
+    if (!over) {
+      const v = 3.2 * d; p.x = Math.max(12, Math.min(468, p.x + ((K.ArrowRight || 0) - (K.ArrowLeft || 0)) * v)); p.y = Math.max(12, Math.min(348, p.y + ((K.ArrowDown || 0) - (K.ArrowUp || 0)) * v));
+      if (Math.hypot(p.x - s.x, p.y - s.y) < 23) { score++; pop = { x: s.x, y: s.y, t: 40 }; beep(700); s = put(); if ($('goal').checked && score >= 10) { beep(1000, .4); end('You win!'); } }
+      if ($('foe').checked) { const q = Math.hypot(p.x - e.x, p.y - e.y) || 1, w = +$('sp').value * d; e.x += (p.x - e.x) / q * w; e.y += (p.y - e.y) / q * w; if (q < 22 && !over) { beep(140, .4); flash = 25; end('Caught!'); } }
+    }
+    x.fillStyle = flash > 0 && $('fb').checked ? '#6b1f2a' : '#0e2038'; x.fillRect(0, 0, 480, 360); flash -= d; star(s.x, s.y);
+    x.fillStyle = '#f2c14e'; x.beginPath(); x.arc(p.x, p.y, 12, 0, 7); x.fill(); if ($('foe').checked) { x.fillStyle = '#ff5a4e'; x.fillRect(e.x - 11, e.y - 11, 22, 22); }
+    x.fillStyle = '#fff'; x.font = 'bold 18px Inter,Arial'; if ($('goal').checked) x.fillText(`Stars: ${score} of 10`, 12, 24);
+    if (pop && pop.t > 0 && $('fb').checked) { x.fillText('+1', pop.x - 8, pop.y - 40 + pop.t); pop.t -= d; }
+  };
+  const loop = t => { const d = Math.min(3, (t - last) / 16.7); last = t; step(d); requestAnimationFrame(loop); };
+  reset(); requestAnimationFrame(loop); window.tuner = { get: () => ({ p, s, e, score, over }), set: o => { if (o.p) p = o.p; if (o.score !== undefined) score = o.score; } };
+})();
+</script>
+</body>
+</html>
