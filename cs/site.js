@@ -260,8 +260,9 @@
         ${l.review.words.map(([w, m, e]) => `<tr><td><b>${esc(w)}</b></td><td>${esc(m)}</td><td>${esc(e)}</td></tr>`).join('')}</table></div></div>` : ''}
 
       <div class="card step"><div class="num">${step++}</div><div>
-        <h3>Sit with your partner and open your guide</h3>
-        <p>Each person clicks the button. It makes <b>your own copy</b>, already shared with your teacher. Click it again any time to get back to the same copy.</p>
+        <h3>Sit with your ${l.group ? 'team' : 'partner'} and open your guide</h3>
+        ${l.group ? `<p>This is a <b>team</b> guide. <b>One person</b> clicks the button and types in teammates’ emails. Everyone else clicks it after that and gets the same file.</p>`
+          : `<p>Each person clicks the button. It makes <b>your own copy</b>, already shared with your teacher. Click it again any time to get back to the same copy.</p>`}
         ${open ? `<a class="btn" href="${startUrl(l.key)}" target="_blank" rel="noopener">${esc(l.button || 'Open my Lesson ' + l.n + ' guide')}</a>
         <p class="small">Opens in a new tab. Keep this page open too. You’ll need it for the activities and to check answers.</p>`
                : `<span class="locked">Not open yet</span>
