@@ -75,7 +75,7 @@ SITE.grades.push({
     },
     {
       n: 2, title: 'Algorithms and Flowcharts', theme: 'green',
-      slides: 'https://docs.google.com/presentation/d/1c3PanLol5Xm4mqmHqbnoFLKXsj6-TRTz8r9DdbUcbk4/edit?usp=sharing',
+      slides: 'https://docs.google.com/presentation/d/18huNErGJ2CPgWsAK3STIeqZUtHxd-Z5LNtzBXC0bwBY/edit?usp=sharing',
       question: 'How do you give instructions a computer can follow exactly?',
       blurb: 'Write commands for a partner who plays a robot, draw decisions as flowcharts, and test every path.',
       project: { key: 'g6-u2-project', title: 'Help Desk Flowchart', status: 'ready',
