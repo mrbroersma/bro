@@ -58,7 +58,7 @@ const STANDARDS = {
   '6-8.CD.4': { text: "Describe what distinguishes humans from machines, focusing on ways we can communicate, as well as ways in which computers use models of intelligent behavior (e.g., robot motion, speech and language understanding, and computer vision)." },
   '6-8.DI.2': { text: "Collect data using computational tools (e.g., sensors, inputs like microphones) and transform the data to make it more useful and reliable." },
   '6-8.IC.3': { text: "Collaborate with many contributors through strategies such as crowdsourcing or surveys when creating a computational artifact." },
-  '6-8.IC.4': { text: "Describe tradeoffs between allowing information to be public and keeping information private and secure. (Review)" },
+  '6-8.IC.4': { text: "Describe tradeoffs between allowing information to be public and keeping information private and secure." },
   '6-8.IC.5': { text: "Discuss how unequal distribution and participation in technology and computer science disadvantages marginalized populations." },
   '6-8.NI.2': { text: "Model the role of protocols in transmitting data across networks and the internet.", essential: true },
   '6-8.NI.3': { text: "Apply multiple methods of encryption to model the secure transmission of information." }
