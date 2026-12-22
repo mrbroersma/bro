@@ -1,4 +1,4 @@
-// Pages for cs.dmcsemail.org. Same layout as the CFDA site: Home › Grade › Unit › Lesson.
+// Pages for bro.monster/cs. Same layout as the CFDA site: Home › Grade › Unit › Lesson.
 // Addresses: #/ · #/g6 · #/g6/u2 · #/g6/u2/l1. Visit #/preview on a teacher Chromebook to see lessons before they open.
 (function () {
   'use strict';

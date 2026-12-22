@@ -1,4 +1,4 @@
-// Shared settings for cs.dmcsemail.org. Loaded first; each grade file in grades/ adds itself to SITE.grades.
+// Shared settings for bro.monster/cs. Loaded first; each grade file in grades/ adds itself to SITE.grades.
 // Layout and styles follow the CFDA site (/cfda/) so every course looks the same.
 
 // The copy service (Apps Script web app). A guide button opens SCRIPT_URL?a=<key>.
