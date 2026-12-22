@@ -126,6 +126,7 @@ SITE.grades.push({
       n: 3, title: 'Secret Messages', theme: 'purple',
       question: 'How can a message stay private when anyone can listen in?',
       blurb: 'Learn ciphers from the Caesar shift to the idea behind the lock icon in your browser, and how people protect their devices and accounts.',
+      slides: 'https://docs.google.com/presentation/d/17WuZDwnizNrWGnQrBQn5D9GctGil12WGp0SQr_E2_9k/edit?usp=sharing',
       project: { key: 'g7-u3-project', title: 'Encrypted Messenger', status: 'ready',
         text: 'Add encryption to your Unit 2 messenger with a function that takes the key as a parameter. Then try to crack other teams’ messages in the class Cipher Challenge.' },
       lessons: [
@@ -213,5 +214,6 @@ const SPRING_U3 = {
 if (SPRING_2027) {
   const u = SITE.grades.find(g => g.n === 7).units.find(u => u.n === 3);
   u.project.key = 'g7-u3-project-spring';
+  u.slides = 'https://docs.google.com/presentation/d/1PeqtaDyQ73mG7uqIFi860ggeSICVQdQx1KTyXyBkDWU/edit?usp=sharing';
   u.lessons = u.lessons.filter(l => ![3, 5, 7, 9].includes(l.n)).map(l => ({ ...l, ...SPRING_U3[l.n] }));
 }
