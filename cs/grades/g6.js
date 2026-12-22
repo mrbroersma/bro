@@ -408,6 +408,7 @@ SITE.grades.push({
       n: 3, title: 'Coding Stories in Scratch', theme: 'orange', tool: 'Scratch',
       question: 'How do events, loops and decisions bring a program to life?',
       blurb: 'Make characters respond to clicks and keys, repeat actions with loops, make choices with if/else and keep track of things with variables.',
+      slides: 'https://docs.google.com/presentation/d/1ITQxDbTp0ZE5i27iR9PGJOgevOLVzBdIEH6MmKl05wg/edit?usp=sharing',
       project: { key: 'g6-u3-project', title: 'Interactive Story', status: 'ready',
         text: 'Build a choose-your-path story in Scratch for a younger student, then watch a reader try it.' },
       lessons: [
