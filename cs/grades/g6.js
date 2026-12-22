@@ -11,7 +11,7 @@
 //   review  { big, text: [paragraph, ...], words: [[word, meaning, example], ...] }: the study guide
 //           at the bottom of the lesson page and on the unit page. Use the guide's Quick Review and Key Words.
 //   standards ['6-8.NI.1', ...]: the Indiana standards the lesson addresses. The wording is in STANDARDS in course.js.
-//   quiz    false when no quiz covers the lesson, so the review doesn't say to study it for the quiz
+//   quiz    'test' for lessons after the last quiz (the review says to study it for the unit test); false for neither
 //   extra   optional name of an interactive tool shown on the page (see route-activity.js)
 //   blocks  [[picture, name, drawer, what it does], ...]: new MakeCode blocks, shown on the lesson page and the unit's
 //           Block Guide page. picture is /img/blocks/mb-<picture>.png (General/design/makecode-blocks/render.js)
@@ -82,6 +82,7 @@ SITE.grades.push({
       lessons: [
         {
           n: 1, title: 'Program Your Partner', key: 'g6-u2-l1', status: 'ready', last: "Last unit, you built a New Student Survival Guide that shows how to work safe, smart and fair, and you reviewed a classmate’s guide.", about: ["A computer can’t guess what you mean. Today you write algorithms, lists of commands like RIGHT and UP, to move a robot across a grid without hitting the blocked squares.", "When a route doesn’t work, you find the bug, fix it and test the route again."], extra: 'route',
+          standards: ["6-8.DI.1", "6-8.PA.2"],
           resources: [{ title: 'Blockly Games: Maze', url: 'https://blockly.games/maze', text: 'Done Early: snap blocks together to move through a maze. Try levels 1 to 3.' }],
           q: 'How do you write instructions a robot can follow exactly?',
           review: {
@@ -113,6 +114,7 @@ SITE.grades.push({
         },
         {
           n: 2, title: 'Draw the Decision', key: 'g6-u2-l2', status: 'ready', last: "Last time, you wrote an algorithm of commands to move a robot across a grid. You learned that the sequence matters, and you debugged routes that didn’t work.",
+          standards: ["6-8.DI.1", "6-8.DI.4"],
           q: 'How can a diagram show a choice in an algorithm?',
           about: [
             "Real algorithms often have to choose. Today you draw a flowchart for picking a recess activity, with a yes-or-no question that sends the reader down one of two paths.",
@@ -147,6 +149,7 @@ SITE.grades.push({
         },
         {
           n: 3, title: 'Break It Down', key: 'g6-u2-l3', status: 'ready', last: "Last time, you drew a flowchart with a decision, a yes-or-no question that splits the path into two branches. You traced both paths to make sure each one reached End.", about: ["Some jobs are too big to do in one step. Today you decompose a big job, planning a game afternoon, into smaller subtasks.", "Then you put the subtasks in order and break one into steps so precise that someone could do it without asking a question."],
+          standards: ["6-8.DI.1"],
           resources: [{ title: 'Google Slides', url: 'https://slides.google.com', text: 'Part 3: your partner follows your steps to make the welcome sign.' }],
           q: 'How do you solve a problem that’s too big to solve at once?',
           review: {
@@ -177,7 +180,8 @@ SITE.grades.push({
         },
         {
           n: 4, title: 'Say It Again', key: 'g6-u2-l4', status: 'ready', last: "Last time, you decomposed a big job into subtasks and steps, and you figured out which subtasks had to come first.", about: ["Some algorithms repeat the same steps many times. Today you learn to find the pattern and write it once as a loop, like REPEAT 3 [RIGHT UP].", "You loop a staircase route in Test Your Route, then use loops in Blockly Games Maze."], extra: 'loops',
-          resources: [{ title: 'Blockly Games: Maze', url: 'https://blockly.games/maze', text: 'Part 3: solve levels 1 to 5 using repeat until.' }],
+          standards: ["6-8.DI.1", "6-8.DI.4"],
+          resources: [{ title: 'Blockly Games: Maze', url: 'https://blockly.games/maze', text: 'Part 3: solve levels 1 to 5. Use repeat until from level 3 on.' }],
           q: 'How can a short set of instructions do a lot of work?',
           review: {
             big: "When steps repeat, use a loop.",
@@ -207,6 +211,7 @@ SITE.grades.push({
         },
         {
           n: 5, title: 'Plan Like a Programmer', key: 'g6-u2-l5', status: 'ready', last: "Last time, you found the pattern in a route and wrote it as a loop, like REPEAT 3 [RIGHT UP], so the algorithm was shorter and easier to fix.", about: ["Before programmers write real code, they often plan in pseudocode: plain words plus a few keywords like REPEAT and IF … ELSE.", "Today you trace a ticket booth algorithm with different inputs, write pseudocode for packing a backpack and use decision blocks in Blockly Games Maze."],
+          standards: ["6-8.DI.4"],
           resources: [{ title: 'Blockly Games: Maze', url: 'https://blockly.games/maze', text: 'Part 3: levels 6 to 9 add if and if-else decisions. Level 10 is the challenge.' }],
           q: 'How do programmers plan before they code?',
           review: {
@@ -240,6 +245,8 @@ SITE.grades.push({
         },
         {
           n: 6, title: 'More Than One Choice', key: 'g6-u2-l6', status: 'ready', last: "Last time, you wrote pseudocode with loops (REPEAT) and decisions (IF … ELSE), and you traced it with different inputs to see what came out.", about: ["Most real algorithms ask more than one question. Today you trace an alarm clock flowchart with several decisions in a row and see why the order of the questions matters.", "Then you draw your own flowchart with at least two decisions and three endings, and write a test case for every ending."],
+          standards: ["6-8.DI.4", "6-8.PA.2"],
+          checklist: {"title": "Part 2: Drawing steps", "intro": "The drawing window covers your guide. Keep this page open in another tab and switch back here for each step. When you click Save and close, your guide comes back.", "steps": ["Add Start. Click the Shape tool, then Shapes → Oval. Drag near the top to draw an oval. Double-click inside it and type Start.", "Add your decisions. Choose Shape → Shapes → Diamond. Draw one diamond for each yes-or-no question, in the order from your plan. You need at least two.", "Add a rectangle for any step that happens along the way.", "Add your endings. Draw an oval for each place a path stops. Type End and what happens, like End: Sleep in. You need at least three.", "Connect the shapes. Open the menu next to the Line tool and choose Arrow. Draw an arrow from each shape to the one that comes next.", "Label the branches. Click the Text box tool and draw a small box beside each arrow leaving a diamond. Type Yes or No.", "Save it. Click Save and close. Your drawing appears in the box. To change it later, click the drawing, then Edit."]},
           q: 'What happens when an algorithm has to make several decisions?',
           review: {
             big: "Every decision needs a path for each answer, and every ending needs a test.",
@@ -272,6 +279,8 @@ SITE.grades.push({
         },
         {
           n: 7, title: "Trace and Debug", key: 'g6-u2-l7', status: 'ready', last: "Last time, you drew a flowchart with several decisions and wrote a test case for every ending. You saw that the first Yes wins, so the order of the decisions matters.", about: ["A computer follows a flowchart exactly, even when it seems silly. Today you hunt for three kinds of bugs by tracing flowcharts with test cases.", "Then you plant a bug in your Lesson 6 flowchart, trade with your partner and debug each other’s work."],
+          standards: ["6-8.DI.4", "6-8.PA.2"],
+          checklist: {"title": "Part 2: Plant a bug", "intro": "The drawing window covers your guide. Keep this page open in another tab so you can see the steps.", "steps": ["Open your Lesson 6 guide in a new tab. Click your flowchart once and press Ctrl + C.", "Come back to your Lesson 7 guide. Click in the green box under Question 4 and press Ctrl + V.", "Click the pasted flowchart, then click Edit. Plant one bug. Dead end: delete an ending oval. Unlabeled branch: delete a Yes or No label. Infinite loop: point a No arrow back to the same diamond.", "Click Save and close. Don’t tell your partner which bug you planted."]},
           q: "How do you find the mistake in someone else's algorithm?",
           review: {
             big: "Trace it exactly, compare what you expected with what happened, then fix and test again.",
@@ -304,6 +313,8 @@ SITE.grades.push({
         },
         {
           n: 8, title: "Algorithms All Around", key: 'g6-u2-l8', status: 'ready', last: "Last time, you traced flowcharts with test cases and compared the expected result with the actual result. You found dead ends, unlabeled branches and infinite loops.", about: ["A vending machine isn’t smart. It follows an algorithm someone wrote. Today you take everyday machines apart into inputs, decisions and outputs.", "Then you draw the algorithm for one system, like an automatic door or a microwave, and look for edge cases it still has to handle."],
+          standards: ["6-8.DI.1", "6-8.DI.4"],
+          checklist: {"title": "Part 2: Drawing steps", "intro": "The drawing window covers your guide. Keep this page open in another tab and switch back here for each step. When you click Save and close, your guide comes back.", "steps": ["Add Start. Click the Shape tool, then Shapes → Oval. Drag near the top to draw an oval. Double-click inside it and type Start.", "Add your decisions. Choose Shape → Shapes → Diamond. Draw one diamond for each yes-or-no question your system has to answer. You need at least two.", "Add a rectangle for each thing the system does, like Drop the snack.", "Add your endings. Draw an oval for each place a path stops. Type End and what happens, like End: Snack drops.", "Connect the shapes. Open the menu next to the Line tool and choose Arrow. Draw an arrow from each shape to the one that comes next.", "Label the branches. Click the Text box tool and draw a small box beside each arrow leaving a diamond. Type Yes or No.", "Save it. Click Save and close. Your drawing appears in the box. To change it later, click the drawing, then Edit."]},
           q: "Where are algorithms hiding in the world around me?",
           review: {
             big: "Every machine that “decides” is following an algorithm someone wrote.",
@@ -333,6 +344,8 @@ SITE.grades.push({
         },
         {
           n: 9, title: "Troubleshoot Like a Tech", key: 'g6-u2-l9', status: 'ready', last: "Last time, you broke systems like a vending machine into inputs, decisions and outputs, and you found edge cases that an algorithm still has to handle.", about: ["When something stops working, help desk techs don’t guess. Today you learn to tell a symptom from its cause and use a decision tree to find the problem.", "Then you build a small decision tree for “No sound from a video” and play help desk with your partner."],
+          standards: ["6-8.CD.2"],
+          quiz: 'test',
           q: "How do tech support people find the problem so fast?",
           review: {
             big: "Start with the symptom. Ask yes-or-no questions until you find the cause.",
@@ -363,6 +376,9 @@ SITE.grades.push({
         {
           // Project days use the unit project's guide and registry row, so they open when the project opens.
           n: 10, title: "Project Day 1: Plan Your Flowchart", key: 'g6-u2-project', status: 'ready', last: "Last time, you used a decision tree of yes-or-no questions to get from a symptom to its cause, with the easiest and most likely checks first.", review: {"big": "A good troubleshooting flowchart checks the easiest, most likely causes first.", "words": [["troubleshoot", "Find and fix a problem step by step.", "Checking the volume, then the headphones, then the app"], ["help desk", "The people who help others fix tech problems.", "The school’s tech support"], ["symptom", "What you notice is wrong.", "“A video plays, but there’s no sound.”"], ["cause", "The reason a problem is happening.", "The volume is muted"]], "text": ["A <b>symptom</b> is what you notice is wrong. A <b>cause</b> is the reason it’s happening, and one symptom can have several causes. You picked a Chromebook problem and listed its causes.", "Each check in your flowchart is a yes-or-no question in a <b>diamond</b>, with a Yes path and a No path that are both labeled. Put the checks in order: easiest and most likely first. Don’t ask someone to restart before you’ve asked if it’s plugged in."]}, button: 'Open my project guide',
+          standards: ["6-8.DI.1", "6-8.DI.4", "6-8.CD.2"],
+          quiz: 'test',
+          checklist: {"title": "Part 3: Drawing steps", "intro": "The drawing window covers your guide. Keep this page open in another tab and switch back here for each step. When you click Save and close, your guide comes back.", "start": 2, "steps": ["Start. Click the Shape tool, then Shapes → Oval. Draw an oval at the top. Type the symptom, for example Start: No sound.", "Checks. Choose Shape → Shapes → Diamond. Add a diamond for each check, in your order from Question 3, going down the page.", "Fixes. Beside each diamond, add a rectangle with the fix. Connect it with an arrow from the diamond.", "Endings. After each fix, add an oval: End: Fixed! At the bottom, after your last check, add an oval: End: Ask your teacher or tech help.", "Arrows and labels. Use the Arrow tool (the menu next to Line) to connect every shape. Use a Text box to label every arrow out of a diamond Yes or No.", "Save it. Click Save and close. To change it later, click the drawing, then Edit."]},
           q: "What would a stuck classmate need to check first?",
           about: ["Today you start the Help Desk Flowchart project. It uses one project guide for all three days, the same one you open from the Unit 2 page.", "Day 1: work through Parts 1 to 3. Pick a Chromebook problem, list its causes, put the checks in order and draw your flowchart."],
           finish: ["Day 1: Question 1 names your problem and symptom. Question 2 lists at least four causes, with a check and a fix for each. Question 3 puts the checks in order.", "Day 1: Question 4 has your flowchart, and it passes every Check Yourself item."]
@@ -370,6 +386,8 @@ SITE.grades.push({
         {
           // Project days use the unit project's guide and registry row, so they open when the project opens.
           n: 11, title: "Project Day 2: Test Every Path", key: 'g6-u2-project', status: 'ready', last: "Last class, you picked a Chromebook problem, listed its causes, put the checks in order and drew your flowchart.", review: {"big": "A good troubleshooting flowchart checks the easiest, most likely causes first.", "words": [["troubleshoot", "Find and fix a problem step by step.", "Checking the volume, then the headphones, then the app"], ["symptom", "What you notice is wrong.", "“A video plays, but there’s no sound.”"], ["cause", "The reason a problem is happening.", "The volume is muted"], ["test case", "A made-up situation you run through an algorithm, with the result you expect.", "Pretend: the volume is muted. Expected: “Turn the volume up.”"]], "text": ["A <b>test case</b> is one made-up situation you run through the flowchart, with an <b>expected result</b>. You wrote one for every ending, so every path gets tested.", "A classmate traced your flowchart while you traced theirs. When something didn’t work, you fixed the flowchart and ran the same test case again. Every diamond needs a labeled Yes path and No path, so no path is a dead end."]}, button: 'Open my project guide',
+          standards: ["6-8.CD.2", "6-8.PA.2"],
+          quiz: 'test',
           q: "Does every path lead to a fix?",
           about: ["Open the same Help Desk Flowchart project guide you used on Day 1. Your work is still there.", "Day 2: work through Parts 4 to 6. Write a test case for every ending, have a classmate test your flowchart while you test theirs, then fix and retest."],
           finish: ["Day 2: Question 5 has a test case for every ending. Question 6 has the results for every test and your tester’s name.", "Day 2: Questions 7 and 8 explain a change you made and how it retested."]
@@ -377,6 +395,8 @@ SITE.grades.push({
         {
           // Project days use the unit project's guide and registry row, so they open when the project opens.
           n: 12, title: "Project Day 3: Help Desk Showcase", key: 'g6-u2-project', status: 'ready', last: "Last class, you wrote a test case for every ending, had a classmate test your flowchart, then fixed it and retested.", review: {"big": "A good troubleshooting flowchart checks the easiest, most likely causes first.", "words": [["troubleshoot", "Find and fix a problem step by step.", "Checking the volume, then the headphones, then the app"], ["help desk", "The people who help others fix tech problems.", "The school’s tech support"], ["symptom", "What you notice is wrong.", "“A video plays, but there’s no sound.”"], ["cause", "The reason a problem is happening.", "The volume is muted"], ["test case", "A made-up situation you run through an algorithm, with the result you expect.", "Pretend: the volume is muted. Expected: “Turn the volume up.”"]], "text": ["Your flowchart is a plan to <b>troubleshoot</b> one problem. It starts with the <b>symptom</b> and checks the possible <b>causes</b> one at a time, easiest and most likely first. Each check is a yes-or-no question in a diamond with labeled Yes and No paths.", "In the showcase, classmates tried to fix your problem using only your flowchart, the way a <b>help desk</b> tech would. Because you wrote a <b>test case</b> for every ending, you already knew each path led somewhere useful."]}, button: 'Open my project guide',
+          standards: ["6-8.DI.1", "6-8.DI.4", "6-8.CD.2", "6-8.PA.2"],
+          quiz: 'test',
           q: "Can someone fix the problem using only my flowchart?",
           about: ["Open the same Help Desk Flowchart project guide one more time.", "Day 3: Part 7 is the showcase. Classmates try to fix your problem using only your flowchart. Then finish the Wrap Up and check your work against the rubric at the end of the guide."],
           finish: ["Day 3: Question 9 has feedback from at least two visitors. Questions 10 and 11 are answered.", "Every item in Before You Finish is checked, and you used the rubric to check your project."]

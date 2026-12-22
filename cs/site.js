@@ -283,7 +283,7 @@
       ${(l.blocks || []).length ? `<div class="card study"><h3>🧩 New blocks in this lesson</h3>${blockRows(l.blocks)}
         <p class="small"><a href="${base}/blocks">See every block from Unit ${u.n} →</a></p></div>` : ''}
 
-      ${l.review ? `<div class="card study"><h3>📖 ${l.quiz === false ? 'Review: the big ideas' : 'Review: study this for the quiz'}</h3>
+      ${l.review ? `<div class="card study"><h3>📖 ${l.quiz === false ? 'Review: the big ideas' : `Review: study this for the ${l.quiz === 'test' ? 'unit test' : 'quiz'}`}</h3>
         <p class="big">${esc(l.review.big)}</p>${(l.review.text || []).map(t => `<p>${t}</p>`).join('')}
         <p class="small"><a href="${base}/study">See the whole Unit ${u.n} study guide →</a></p></div>` : ''}
 

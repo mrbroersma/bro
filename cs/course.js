@@ -43,6 +43,9 @@ const SITE = {
 // essential: Indiana marks it (E), to be mastered by the end of grade 8. Add each one the first time a lesson uses it.
 const STANDARDS = {
   '6-8.CD.2': { text: 'Systematically identify and fix problems (i.e., troubleshoot) with computing devices and their components (e.g., checklist, decision tree, flowchart).' },
+  '6-8.DI.1': { text: 'Decompose (i.e., break down) problems into smaller, more manageable subsets by applying the algorithmic problem solving steps to make the possible solutions easier to follow, test, and debug.', essential: true },
+  '6-8.DI.4': { text: 'Create visuals such as flowcharts, diagrams, and pseudocode to represent complex problems as algorithms.', essential: true },
+  '6-8.PA.2': { text: 'Systematically test and refine programs using a range of test cases.', essential: true },
   '6-8.PA.3': { text: 'Incorporate existing code, media, and libraries into original programs and give attribution.' },
   '6-8.NI.1': { text: 'Explain how physical and cybersecurity measures protect electronic information.', essential: true },
   '6-8.IC.1': { text: 'Exhibit legal and ethical behaviors when using technology and information and discuss the consequences of misuse.', essential: true }
