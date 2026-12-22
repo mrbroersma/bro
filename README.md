@@ -1,5 +1,5 @@
 # bro
-Mr. Broersma's homepage and classes: https://bro.dmcsemail.org
+Mr. Broersma's homepage and classes: https://bro.monster
 
 | Folder | Class | Edit |
 |---|---|---|

@@ -1,4 +1,4 @@
-// Websites & Resources (bro.dmcsemail.org/resources/): outside sites for every class.
+// Websites & Resources (bro.monster/resources/): outside sites for every class.
 // Add a site by adding a line to a group. Add a group for a new kind of site.
 //   title: the site's name   url: its address   text: one short line about what students do there
 window.RESOURCES = [

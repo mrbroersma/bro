@@ -14,7 +14,7 @@ window.SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbwY
 window.STATUS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSCjI57jUKDd7q4bxyAsVkO63cbknBT287kzyrmZUROg1YyBbmmDW-lgPHax49tZnjCou6IAoO5AWAT/pub?gid=1&single=true&output=csv';
 window.NEW_SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbxYTRUeeUmyBpnyJaWnOhgzpFA6ApII1OsIJqfnsyvryiAoQ7Uf2vOV3nvtY-reKOGm/exec';
 
-// TEACHER PREVIEW — open any page with ?preview on the end (bro.dmcsemail.org/science/?preview) to turn it on or
+// TEACHER PREVIEW — open any page with ?preview on the end (bro.monster/science/?preview) to turn it on or
 // off for this Chromebook. While it's on, Activity Guide buttons open the master guide instead of making a copy
 // (the script checks that it's the teacher), and every page shows a note saying preview is on.
 (function () {

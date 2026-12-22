@@ -1,4 +1,4 @@
-// The header and toolbar on every page of bro.dmcsemail.org.
+// The header and toolbar on every page of bro.monster.
 // Add to a page, before its own scripts:
 //   <link rel="stylesheet" href="/shared/site.css">
 //   <script src="/menu.js"></script>
@@ -8,7 +8,7 @@
   'use strict';
   const me = document.currentScript;
   const full = me && me.dataset.header === 'full';
-  // On another site (science.dmcsemail.org for now) every /... link must point back to bro.dmcsemail.org.
+  // On another site (science.dmcsemail.org for now) every /... link must point back to bro.monster.
   const origin = me && me.src ? new URL(me.src).origin : location.origin;
   const BASE = origin === location.origin ? '' : origin;
   const abs = u => (u && u[0] === '/' ? BASE + u : u);

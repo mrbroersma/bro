@@ -1,4 +1,4 @@
-/* The header and toolbar on every page of bro.dmcsemail.org. Added to a page by shared/site.js.
+/* The header and toolbar on every page of bro.monster. Added to a page by shared/site.js.
    Everything here starts with sb- (site bar) so it can't clash with a course's own styles.
    School colors, from the logo: blue #034BB7, black and white. */
 .sb-header,.sb-bar{--sb-blue:#034BB7;--sb-navy:#021F55;--sb-deep:#011238;--sb-black:#0d0d0f;--sb-light:#E6EEF9;--sb-ink:#1d2330;--sb-muted:#5d6475;--sb-line:#dfe2ea;
