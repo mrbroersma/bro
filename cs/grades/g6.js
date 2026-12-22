@@ -33,6 +33,7 @@ SITE.grades.push({
       n: 1, title: 'Digital Launch', theme: 'blue',
       question: 'How do I work smart, safe and fair on a computer?',
       blurb: 'Log in, organize your Drive, format documents, keep your accounts safe and credit the work you use.',
+      slides: 'https://docs.google.com/presentation/d/1btdo5sUapJQqUIVrAS2xxazQl4chpf0qXkTZPS8WA9Q/edit?usp=sharing',
       project: { key: 'g6-u1-project', title: 'New Student Survival Guide', status: 'ready',
         text: 'Build a short guide for a student who joins our class in the middle of the year.' },
       lessons: [
