@@ -609,7 +609,7 @@ window.MENU = {
    "n": 3,
    "title": "Secret Messages",
    "color": "#5B3FA0",
-   "draft": true,
+   "draft": false,
    "url": "/cs/#/g7/u3",
    "lessons": [
     {
@@ -625,34 +625,16 @@ window.MENU = {
      "url": "/cs/#/g7/u3/l2"
     },
     {
-     "n": 3,
-     "title": "Better Ciphers",
-     "built": true,
-     "url": "/cs/#/g7/u3/l3"
-    },
-    {
      "n": 4,
      "title": "Encrypt in Code",
      "built": true,
      "url": "/cs/#/g7/u3/l4"
     },
     {
-     "n": 5,
-     "title": "Locks and Keys",
-     "built": true,
-     "url": "/cs/#/g7/u3/l5"
-    },
-    {
      "n": 6,
-     "title": "Protect Your Accounts",
+     "title": "Protect Your Accounts and Devices",
      "built": true,
      "url": "/cs/#/g7/u3/l6"
-    },
-    {
-     "n": 7,
-     "title": "Protect Your Device",
-     "built": true,
-     "url": "/cs/#/g7/u3/l7"
     },
     {
      "n": 8,
@@ -661,14 +643,8 @@ window.MENU = {
      "url": "/cs/#/g7/u3/l8"
     },
     {
-     "n": 9,
-     "title": "Project: Cipher Challenge",
-     "built": true,
-     "url": "/cs/#/g7/u3/l9"
-    },
-    {
      "n": 10,
-     "title": "Project: Messenger Showcase",
+     "title": "Project: Cipher Challenge",
      "built": true,
      "url": "/cs/#/g7/u3/l10"
     }

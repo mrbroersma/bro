@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try out ciphers and test made-up passwords.">
+<title>Cipher Lab · Computer Science</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/site.css">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  :root{--main:#5B3FA0;--light:#EEE8F8;--dark:#2B1B4D}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .tabs button,.pick button{font:600 16px Inter,Arial;padding:10px 16px;border-radius:10px;border:2px solid var(--main);background:#fff;color:var(--main);cursor:pointer}
+  .tabs button[aria-selected=true],.pick button[aria-pressed=true]{background:var(--main);color:#fff}
+  .pick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+  .lab{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+  .lab>div{flex:1 1 300px;min-width:0}
+  .big{width:100%;box-sizing:border-box;font:600 20px/1.4 ui-monospace,monospace;padding:10px;border:2px solid var(--line);border-radius:10px;text-transform:uppercase}
+  .big.pw{text-transform:none}
+  .out{font:700 24px/1.4 ui-monospace,monospace;background:var(--light);border-radius:10px;padding:12px 14px;margin:8px 0;min-height:34px;overflow-wrap:anywhere}
+  .msg{background:var(--light);border-radius:10px;padding:10px 14px;margin:10px 0}
+  .slide{display:grid;grid-template-columns:52px 1fr 60px;gap:10px;align-items:center;margin:12px 0;font-weight:600}
+  .slide output{font:700 24px Lexend,Arial;text-align:center}
+  label{font-weight:600;display:block;margin:12px 0 4px}
+  svg.wheel{width:100%;max-width:400px;display:block;margin:auto}
+  .keys{border-collapse:collapse;width:100%}.keys td{border-bottom:1px solid var(--line);padding:4px 8px;font:16px ui-monospace,monospace;overflow-wrap:anywhere}.keys td:first-child{width:70px;font-weight:700;white-space:nowrap}
+  .bars{display:flex;align-items:flex-end;gap:3px;height:150px;margin:8px 0}.bars div{flex:1;text-align:center;font:600 13px ui-monospace,monospace;min-width:0}.bars i{display:block;background:var(--main);border-radius:3px 3px 0 0}
+  .puz{display:flex;flex-wrap:wrap;gap:14px 20px;margin:14px 0}.puz span{display:flex;gap:3px}.puz label{margin:0;text-align:center;font:700 18px ui-monospace,monospace}.puz input{display:block;width:32px;height:36px;box-sizing:border-box;text-align:center;font:700 20px ui-monospace,monospace;text-transform:uppercase;border:2px solid var(--line);border-radius:6px;padding:0}
+  .grid{overflow-x:auto}.grid table{border-collapse:collapse}.grid td,.grid th{border:1px solid var(--line);padding:5px 9px;text-align:center;font:600 17px ui-monospace,monospace}.grid th{text-align:left;font:600 15px Inter,Arial;background:var(--light)}
+  .meter{height:16px;border-radius:8px;background:#e4e6ec;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%}
+  #paper{display:none}
+  @media print{body>*{display:none!important}#paper{display:block!important}#paper svg{width:4.6in;display:block;margin:0 auto .15in}#paper p{font:13pt Arial;text-align:center;margin:0 0 .1in}}
+</style>
+</head>
+<body>
+<script src="/menu.js"></script>
+<script src="/shared/site.js" data-header="compact"></script>
+<main id="app" tabindex="-1">
+  <div class="hero"><div class="eyebrow">Grade 7 · Unit 3</div><h1>Cipher Lab</h1><div class="q">Hide messages, crack them and test made-up passwords. Your guide tells you which tab to use.</div></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="card" id="panel"></div>
+</main>
+<div id="paper"></div>
+<script src="lab.js"></script>
+</body>
+</html>
