@@ -38,3 +38,12 @@ const SITE = {
     url: '/cfda/'
   }
 };
+
+// Indiana Computer Science standards (grades 6-8), word for word. A lesson lists its codes in standards: [...].
+// essential: Indiana marks it (E), to be mastered by the end of grade 8. Add each one the first time a lesson uses it.
+const STANDARDS = {
+  '6-8.CD.2': { text: 'Systematically identify and fix problems (i.e., troubleshoot) with computing devices and their components (e.g., checklist, decision tree, flowchart).' },
+  '6-8.PA.3': { text: 'Incorporate existing code, media, and libraries into original programs and give attribution.' },
+  '6-8.NI.1': { text: 'Explain how physical and cybersecurity measures protect electronic information.', essential: true },
+  '6-8.IC.1': { text: 'Exhibit legal and ethical behaviors when using technology and information and discuss the consequences of misuse.', essential: true }
+};
