@@ -241,61 +241,61 @@ window.MENU = {
     {
      "n": 1,
      "title": "Zoom In",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u4/l1"
     },
     {
      "n": 2,
      "title": "Ones and Zeros",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u4/l2"
     },
     {
      "n": 3,
      "title": "Black and White in Binary",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u4/l3"
     },
     {
      "n": 4,
      "title": "More Colors, More Bits",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u4/l4"
     },
     {
      "n": 5,
      "title": "Mixing Light",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u4/l5"
     },
     {
      "n": 6,
      "title": "Color Codes",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u4/l6"
     },
     {
      "n": 7,
      "title": "How Computers See",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u4/l7"
     },
     {
      "n": 8,
      "title": "Project: Design Your Sprites",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u4/l8"
     },
     {
      "n": 9,
      "title": "Project: Encode and Rebuild",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u4/l9"
     },
     {
      "n": 10,
      "title": "Project: Sprite Studio Showcase",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u4/l10"
     }
    ]
