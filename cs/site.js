@@ -159,12 +159,15 @@
   }
 
   // Block guide: a picture of each new block, its drawer and what it does, from every lesson's blocks list.
-  // Pictures are in /img/blocks/mb-<name>.png (made with General/design/makecode-blocks/render.js).
+  // Pictures are in /img/blocks/: mb-<name>.png for MakeCode (General/design/makecode-blocks), sc-<name>.png for Scratch (General/design/scratch-blocks).
+  // A Scratch unit has tool: 'Scratch' and lists its pictures with the sc- in front.
   const DRAWER = { Basic: '#1E90FF', Input: '#D400D4', Led: '#5C2D91', Loops: '#00AA00', Logic: '#00A4A6', Variables: '#DC143C', Math: '#9400D3', Functions: '#3455DB', Advanced: '#3455DB', Radio: '#E3008C' };
+  const SCRATCH = { Motion: '#3373CC', Looks: '#774DCB', Events: '#8F6B00', Control: '#A35F00', Sensing: '#27718F', Operators: '#2F7D2F', Variables: '#B8530A' };
   function blockRows(bs) {
+    const sc = n => n.startsWith('sc-'), color = (img, d) => (sc(img) ? SCRATCH : DRAWER)[d.split(' ')[0]] || '#5d6475';
     return `<div class="blocks">${bs.map(([img, name, drawer, does]) => `<div class="block">
-      <span class="pic"><img src="/img/blocks/mb-${esc(img)}.png" alt="${esc(name)} block" loading="lazy" onload="this.style.width=Math.round(this.naturalWidth/4)+'px'"></span>
-      <div><b>${esc(name)}</b> <span class="drawer" style="background:${DRAWER[drawer.split(' ')[0]] || '#5d6475'}">${esc(drawer)}</span>
+      <span class="pic"><img src="/img/blocks/${sc(img) ? '' : 'mb-'}${esc(img)}.png" alt="${esc(name)} block" loading="lazy" onload="this.style.width=Math.round(this.naturalWidth/${sc(img) ? 3 : 4})+'px'"></span>
+      <div><b>${esc(name)}</b> <span class="drawer" style="background:${color(img, drawer)}">${esc(drawer)}</span>
       <p class="small">${esc(does)}</p></div></div>`).join('')}</div>`;
   }
   function blockLessons(u) {
@@ -177,11 +180,11 @@
     document.title = `Unit ${u.n} Block Guide: ${u.title}`;
     const ls = blockLessons(u);
     app.innerHTML = `
-      <div class="hero"><div class="eyebrow">Grade ${gr.n} · Unit ${u.n}</div><h1>Block Guide</h1><div class="q">Every MakeCode block in this unit: what it looks like, which drawer it’s in and what it does.</div></div>
+      <div class="hero"><div class="eyebrow">Grade ${gr.n} · Unit ${u.n}</div><h1>Block Guide</h1><div class="q">Every ${u.tool || 'MakeCode'} block in this unit: what it looks like, which drawer it’s in and what it does.</div></div>
       ${previewNote()}
       ${ls.length ? ls.map(l => `<div class="card study"><h3><a href="${base}/l${l.n}">Lesson ${l.n}: ${esc(l.title)}</a></h3>${blockRows(l.blocks)}</div>`).join('')
                   : '<p class="small">No blocks are listed for this unit yet.</p>'}
-      <p class="small">The drawer is the list of block colors on the left side of MakeCode. The blank spots [ ] are where you type a number or drop a block.</p>
+      <p class="small">The drawer is the list of block colors on the left side of ${u.tool || 'MakeCode'}. ${u.tool === 'Scratch' ? 'The white spots are where you type a number or words, or drop a round block.' : 'The blank spots [ ] are where you type a number or drop a block.'}</p>
       <p><a href="${base}">← All Unit ${u.n} lessons</a></p>`;
   }
 
@@ -209,7 +212,7 @@
         <p class="small">The big ideas and key words from every lesson so far, on one page. Use it to review for a quiz or test.</p>
         <a class="btn ghost" href="${g(gr.n)}/u${u.n}/study">Open the Unit ${u.n} study guide</a></div></div>` : ''}
       ${blockLessons(u).length ? `<div class="card step"><div class="num">🧩</div><div><h3>Block guide</h3>
-        <p class="small">Every MakeCode block in this unit, with a picture, its drawer and what it does. Look here when you can’t find a block.</p>
+        <p class="small">Every ${u.tool || 'MakeCode'} block in this unit, with a picture, its drawer and what it does. Look here when you can’t find a block.</p>
         <a class="btn ghost" href="${g(gr.n)}/u${u.n}/blocks">Open the Unit ${u.n} block guide</a></div></div>` : ''}
       ${u.slides ? `<div class="card step"><div class="num">▶</div><div><h3>Unit slides</h3>
         <p class="small">The slides from class: each lesson's goal, key words and wrap-up question.</p>

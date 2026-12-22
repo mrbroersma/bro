@@ -148,85 +148,85 @@ window.MENU = {
     {
      "n": 1,
      "title": "Meet Scratch",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u3/l1"
     },
     {
      "n": 2,
      "title": "Read Before You Run",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u3/l2"
     },
     {
      "n": 3,
      "title": "Make It Move",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u3/l3"
     },
     {
      "n": 4,
      "title": "Take Turns Talking",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u3/l4"
     },
     {
      "n": 5,
      "title": "Loops",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u3/l5"
     },
     {
      "n": 6,
      "title": "Decisions",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u3/l6"
     },
     {
      "n": 7,
      "title": "Variables",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u3/l7"
     },
     {
      "n": 8,
      "title": "Debug It",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u3/l8"
     },
     {
      "n": 9,
      "title": "Remix and Credit",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u3/l9"
     },
     {
      "n": 10,
      "title": "Project: Plan a Story for a Younger Reader",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u3/l10"
     },
     {
      "n": 11,
      "title": "Project: Build Scenes and Choices",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u3/l11"
     },
     {
      "n": 12,
      "title": "Project: Comments and Clean Code",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u3/l12"
     },
     {
      "n": 13,
      "title": "Project: Reader Test",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u3/l13"
     },
     {
      "n": 14,
      "title": "Project: Story Showcase",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g6/u3/l14"
     }
    ]
