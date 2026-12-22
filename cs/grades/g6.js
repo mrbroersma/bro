@@ -452,6 +452,7 @@ SITE.grades.push({
       n: 5, title: 'Game Design in MakeCode Arcade', theme: 'red',
       question: 'What makes a game fun, fair and free of bugs?',
       blurb: 'Design and build your own game, write test cases, have classmates playtest it and fix what they find. The year ends with Arcade Day.',
+      slides: 'https://docs.google.com/presentation/d/1g248fgpZKgXdZOuXJXJOBF8G89PcVdof3Um2s7hHnAo/edit?usp=sharing',
       project: { key: 'g6-u5-project', title: 'Arcade Game', status: 'ready',
         text: 'A game with controls, a score, a way to win or lose, a restart and a credits screen.' },
       lessons: [
