@@ -155,10 +155,6 @@
       ${previewNote()}
       ${ls.length ? ls.map(l => `<div class="card study"><h3><a href="${base}/l${l.n}">Lesson ${l.n}: ${esc(l.title)}</a></h3>${studyGuide(l.review)}</div>`).join('')
                   : '<p class="small">The study guide fills in as lessons open.</p>'}
-      ${stds.length ? `<div class="card"><h3>🎯 Standards for this lesson</h3>
-        <ul class="resources">${stds.map(c => `<li><b>${esc(c)}</b><span class="small">${esc(STANDARDS[c].text)}${STANDARDS[c].essential ? ' (Essential)' : ''}</span></li>`).join('')}</ul>
-        <p class="small">Indiana Computer Science standards, grades 6–8</p></div>` : ''}
-
       <p><a href="${base}">← All Unit ${u.n} lessons</a></p>`;
   }
 
@@ -186,10 +182,6 @@
       ${ls.length ? ls.map(l => `<div class="card study"><h3><a href="${base}/l${l.n}">Lesson ${l.n}: ${esc(l.title)}</a></h3>${blockRows(l.blocks)}</div>`).join('')
                   : '<p class="small">No blocks are listed for this unit yet.</p>'}
       <p class="small">The drawer is the list of block colors on the left side of MakeCode. The blank spots [ ] are where you type a number or drop a block.</p>
-      ${stds.length ? `<div class="card"><h3>🎯 Standards for this lesson</h3>
-        <ul class="resources">${stds.map(c => `<li><b>${esc(c)}</b><span class="small">${esc(STANDARDS[c].text)}${STANDARDS[c].essential ? ' (Essential)' : ''}</span></li>`).join('')}</ul>
-        <p class="small">Indiana Computer Science standards, grades 6–8</p></div>` : ''}
-
       <p><a href="${base}">← All Unit ${u.n} lessons</a></p>`;
   }
 
