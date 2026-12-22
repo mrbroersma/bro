@@ -528,7 +528,7 @@ window.MENU = {
    "n": 2,
    "title": "How a Message Gets There",
    "color": "#1F5FA8",
-   "draft": true,
+   "draft": false,
    "url": "/cs/#/g7/u2",
    "lessons": [
     {
