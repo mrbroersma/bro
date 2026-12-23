@@ -16,15 +16,18 @@
 window.MATERIALS = {
   1: {
     slides: "12QkNquDvY-Hi76KFrfCnUSCZAFSLH37ucA4O9_EppnE",
-    notes: "1fOyEqohKc7W15FkG0G1qP5DglkZ97GRW4i1FxC-oChA"
+    notes: "1fOyEqohKc7W15FkG0G1qP5DglkZ97GRW4i1FxC-oChA",
+    guide: "sci8-u3-p1", newScript: true   // Part 1 guide covers Topics 1 to 3
   },
   2: {
     slides: "1V-rozhns7RRc_GZzLHOXN8ShnKf_yVl4PFwI4vuYs60",
-    notes: "1AIfb127xkZP0IyxSQk7QuYPniu5t6Gsn40cCQ6L7D8w"
+    notes: "1AIfb127xkZP0IyxSQk7QuYPniu5t6Gsn40cCQ6L7D8w",
+    guide: "sci8-u3-p1", newScript: true   // Part 1 guide covers Topics 1 to 3
   },
   3: {
     slides: "1NKPP-1ne4z-BRFckKFx7bCsLQmpngmYrJEnKz0GitWg",
-    notes: "1C3-fWe3HWKU6bOb6OkArTiGqlK9rEGtnvKo4I_rp1Cs"
+    notes: "1C3-fWe3HWKU6bOb6OkArTiGqlK9rEGtnvKo4I_rp1Cs",
+    guide: "sci8-u3-p1", newScript: true   // Part 1 guide covers Topics 1 to 3
   },
   4: {
     slides: "1goCnfQBGVr4Dnp1IaZeQTDgEmltcA4AtfB_w_SVypwE",
