@@ -23,7 +23,7 @@
   document.getElementById("eyebrow").textContent = "Unit " + n + " · Part " + k + (x.draft ? " · Draft" : "");
   document.getElementById("title").textContent = x.title;
   document.getElementById("goal").textContent = x.question;
-  document.getElementById("info").textContent = x.length + " · Standards: " + x.standards;
+  document.getElementById("info").textContent = x.length;
 
   var waiting = [];
   var KIND = {
@@ -64,6 +64,10 @@
 
   function fill(id, rows, make) { if (!rows) return; var box = document.getElementById(id); rows.forEach(function (r) { box.appendChild(make(r)); }); document.getElementById(id + "-panel").hidden = false; }
   fill("targets", x.targets, function (t) { return el("li", "", "I can " + t.charAt(0).toLowerCase() + t.slice(1)); });
+  fill("standards", x.standards, function (c) {
+    var s = (window.STANDARDS || {})[c] || { text: "" };
+    return add(el("li"), el("b", "", c + (s.essential ? " (Essential)" : "") + ": "), document.createTextNode(s.text));
+  });
   fill("vocab", x.vocab, function (v) { return add(el("div"), el("dt", "", v[0]), el("dd", "", v[1])); });
   if (x.verse) { var v = document.getElementById("verse"); v.textContent = "✝ " + x.verse; v.hidden = false; }
 

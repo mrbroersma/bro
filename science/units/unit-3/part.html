@@ -12,6 +12,7 @@
     .vocab div { background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--c, var(--blue)); border-radius: 8px; padding: 10px 14px; }
     .vocab dt { font-family: var(--head); font-weight: 700; color: var(--cd, var(--navy)); font-size: 1.05rem; }
     .vocab dd { margin: 2px 0 0; font-size: .95rem; color: #3A475C; line-height: 1.4; }
+    .small-note { margin: 8px 0 0; font-size: .85rem; color: #3A475C; }
     .info { margin: 8px 0 0; font-size: .95rem; opacity: .9; }
     .days { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
     .day { display: grid; grid-template-columns: 76px 1fr; gap: 16px; background: var(--bg); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 12px; padding: 14px 16px; }
@@ -35,6 +36,7 @@
     </div>
     <p class="panel" id="draft-note" hidden><b>Draft:</b> this is only an outline. Nothing is made for this part yet.</p>
     <section class="panel" id="mat-panel"><h2>Everything for this part</h2><div class="mbtns big" id="materials"></div></section>
+    <section class="panel" id="standards-panel" hidden><h2>🎯 Standards for this part</h2><ul class="learn" id="standards"></ul><p class="small-note">Indiana Academic Standards, Grade 8 Science</p></section>
     <section class="panel"><h2>Day by day</h2><ol class="days" id="days"></ol></section>
     <section class="panel" id="targets-panel" hidden><h2>By the end of this part</h2><ul class="learn" id="targets"></ul></section>
     <section class="panel" id="vocab-panel" hidden><h2>Key words</h2><dl class="vocab" id="vocab"></dl></section>
@@ -44,6 +46,7 @@
   </main>
   <footer class="site-footer"><div class="wrap">DeMotte Christian School • 8th Grade Science</div></footer>
   <script src="../../units.js"></script>
+  <script src="../../standards.js"></script>
   <script src="parts.js"></script>
   <script src="../../part-page.js"></script>
 </body>

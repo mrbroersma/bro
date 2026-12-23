@@ -3,7 +3,7 @@
 //   days: title, do (what students do), out (what to have out), slide (first slide of the day), use (buttons: slides, guide, groupLab, packet)
 //   draft: true = an outline only, nothing made yet.
 window.PARTS = [
-  { title: "Was Something New Made?", question: "How do we know when something new was made?", standards: "MS-PS1-2", length: "7 classes, then a quiz",
+  { title: "Was Something New Made?", question: "How do we know when something new was made?", standards: ["MS-PS1-2"], length: "7 classes, then a quiz",
     slides: "12o8XaveArNK6UUijuemDfqEVZzibS7-7sTuLBbLQzew", packet: "1wgNFR5oeuTOaQDxSVBXWCBOJZlwfihwvxCe2v-oPci4",
     targets: ["Use evidence to decide if a chemical reaction happened.", "Tell a physical change from a chemical change.", "Name the reactants and products in a reaction."],
     days: [
@@ -20,10 +20,10 @@ window.PARTS = [
       ["Physical change", "A change in form or appearance. No new substance forms."], ["Chemical change", "Atoms rearrange and a new substance forms."],
       ["Reactant", "A substance you start with."], ["Product", "A substance you end with."]],
     verse: "Romans 1:20: God’s invisible qualities have been clearly seen, being understood from what has been made." },
-  { title: "Where Do the Atoms Go?", question: "If something new was made, what happened to the old stuff?", standards: "MS-PS1-5, MS-PS1-3", length: "7 classes, then a quiz", draft: true,
+  { title: "Where Do the Atoms Go?", question: "If something new was made, what happened to the old stuff?", standards: ["MS-PS1-5", "MS-PS1-3"], length: "7 classes, then a quiz", draft: true,
     days: ["Quiz 1, then notes: conservation of mass", "Lab: weigh it before and after", "Notes: reading an equation and counting atoms", "Build it with atom models", "Notes and practice: is it balanced?", "Reading: from natural to synthetic materials", "Fix-It Day"] },
-  { title: "What Does Heat Do to Particles?", question: "What are the particles doing when something warms up or melts?", standards: "MS-PS1-4", length: "7 classes, then a quiz", draft: true,
+  { title: "What Does Heat Do to Particles?", question: "What are the particles doing when something warms up or melts?", standards: ["MS-PS1-4"], length: "7 classes, then a quiz", draft: true,
     days: ["Quiz 2, then notes: thermal energy, temperature and heat", "Practice: which way does heat flow?", "Notes: states of matter", "Lab: warming up ice", "Graph it, then notes: heating curves", "Particle model: draw and explain your graph", "Fix-It Day"] },
-  { title: "Can We Build a Pack That Heats or Cools?", question: "How can we use a reaction to solve a problem?", standards: "MS-PS1-6, MS-ETS1-1 to 1-4", length: "9 classes, with the unit test", draft: true,
+  { title: "Can We Build a Pack That Heats or Cools?", question: "How can we use a reaction to solve a problem?", standards: ["MS-PS1-6", "MS-ETS1-1", "MS-ETS1-2", "MS-ETS1-3", "MS-ETS1-4"], length: "9 classes, with the unit test", draft: true,
     days: ["Quiz 3, then meet your project", "Notes: exothermic and endothermic", "Test small amounts", "Compare ideas and make a plan", "Build and test", "Change one thing and test again", "Share your results", "Unit review", "Unit test"] }
 ];
