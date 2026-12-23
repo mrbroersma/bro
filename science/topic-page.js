@@ -58,8 +58,15 @@
   if (M.notes) items.push({ key: "notes", el: btn("notes", "📝", "Notes", url(M.notes, "doc", true), "Class notes (make a copy)") });
   if (M.slides) items.push({ key: "slides", el: btn("slides", "📽", "Slideshow", url(M.slides, "slides", false), "Look back at the notes") });
   var guideScript = M.newScript ? window.NEW_SCRIPT_URL : window.SCRIPT_URL;
-  var guideEl = null;
-  if (M.guide && guideScript) items.push({ key: "guide", el: guideEl = btn("guide", "🔬", "Activity Guide", guideScript + "?a=" + encodeURIComponent(M.guide) + (window.SCI_PREVIEW ? "&preview=1" : ""), window.SCI_PREVIEW ? "Open the master (preview)" : "Open my copy") });
+  // Buttons that wait for Open in the registry: the student's own guide, and the group's shared lab data.
+  var waiting = [];
+  function addGuide(key, itemKey, icon, label, sub) {
+    var el = btn("guide", icon, label, guideScript + "?a=" + encodeURIComponent(key) + (window.SCI_PREVIEW ? "&preview=1" : ""), window.SCI_PREVIEW ? "Open the master (preview)" : sub);
+    items.push({ key: itemKey, el: el });
+    waiting.push({ key: key, el: el, label: label });
+  }
+  if (M.guide && guideScript) addGuide(M.guide, "guide", "🔬", "Activity Guide", "Open my copy");
+  if (M.groupLab && guideScript) addGuide(M.groupLab, "groupLab", "👥", "Group Lab Data", "One person makes it for the group");
   if (M.assignment) items.push({ key: "assignment", el: btn("assign", "✅", "Assignment", url(M.assignment, "doc", true), "Make a copy") });
   // Classroom assignments (unit tests): one button per class, e.g. { label: "8A", url: "https://classroom.google.com/..." }
   (M.classroom || []).forEach(function (x) { items.push({ key: "classroom-" + x.label, el: btn("classroom", "🏫", x.label + " — " + (M.classroomTitle || "Take the test"), x.url, "Opens in Google Classroom") }); });
@@ -100,18 +107,22 @@
   }
 
   // The Activity Guide waits for Open in the registry (preview mode always shows it).
-  if (guideEl && !window.SCI_PREVIEW && window.STATUS_URL) {
-    guideEl.classList.add("wait");
-    var showGuide = function () { guideEl.classList.remove("wait"); };
+  if (waiting.length && !window.SCI_PREVIEW && window.STATUS_URL) {
+    waiting.forEach(function (g) { g.el.classList.add("wait"); });
+    var showAll = function () { waiting.forEach(function (g) { g.el.classList.remove("wait"); }); };
     fetch(window.STATUS_URL, { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (csv) {
-      var want = String(M.guide).toLowerCase(), state = null;
-      csv.split(/\r?\n/).forEach(function (line) { var c = line.split(","); if (c[0].trim().toLowerCase() === want) state = c[1].trim().toUpperCase(); });
-      if (state !== "FALSE") return showGuide();
-      var lock = document.createElement("span");
-      lock.className = "mbtn guide locked";
-      lock.innerHTML = '<span class="ic" aria-hidden="true">🔒</span><span class="lb">Activity Guide</span><span class="sub">Your teacher will open this guide when we start this topic.</span>';
-      guideEl.parentNode.replaceChild(lock, guideEl);
-    }).catch(showGuide);
+      var state = {};
+      csv.split(/\r?\n/).forEach(function (line) { var c = line.split(","); if (c.length > 1) state[c[0].trim().toLowerCase()] = c[1].trim().toUpperCase(); });
+      waiting.forEach(function (g) {
+        if (state[g.key.toLowerCase()] !== "FALSE") { g.el.classList.remove("wait"); return; }
+        var lock = document.createElement("span");
+        lock.className = "mbtn guide locked";
+        lock.innerHTML = '<span class="ic" aria-hidden="true">🔒</span><span class="lb"></span><span class="sub"></span>';
+        lock.querySelector(".lb").textContent = g.label;
+        lock.querySelector(".sub").textContent = "Your teacher will open this when it’s time.";
+        g.el.parentNode.replaceChild(lock, g.el);
+      });
+    }).catch(showAll);
   }
 
   if (I.links && I.links.length) {
