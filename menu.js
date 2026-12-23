@@ -711,7 +711,7 @@ window.MENU = {
    "n": 5,
    "title": "Design an App for Someone Else",
    "color": "#2E7D32",
-   "draft": true,
+   "draft": false,
    "url": "/cs/#/g7/u5",
    "lessons": [
     {
