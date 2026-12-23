@@ -164,6 +164,7 @@ SITE.grades.push({
       n: 5, title: 'Design an App for Someone Else', theme: 'green', tool: 'App Lab',
       question: 'How do you build something that works for people who aren’t like you?',
       blurb: 'Interview a real client, sketch screens on paper, build the app, check it for accessibility, watch your client use it, and make it better.',
+      slides: 'https://docs.google.com/presentation/d/10UW8Fy6CD5Enkw7GQpYMt2rxksQQrOhqMDeu-p2z_Rg/edit?usp=sharing',
       project: { key: 'g7-u5-project', title: 'App for a Client', status: 'ready',
         text: 'Your team builds a small app for a real client, such as a teacher, a younger student or the school office, and shows it at the end-of-year showcase.' },
       lessons: [
