@@ -280,6 +280,10 @@
         <h3>${esc(l.checklist.title)}</h3>${l.checklist.intro ? `<p>${esc(l.checklist.intro)}</p>` : ''}
         <ol class="steps"${l.checklist.start ? ` start="${l.checklist.start}"` : ''}>${l.checklist.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></div>` : ''}
 
+      ${l.code ? `<div class="card step"><div class="num">${step++}</div><div>
+        <h3>${esc(l.code.title)}</h3><p>${esc(l.code.text)}</p>
+        <pre class="code">${esc(l.code.lines)}</pre><button class="btn" id="copyCode">Copy the code</button></div></div>` : ''}
+
       ${l.extra && typeof EXTRAS === 'object' && EXTRAS[l.extra] ? `<div class="card step"><div class="num">${step++}</div><div>${EXTRAS[l.extra].html()}</div></div>` : ''}
 
       ${checks && open ? `<div class="card step"><div class="num">${step++}</div><div>
@@ -303,6 +307,12 @@
       document.getElementById('g' + b.dataset.show).hidden = true;
       document.getElementById('a' + b.dataset.show).hidden = false;
     }));
+    const copy = document.getElementById('copyCode');
+    if (copy) copy.addEventListener('click', () => {
+      const pre = app.querySelector('pre.code');
+      const pick = () => { const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); copy.textContent = 'Now press Ctrl + C'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(l.code.lines).then(() => { copy.textContent = 'Copied!'; }, pick); else pick();
+    });
     if (l.extra && typeof EXTRAS === 'object' && EXTRAS[l.extra]) EXTRAS[l.extra].connect(app);
   }
 

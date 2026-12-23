@@ -141,3 +141,5 @@ details.study .body{padding:0 16px 12px}
 @media (max-width:560px){.block{flex-direction:column;align-items:flex-start}.block .pic{flex-basis:auto;max-width:100%}}
 .recap{background:var(--light);border-left:5px solid var(--main);border-radius:8px;padding:10px 14px;margin:6px 0 12px}
 .recap b{color:var(--main);margin-right:4px}
+
+pre.code{background:#f3f5f9;border:1px solid #d5dbe6;border-radius:8px;padding:12px 14px;font:15px/1.5 "Courier New",monospace;overflow-x:auto;margin:0 0 12px}

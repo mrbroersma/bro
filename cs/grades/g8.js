@@ -25,10 +25,10 @@ SITE.grades.push({
       question: 'How do programmers avoid writing the same code twice?',
       blurb: 'Draw patterns and animations on the micro:bit with loops inside loops, conditions that check more than one thing, and functions that take parameters. Then build a function library another team can use.',
       project: { key: 'g8-u1-project', title: 'Function Library', status: 'ready',
-        text: 'Five class meetings (Lessons 9 to 12 and 14). Your pair plans, builds, tests and comments a small library of micro:bit functions, then builds a new program with another pair’s library and gives them credit. Due Fri Jan 29.' },
+        text: 'Five class meetings (Lessons 9 to 12 and 14). Your pair plans, builds, tests and comments a small library of micro:bit functions, then builds a new program with another pair’s library and gives them credit. One of you makes the copy and shares it. Due Fri Jan 29.' },
       lessons: [
         {
-          n: 1, title: 'Hello, micro:bit', key: 'g8-u1-l1', status: 'ready', about: ["Today you meet the micro:bit, a small computer with 25 LEDs, two buttons and sensors. You program it in MakeCode and test your code on the simulator before you download it to your real micro:bit.", "Every LED has an address, a pair of numbers (x, y). You will use those addresses to turn lights on and off, then make the buttons do something."],
+          n: 1, title: 'Hello, micro:bit', key: 'g8-u1-l1', status: 'ready', standards: ['6-8.PA.1', '6-8.CD.1'], about: ["Today you meet the micro:bit, a small computer with 25 LEDs, two buttons and sensors. You program it in MakeCode and test your code on the simulator before you download it to your real micro:bit.", "Every LED has an address, a pair of numbers (x, y). You will use those addresses to turn lights on and off, then make the buttons do something."],
           q: 'How does a micro:bit know which light to turn on?',
           blocks: [
             ['on-start', 'on start', 'Basic', 'Runs the blocks inside it one time, when the micro:bit turns on.'],
@@ -67,7 +67,7 @@ SITE.grades.push({
           ]
         },
         {
-          n: 2, title: 'Loops Inside Loops', key: 'g8-u1-l2', status: 'ready', last: "Last time, you met the micro:bit and MakeCode. You learned that every LED has a coordinate (x, y), and you used button events to light LEDs.", about: ["Lighting all 25 LEDs one at a time would take 25 plot blocks. A loop can do it with one.", "Today you use a loop to light a whole row, then put a loop inside another loop to cover the whole grid. You will also trace your code and check it in Debug mode."],
+          n: 2, title: 'Loops Inside Loops', key: 'g8-u1-l2', status: 'ready', standards: ['6-8.PA.1', '6-8.PA.2'], last: "Last time, you met the micro:bit and MakeCode. You learned that every LED has a coordinate (x, y), and you used button events to light LEDs.", about: ["Lighting all 25 LEDs one at a time would take 25 plot blocks. A loop can do it with one.", "Today you use a loop to light a whole row, then put a loop inside another loop to cover the whole grid. You will also trace your code and check it in Debug mode."],
           q: 'How can two loops work together to cover a whole grid?',
           blocks: [
             ['for-index', 'for [index] from 0 to [4]', 'Loops', 'Repeats the blocks inside it. index counts 0, 1, 2, 3, 4. Put a loop inside another loop to cover a grid.'],
@@ -102,7 +102,7 @@ SITE.grades.push({
           ]
         },
         {
-          n: 3, title: 'Two Conditions at Once', key: 'g8-u1-l3', status: 'ready', last: "Last time, you used a loop to repeat blocks and a nested loop to light all 25 LEDs. You also traced your code to see what it did each time it repeated.", about: ["What if you only want some of the LEDs to light? You need a condition, a question that is either true or false.", "Today you put an if block inside your nested loop so only some LEDs light. Then you join two conditions with or and and."],
+          n: 3, title: 'Two Conditions at Once', key: 'g8-u1-l3', status: 'ready', standards: ['6-8.PA.1'], last: "Last time, you used a loop to repeat blocks and a nested loop to light all 25 LEDs. You also traced your code to see what it did each time it repeated.", about: ["What if you only want some of the LEDs to light? You need a condition, a question that is either true or false.", "Today you put an if block inside your nested loop so only some LEDs light. Then you join two conditions with or and and."],
           q: 'How can a program check more than one thing before it acts?',
           blocks: [
             ['if-then', 'if [true] then', 'Logic', 'Runs the blocks inside it only when the condition is true.'],
@@ -139,7 +139,7 @@ SITE.grades.push({
           ]
         },
         {
-          n: 4, title: "Make It Move", key: 'g8-u1-l4', status: 'ready', last: "Last time, you put an if block inside your nested loop, so only some LEDs lit up. You also joined two conditions with or and and.", about: ["An animation is many pictures shown fast, one after another. Each picture is called a frame.", "Today you use a variable and the forever loop to make a dot slide across the micro:bit. Then you make it wrap around to the start and change how fast it moves."],
+          n: 4, title: "Make It Move", key: 'g8-u1-l4', status: 'ready', standards: ['6-8.PA.1', '6-8.PA.2'], last: "Last time, you put an if block inside your nested loop, so only some LEDs lit up. You also joined two conditions with or and and.", about: ["An animation is many pictures shown fast, one after another. Each picture is called a frame.", "Today you use a variable and the forever loop to make a dot slide across the micro:bit. Then you make it wrap around to the start and change how fast it moves."],
           q: "How do variables turn a picture into an animation?",
           blocks: [
             ['forever', 'forever', 'Basic', 'Repeats the blocks inside it again and again. Each time through is one frame.'],
@@ -179,7 +179,7 @@ SITE.grades.push({
           ]
         },
         {
-          n: 5, title: "Buttons and Choices", key: 'g8-u1-l5', status: 'ready', last: "Last time, you made an animation. Each time through forever was one frame, change x by 1 moved the dot, and an if block sent it back to the start.", about: ["A program can remember a choice. What it remembers right now is called its state, and a variable holds it.", "Today the buttons change a variable instead of drawing a picture, and an if/else block shows the right picture. Then you use the buttons to control the speed of your Lesson 4 dot."],
+          n: 5, title: "Buttons and Choices", key: 'g8-u1-l5', status: 'ready', standards: ['6-8.PA.1', '6-8.CD.1'], last: "Last time, you made an animation. Each time through forever was one frame, change x by 1 moved the dot, and an if block sent it back to the start.", about: ["A program can remember a choice. What it remembers right now is called its state, and a variable holds it.", "Today the buttons change a variable instead of drawing a picture, and an if/else block shows the right picture. Then you use the buttons to control the speed of your Lesson 4 dot."],
           q: "How can a program react to what the user does?",
           blocks: [
             ['if-else', 'if [ ] then … else', 'Logic', 'Runs the top part if the condition is true, and the else part if it is false.']
@@ -213,7 +213,7 @@ SITE.grades.push({
           ]
         },
         {
-          n: 6, title: 'Find the Bug', key: 'g8-u1-l6', status: 'ready', last: "Last time, you used buttons to change a program’s state, kept in a variable named mode. An if/else block showed one picture or the other, and the buttons changed your dot’s speed.", about: ["Every programmer writes bugs. A bug is a mistake that makes a program do the wrong thing, even though it still runs.", "Today you find and fix three bugs using a routine programmers use: predict, run, compare, change one thing, retest. You will write each bug in a bug log."],
+          n: 6, title: 'Find the Bug', key: 'g8-u1-l6', status: 'ready', standards: ['6-8.PA.2', '6-8.CD.2', '6-8.PA.4'], last: "Last time, you used buttons to change a program’s state, kept in a variable named mode. An if/else block showed one picture or the other, and the buttons changed your dot’s speed.", about: ["Every programmer writes bugs. A bug is a mistake that makes a program do the wrong thing, even though it still runs.", "Today you find and fix three bugs using a routine programmers use: predict, run, compare, change one thing, retest. You will write each bug in a bug log."],
           q: 'How do programmers find a mistake they can’t see?',
           review: {
             big: "Predict, run, compare, change one thing, retest.",
@@ -245,7 +245,7 @@ SITE.grades.push({
           ]
         },
         {
-          n: 7, title: 'Write It Once', key: 'g8-u1-l7', status: 'ready', last: "Last time, you fixed three bugs with the debug routine: predict, run, compare, change one thing, retest. One of them was an off-by-one bug, and you wrote each bug in a bug log.", about: ["When the same blocks show up in two places, a change means changing both. Miss one, and you have a bug.", "Today you put repeated blocks into a function. You define it once, call it from two buttons, and then change it in only one place."],
+          n: 7, title: 'Write It Once', key: 'g8-u1-l7', status: 'ready', standards: ['6-8.PA.1', '6-8.DI.1'], last: "Last time, you fixed three bugs with the debug routine: predict, run, compare, change one thing, retest. One of them was an off-by-one bug, and you wrote each bug in a bug log.", about: ["When the same blocks show up in two places, a change means changing both. Miss one, and you have a bug.", "Today you put repeated blocks into a function. You define it once, call it from two buttons, and then change it in only one place."],
           q: 'Why do programmers turn repeated code into a function?',
           blocks: [
             ['function', 'function [name]', 'Advanced › Functions', 'Defines a function: a group of blocks with a name. Click Make a Function… and type a name.'],
@@ -277,7 +277,7 @@ SITE.grades.push({
           ]
         },
         {
-          n: 8, title: 'Functions That Take Input', key: 'g8-u1-l8', status: 'ready', last: "Last time, you made a function named flashBox. You defined it once and called it from both buttons, so one change inside it changed both.", about: ["Your Lesson 7 function did the exact same thing every time you called it. What if you want the same steps with a small change, like lighting row 0 one time and row 4 the next?", "Today you give a function a parameter, a blank you fill in each time you call it. Then you build a function with two parameters."],
+          n: 8, title: 'Functions That Take Input', key: 'g8-u1-l8', status: 'ready', standards: ['6-8.PA.1'], last: "Last time, you made a function named flashBox. You defined it once and called it from both buttons, so one change inside it changed both.", about: ["Your Lesson 7 function did the exact same thing every time you called it. What if you want the same steps with a small change, like lighting row 0 one time and row 4 the next?", "Today you give a function a parameter, a blank you fill in each time you call it. Then you build a function with two parameters."],
           q: 'How can one function draw something different every time?',
           blocks: [
             ['function-param', 'function [name] [parameter]', 'Advanced › Functions', 'Makes a function with a parameter, a blank you fill in each time you call it. Click Make a Function…, then Number to add one.'],
@@ -313,9 +313,9 @@ SITE.grades.push({
         },
         {
           // Project days use the unit project's guide and registry row, so they open when the project opens.
-          n: 9, title: 'Plan the Library', key: 'g8-u1-project', status: 'ready', last: "Last time, you gave functions parameters. The argument in each call filled in the blank, so call drawRow [0] and call drawRow [4] lit different rows with the same function.", button: 'Open my project guide',
+          n: 9, title: 'Plan the Library', key: 'g8-u1-project', status: 'ready', standards: ['6-8.DI.1', '6-8.DI.4'], group: true, quiz: 'test', last: "Last time, you gave functions parameters. The argument in each call filled in the blank, so call drawRow [0] and call drawRow [4] lit different rows with the same function.", button: 'Open our project guide',
           q: 'What makes a function easy for someone else to use?',
-          about: ['Today you start the Function Library project. It uses one project guide for all five project days, the same one you open from the Unit 1 page.', 'Day 1: pick a theme with your partner, plan 3 or 4 functions (name, parameters, what it does, an example call) and write pseudocode for one of them. Show your plan to your teacher.'],
+          about: ['Today you start the Function Library project. It uses one project guide for all five project days. One of you makes the copy and types in your partner’s email, and you both type in it.', 'Day 1: pick a theme with your partner, plan 3 or 4 functions (name, parameters, what it does, an example call) and write pseudocode for one of them. Show your plan to your teacher.'],
           review: {
             big: 'Plan first. A clear name and a clear example call make a function easy for anyone to use.',
             text: [
@@ -331,7 +331,7 @@ SITE.grades.push({
         },
         {
           // Project days use the unit project's guide and registry row, so they open when the project opens.
-          n: 10, title: 'Build the Library', key: 'g8-u1-project', status: 'ready', last: "Last class, you planned your library: its theme, 3 or 4 functions with their names, parameters and example calls, and pseudocode for one of them.", button: 'Open my project guide',
+          n: 10, title: 'Build the Library', key: 'g8-u1-project', status: 'ready', standards: ['6-8.PA.1', '6-8.PA.4', '6-8.CD.2'], group: true, quiz: 'test', last: "Last class, you planned your library: its theme, 3 or 4 functions with their names, parameters and example calls, and pseudocode for one of them.", button: 'Open our project guide',
           q: 'How do you turn a plan into working functions?',
           about: ['Open the same Function Library project guide you used on Day 1. Your plan is still there.', 'Day 2: build one function at a time, test it right away and add a comment to it. Then build a demo that calls every function.'],
           resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Build your library in one project. Functions are under Advanced › Functions.' }, CODE_COACH],
@@ -350,7 +350,7 @@ SITE.grades.push({
         },
         {
           // Project days use the unit project's guide and registry row, so they open when the project opens.
-          n: 11, title: 'Test the Library', key: 'g8-u1-project', status: 'ready', last: "Last class, you built your library one function at a time, tested each one right away and added a comment to it. Then you built a demo that calls every function.", button: 'Open my project guide',
+          n: 11, title: 'Test the Library', key: 'g8-u1-project', status: 'ready', standards: ['6-8.PA.2'], group: true, quiz: 'test', last: "Last class, you built your library one function at a time, tested each one right away and added a comment to it. Then you built a demo that calls every function.", button: 'Open our project guide',
           q: 'How do you know a function works for every input?',
           about: ['Open the same Function Library project guide one more time.', 'Day 3: write 3 test cases for each function, including an edge case. Fill in what you expect before you run each one, then fix anything that fails and test it again.'],
           resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Run each test case in the simulator, then on your micro:bit.' }, CODE_COACH],
@@ -371,7 +371,7 @@ SITE.grades.push({
         },
         {
           // Project days use the unit project's guide and registry row, so they open when the project opens.
-          n: 12, title: 'Swap and Credit', key: 'g8-u1-project', status: 'ready', last: "Last class, you tested every function with test cases, writing what you expected before you ran each one. You included edge cases and fixed anything that failed.", button: 'Open my project guide',
+          n: 12, title: 'Swap and Credit', key: 'g8-u1-project', status: 'ready', standards: ['6-8.PA.3', '6-8.IC.1', '6-8.PA.4'], group: true, quiz: 'test', last: "Last class, you tested every function with test cases, writing what you expected before you ran each one. You included edge cases and fixed anything that failed.", button: 'Open our project guide',
           q: 'How do programmers build on each other’s code fairly?',
           about: ['Open the same Function Library project guide.', 'Day 4: trade share links with another pair. Build a new program with their library using only their comments, give them credit in a comment, and give them feedback on their comments.'],
           resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: 'Open the other pair’s share link and click Edit Code to make your own copy.' }, CODE_COACH],
@@ -389,14 +389,13 @@ SITE.grades.push({
           },
           finish: ['Day 4: Question 8 has whose library you used, your new program’s share link, what it does and your credit line.', 'Day 4: Question 9 gives the other pair feedback on their comments.']
         },
-// (Lesson 13 goes here, from g8-u1-l13.js.),
         {
-          n: 13, title: 'Same Program, Typed Code', key: 'g8-u1-l13', status: 'ready', last: "Last class, you traded libraries with another pair and built a new program using only their comments. You gave them credit in a comment and gave them feedback.", about: ["Since Lesson 1, you’ve written code by dragging blocks. Most programmers type their code instead, and MakeCode can show the same program either way.", "Today you open your Lesson 4 program, switch it from Blocks to JavaScript and match each block to a line of typed code. Then you change the program by typing and learn about syntax."],
+          n: 13, title: 'Same Program, Typed Code', key: 'g8-u1-l13', status: 'ready', standards: ['6-8.PA.1'], quiz: 'test', last: "Last class, you traded libraries with another pair and built a new program using only their comments. You gave them credit in a comment and gave them feedback.", about: ["Since Lesson 1, you’ve written code by dragging blocks. Most programmers type their code instead, and MakeCode can show the same program either way.", "Today you paste your Lesson 4 program into MakeCode as JavaScript and match each block to a line of typed code. Then you change the program by typing and learn about syntax."],
           q: 'What changes, and what stays the same, when blocks become text?',
           review: {
             big: "Blocks and typed code are two ways to write the same program.",
             text: [
-              "You opened your Lesson 4 program and switched MakeCode from Blocks to <b>JavaScript</b>, a typed programming language. Every block became a line of <b>typed code</b>, in the same order. plot x [x] y [2] became led.plot(x, 2): the drawer, the block, then the blanks inside ( ) with a comma between them. The { and } marks show what is inside forever and if.",
+              "You opened your Lesson 4 program as <b>JavaScript</b>, a typed programming language. Every block became a line of <b>typed code</b>, in the same order. plot x [x] y [2] became led.plot(x, 2): the drawer, the block, then the blanks inside ( ) with a comma between them. The { and } marks show what is inside forever and if.",
               "Then you changed the program by typing. Changing 200 to 50 changed the pause block too, so typed code and blocks are the same program. When you deleted a ) on purpose, MakeCode showed a red line. That’s a <b>syntax</b> error: typed code has spelling and punctuation rules that blocks handle for you."
             ],
             words: [
@@ -405,11 +404,13 @@ SITE.grades.push({
               ["syntax", "The spelling and punctuation rules of typed code.", "Every ( needs a matching )"]
             ]
           },
-          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: "Open your L4 Move project and use the switch at the top to go between Blocks and JavaScript." }, CODE_COACH],
+          resources: [{ title: 'MakeCode for micro:bit', url: 'https://makecode.microbit.org', text: "Start a new project. Use the switch at the top to go between Blocks and JavaScript." }, CODE_COACH],
+          // Pasted into a new project, because Lesson 5 changed everyone's own L4 Move (it uses a speed variable now).
+          code: { title: 'Code to copy', text: 'This is your Lesson 4 program, typed. Your guide tells you when to copy it.', lines: 'let x = 0\nbasic.forever(function () {\n    basic.clearScreen()\n    led.plot(x, 2)\n    basic.pause(200)\n    x += 1\n    if (x > 4) {\n        x = 0\n    }\n})' },
           plan: ["Warm-up: Two Ways to Say It", "Read This First: Blocks Become Text", "Part 1: Match Blocks to Lines", "Part 2: Type a Change", "Wrap Up"],
           checks: [{
             label: "Check: Blocks to Lines", when: "after Questions 2 and 3",
-            html: "<table><tr><th>Block</th><th>JavaScript</th></tr><tr><td>set x to [0]</td><td>let x = 0</td></tr><tr><td>clear screen</td><td>basic.clearScreen()</td></tr><tr><td>plot x [x] y [2]</td><td>led.plot(x, 2)</td></tr><tr><td>pause (ms) [200]</td><td>basic.pause(200)</td></tr><tr><td>change x by [1]</td><td>x += 1</td></tr><tr><td>if [x &gt; 4] then</td><td>if (x &gt; 4) {</td></tr></table><p><b>{ and }</b> mark where the inside of a block starts and stops. Everything between them runs inside forever (or inside the if). If you added speed in Lesson 5, your pause line says basic.pause(speed). If yours is different, add one sentence saying what you see now.</p>"
+            html: "<table><tr><th>Block</th><th>JavaScript</th></tr><tr><td>set x to [0]</td><td>let x = 0</td></tr><tr><td>clear screen</td><td>basic.clearScreen()</td></tr><tr><td>plot x [x] y [2]</td><td>led.plot(x, 2)</td></tr><tr><td>pause (ms) [200]</td><td>basic.pause(200)</td></tr><tr><td>change x by [1]</td><td>x += 1</td></tr><tr><td>if [x &gt; 4] then</td><td>if (x &gt; 4) {</td></tr></table><p><b>{ and }</b> mark where the inside of a block starts and stops. Everything between them runs inside forever (or inside the if). If yours is different, add one sentence saying what you see now.</p>"
           }, {
             label: "Check: Type a Change", when: "after Question 4",
             html: "<p><b>led.plot(x, 2) → led.plot(2, x):</b> the plot block now says plot x [2] y [x], and the dot moves <b>down</b> the middle column instead of across the middle row.</p><p><b>Deleting a ):</b> MakeCode shows a red squiggly line where the problem is, and it can’t turn the code back into blocks until you fix it. That’s a syntax error. If yours is different, add one sentence saying what you see now.</p>"
@@ -423,9 +424,9 @@ SITE.grades.push({
         },
         {
           // Project days use the unit project's guide and registry row, so they open when the project opens.
-          n: 14, title: 'Library Showcase', key: 'g8-u1-project', status: 'ready', last: "Last time, you switched your Lesson 4 program from blocks to JavaScript and saw that blocks and typed code are the same program. Before that, you swapped libraries with another pair and gave them credit.", button: 'Open my project guide',
+          n: 14, title: 'Library Showcase', key: 'g8-u1-project', status: 'ready', standards: ['6-8.PA.4', '6-8.PA.2'], group: true, quiz: 'test', last: "Last time, you looked at your Lesson 4 program in JavaScript and saw that blocks and typed code are the same program. Before that, you swapped libraries with another pair and gave them credit.", button: 'Open our project guide',
           q: 'What makes a library worth sharing?',
-          about: ['Open the same Function Library project guide for the last time.', 'Day 5: demo your library, show your test table and one bug you fixed, and visit two other pairs. Then write your own reflection and check your work against the rubric at the end of the guide.'],
+          about: ['Open the same Function Library project guide for the last time.', 'Day 5: demo your library, show your test table and one bug you fixed, and visit two other pairs. Then each of you writes your own reflection, and you check your work against the rubric at the end of the guide.'],
           review: {
             big: 'A library is worth sharing when it works, it’s tested, and the comments let anyone use it.',
             text: [
@@ -437,7 +438,7 @@ SITE.grades.push({
               ['reflection', 'Thinking back on your work: what you did, why, and what you’d change.', '“I added a speed parameter because…”']
             ]
           },
-          finish: ['Day 5: Question 10 has feedback from at least two visitors. Question 11 is your own reflection.', 'Every item in Before You Finish is checked, and you checked your project against the rubric.']
+          finish: ['Day 5: Question 10 has feedback from at least two visitors. Question 11 has a reflection from each of you.', 'Every item in Before You Finish is checked, and you checked your project against the rubric.']
         }
       ]
     },
@@ -526,5 +527,5 @@ SITE.grades.push({
     ['Quizzes and checkpoints', '25%', 'Short quizzes about every five lessons, and capstone milestones such as the survey, plan, prototype and user test']
   ],
   needs: ['A class Chromebook (they stay in our room, so there’s nothing to bring)', 'Your school Google account', 'Your class Code.org account, which your teacher sets up for you', 'A willingness to try things, get them wrong and try again'],
-  ai: 'You will not use AI chatbots in this course. In Unit 2 you will train your own machine learning model in Code.org’s AI Lab, build it into an app, and test who it works for and who it fails. In CFDA you will learn how AI tools like Gemini work and use them in every unit.'
+  ai: 'You won’t use open AI chatbots in this course. In Unit 1 you can use the Code Coach, a Gem your teacher made, for hints and practice. It won’t write your code for you. In Unit 2 you will train your own machine learning model in Code.org’s AI Lab, build it into an app, and test who it works for and who it fails. In CFDA you will learn how AI tools like Gemini work and use them in every unit.'
 });
