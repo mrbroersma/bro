@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Test apps and devices the way a designer does.">
+<title>App Tester · Computer Science</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/site.css">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  :root{--main:#2E7D32;--light:#E5F2E5;--dark:#16361A}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .tabs button,.pick button{font:600 16px Inter,Arial;padding:9px 15px;border-radius:10px;border:2px solid var(--main);background:#fff;color:var(--main);cursor:pointer}
+  .tabs button[aria-selected=true],.pick button[aria-pressed=true]{background:var(--main);color:#fff}
+  .pick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+  .lab{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}.lab>div{flex:1 1 320px;min-width:0}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:14px 0}
+  .c{border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+  .c .e{font-size:34px;line-height:1}.c b{font-family:Lexend,Arial}.c small{color:#4A4F5E;font-size:15px}.c .pick{margin:auto 0 0}.c .pick button{padding:7px 11px;font-size:15px}
+  .c.ok{border-color:#2E8B57;background:#F1F8F3}.c.no{border-color:#D99A00;background:#FFF9EA}
+  .msg{background:var(--light);border-radius:10px;padding:10px 14px;margin:10px 0}
+  .set{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}.set small{color:#4A4F5E;font-size:15px}.set button{min-width:96px;font:600 15px Inter,Arial;padding:8px 12px;border-radius:20px;border:2px solid var(--main);background:#fff;color:var(--main);cursor:pointer}.set button.open{background:var(--main);color:#fff}
+  .see li{margin:5px 0}
+  .bar{display:grid;grid-template-columns:90px 1fr 48px;gap:10px;align-items:center;margin:6px 0;font-weight:600}.bar i{display:block;height:18px;border-radius:5px;background:var(--main)}
+  .post{border:2px solid var(--line);border-radius:14px;padding:14px;max-width:420px}.post .ph{background:var(--light);border-radius:10px;font-size:60px;text-align:center;padding:20px}
+  svg.map{width:100%;max-width:440px;display:block;margin:auto}svg.map path{stroke:#fff;stroke-width:1;cursor:pointer}svg.map path.on{stroke:#1F2A44;stroke-width:3.5}
+  .key{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;font-size:15px}.key i{display:inline-block;width:18px;height:18px;border-radius:4px;vertical-align:-3px;margin-right:5px}
+  select{font:600 17px Inter,Arial;padding:9px;border:2px solid var(--main);border-radius:10px;max-width:100%}
+  label{font-weight:600;display:block;margin:12px 0 4px}.bignum{font:700 34px Lexend,Arial;color:var(--main)}
+  .phone{width:300px;max-width:100%;margin:0 auto;border:12px solid #2b2f36;border-radius:28px;background:#fff;min-height:430px;padding:14px;box-sizing:border-box;font-family:Inter,Arial}
+  .phone.a{font-size:11px;color:#b9bdc4}.phone.a h3{font:400 12px Arial;color:#c9ccd2;margin:0 0 8px}.phone.a .g{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}.phone.a button{font:400 11px Arial;padding:5px 2px;border:1px solid #e2e4e8;background:#fafafa;color:#a9adb5;cursor:pointer}
+  .phone.b h3{font:700 22px Lexend,Arial;margin:0 0 10px;color:#16361A}.phone.b button{display:block;width:100%;font:600 18px Inter,Arial;padding:12px;margin:8px 0;border-radius:10px;border:2px solid #2E7D32;background:#fff;color:#1F5522;cursor:pointer}.phone.b button.go{background:#2E7D32;color:#fff}.phone.b .o{background:#E5F2E5;border-radius:10px;padding:10px;min-height:44px;color:#1B2A1E}
+  .mw{background:#30343b;border-radius:14px;padding:16px;max-width:340px;margin:0 auto}.mw .d{background:#0b1410;color:#6CF29A;font:700 34px "Courier New",monospace;text-align:right;padding:8px 14px;border-radius:8px;min-height:44px}.mw .g{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.mw button{font:600 14px Arial;padding:11px 2px;border-radius:7px;border:1px solid #555b66;background:#454b55;color:#dfe3e8;cursor:pointer}
+  .try{font-size:26px;padding:18px;border-radius:12px;text-align:center;border:1px solid var(--line)}.try small{display:block;font-size:15px;margin-top:8px}
+  input.rgb{font:600 17px Inter,Arial;padding:9px;border:2px solid var(--main);border-radius:10px;width:100%;max-width:280px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<script src="/menu.js"></script>
+<script src="/shared/site.js" data-header="compact"></script>
+<main id="app" tabindex="-1">
+  <div class="hero"><div class="eyebrow">Grade 7 · Unit 5</div><h1>App Tester</h1><div class="q">Test like a designer. Nothing you click is saved. Your guide tells you which tab to use.</div></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="card" id="panel"></div>
+</main>
+<script src="tester.js"></script>
+</body>
+</html>
