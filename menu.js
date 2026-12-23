@@ -959,79 +959,79 @@ window.MENU = {
    "n": 2,
    "title": "Machines That Learn",
    "color": "#5B3FA0",
-   "draft": true,
+   "draft": false,
    "url": "/cs/#/g8/u2",
    "lessons": [
     {
      "n": 1,
      "title": "Teach the Computer",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u2/l1"
     },
     {
      "n": 2,
      "title": "Choose the Data",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u2/l2"
     },
     {
      "n": 3,
      "title": "Train and Test",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u2/l3"
     },
     {
      "n": 4,
      "title": "More and Better Data",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u2/l4"
     },
     {
      "n": 5,
      "title": "Who Does It Fail?",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u2/l5"
     },
     {
      "n": 6,
      "title": "A Model in an App",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u2/l6"
     },
     {
      "n": 7,
      "title": "Project: Plan the App",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u2/l7"
     },
     {
      "n": 8,
      "title": "Project: Collect Your Data",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u2/l8"
     },
     {
      "n": 9,
      "title": "Project: Train Your Model",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u2/l9"
     },
     {
      "n": 10,
      "title": "Project: Build the App",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u2/l10"
     },
     {
      "n": 11,
      "title": "Project: Test With New People",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u2/l11"
     },
     {
      "n": 12,
      "title": "Project: Share and Reflect",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u2/l12"
     }
    ]
