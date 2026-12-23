@@ -4,17 +4,16 @@
 //   draft: true = an outline only, nothing made yet.
 window.PARTS = [
   { title: "Was Something New Made?", question: "How do we know when something new was made?", standards: "MS-PS1-2", length: "7 classes, then a quiz",
-    slides: "1Ki6VtEd6B4TYI_PFPWJYC9aKRbpFEuczjGrUqGcauy0", packet: "16sSYwrnWjvwP8htIHFVr5qUqH8PZCauldCy86vRAS9c",
-    guide: "sci8-u3-p1", groupLab: "sci8-u3-p1-lab",
+    slides: "12o8XaveArNK6UUijuemDfqEVZzibS7-7sTuLBbLQzew", packet: "1wgNFR5oeuTOaQDxSVBXWCBOJZlwfihwvxCe2v-oPci4",
     targets: ["Use evidence to decide if a chemical reaction happened.", "Tell a physical change from a chemical change.", "Name the reactants and products in a reaction."],
     days: [
-      { title: "Two Bags", kind: "Demo + notes", do: "Watch two bags. Decide which one has something new in it. Then start Notes 1.", out: ["Notes Sheet (1-3)", "Chromebook, closed"], slide: 2, use: ["slides", "guide"] },
-      { title: "Clue or Not?", kind: "Notes + practice", do: "Finish Notes 1 and learn five signs of a reaction. Then decide which signs are real evidence.", out: ["Notes Sheet (1-3)", "Chromebook"], slide: 7, use: ["slides", "guide"] },
-      { title: "The Statue That Changed Color", kind: "Reading", do: "Read about the Statue of Liberty. Find evidence that a new substance formed.", out: ["Reading (1-2)", "Chromebook"], slide: 13, use: ["slides", "guide"] },
-      { title: "You Sort It!", kind: "Notes + practice", do: "Take Notes 2. Then sort changes into physical and chemical, and give your reasons.", out: ["Notes Sheet (1-4)", "Chromebook"], slide: 17, use: ["slides", "guide"] },
-      { title: "Same Stuff or New Stuff?", kind: "Lab", do: "Run three tests and write your data on paper. After cleanup, your group makes one digital copy.", out: ["Lab pages (1-5, 1-6)", "Goggles", "Chromebook, closed until cleanup is done"], slide: 24, use: ["slides", "groupLab"] },
-      { title: "Explain It", kind: "Writing + notes", do: "Use your group’s data to explain what happened. Then take Notes 3.", out: ["Notes Sheet (1-4)", "Chromebook"], slide: 28, use: ["slides", "groupLab", "guide"] },
-      { title: "Fix-It Day", kind: "Catch up", do: "Check what you know, get help and finish anything you’re missing.", out: ["Notes Sheet", "Chromebook"], slide: 34, use: ["slides", "guide"] },
+      { title: "Two Bags", kind: "Demo + notes", do: "Watch two bags. Decide which one has something new in it. Then start Notes 1.", out: ["Two Bags (1-2)", "Notes Sheet (1-3)"], slide: 2, use: ["slides"] },
+      { title: "Clue or Not?", kind: "Notes + practice", do: "Finish Notes 1 and learn five signs of a reaction. Then decide which signs are real evidence.", out: ["Notes Sheet (1-3)", "Clue or Not? (1-5)"], slide: 7, use: ["slides"] },
+      { title: "The Statue That Changed Color", kind: "Reading", do: "Read about the Statue of Liberty. Find evidence that a new substance formed.", out: ["Reading (1-7)", "Reading Questions (1-8)"], slide: 13, use: ["slides"] },
+      { title: "You Sort It!", kind: "Notes + practice", do: "Take Notes 2. Then sort changes into physical and chemical, and give your reasons.", out: ["Notes Sheet (1-4)", "You Sort It! (1-6)"], slide: 17, use: ["slides"] },
+      { title: "Same Stuff or New Stuff?", kind: "Lab", do: "Run three tests and write your data on your Lab Sheet.", out: ["Directions (1-9)", "Lab Sheet (1-11)", "Goggles"], slide: 24, use: ["slides"] },
+      { title: "Explain It", kind: "Writing + notes", do: "Use your data to explain what happened. Then take Notes 3.", out: ["Lab Sheet (1-12)", "Notes Sheet (1-4)", "Practice (1-6)"], slide: 28, use: ["slides"] },
+      { title: "Fix-It Day", kind: "Catch up", do: "Check what you know, get help and finish anything you’re missing.", out: ["Fix-It Day (1-10)", "Notes Sheet", "Lab Sheet"], slide: 34, use: ["slides"] },
       { title: "Quiz 1", kind: "Quiz", do: "The quiz is at the start of class. You can use your Notes Sheet and nothing else. Then we start Part 2.", out: ["Notes Sheet only"], use: [] }
     ],
     vocab: [["Chemical reaction", "Substances rearrange their atoms and form one or more new substances."], ["Precipitate", "A solid that forms when two liquids are mixed."],
