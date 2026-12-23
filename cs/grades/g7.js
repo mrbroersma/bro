@@ -146,6 +146,7 @@ SITE.grades.push({
       n: 4, title: 'Your Digital Footprint', theme: 'orange',
       question: 'What should be public, what should stay private, and who decides?',
       blurb: 'Look at the choices you make online: your digital footprint, privacy settings, why many apps require you to be 13, and who doesn’t have reliable internet at home.',
+      slides: 'https://docs.google.com/presentation/d/1MYsSEHE1WIJ1xKNbG8BAJdY0_ZgPslZJcBU9I5Uab4g/edit?usp=sharing',
       project: { key: 'g7-u4-project', title: 'First Phone Guide', status: 'ready',
         text: 'Your team makes a short slideshow for fifth graders and their families about getting a first phone or account.' },
       lessons: [
