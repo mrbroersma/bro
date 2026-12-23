@@ -654,7 +654,7 @@ window.MENU = {
    "n": 4,
    "title": "Your Digital Footprint",
    "color": "#B5520F",
-   "draft": true,
+   "draft": false,
    "url": "/cs/#/g7/u4",
    "lessons": [
     {
@@ -689,7 +689,7 @@ window.MENU = {
     },
     {
      "n": 6,
-     "title": "Who's Left Out?",
+     "title": "Who’s Left Out?",
      "built": true,
      "url": "/cs/#/g7/u4/l6"
     },
