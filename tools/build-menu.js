@@ -18,6 +18,9 @@ out.cfda=d.__C.units.map(u=>({n:u.n,title:u.title,color:u.colors&&u.colors.main,
 // Science
 const sw={};const SCI=path.join(__dirname,'..','science');let s=run([SCI+'/units.js'],{...stub,window:sw});
 out.sci8=sw.UNITS.map(u=>{const mf=SCI+`/units/${u.slug}/materials.js`;const has=fs.existsSync(mf)&&/\d+\s*:/.test(fs.readFileSync(mf,'utf8'));
+ const pf=SCI+`/units/${u.slug}/parts.js`;   // a unit laid out in parts lists its parts instead of the old topics
+ if(fs.existsSync(pf)){const pw={};run([pf],{...stub,window:pw});
+  return {n:u.num,title:u.title,color:sw.SUBJECTS[u.subject].color,url:`/science/units/${u.slug}/`,lessons:pw.PARTS.map((p,i)=>({n:i+1,title:p.title,built:!p.draft,url:`/science/units/${u.slug}/part.html?p=${i+1}`}))};}
  return {n:u.num,title:u.title,color:sw.SUBJECTS[u.subject].color,url:`/science/units/${u.slug}/`,lessons:u.topics.map((t,i)=>({n:i+1,title:t,built:has,url:has?`/science/units/${u.slug}/topic.html?t=${i+1}`:`/science/units/${u.slug}/`}))}});
 fs.writeFileSync(OUT,'window.MENU = '+JSON.stringify(out,null,1)+';\n');
 for(const k in out)console.log(k,out[k].map(u=>u.n+':'+u.lessons.length).join(' '));

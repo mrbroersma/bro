@@ -2042,69 +2042,27 @@ window.MENU = {
    "lessons": [
     {
      "n": 1,
-     "title": "Evidence of Chemical Change",
+     "title": "Was Something New Made?",
      "built": true,
-     "url": "/science/units/unit-3/topic.html?t=1"
+     "url": "/science/units/unit-3/part.html?p=1"
     },
     {
      "n": 2,
-     "title": "Physical vs. Chemical Changes",
+     "title": "Where Do the Atoms Go?",
      "built": true,
-     "url": "/science/units/unit-3/topic.html?t=2"
+     "url": "/science/units/unit-3/part.html?p=2"
     },
     {
      "n": 3,
-     "title": "Reactants & Products",
+     "title": "What Does Heat Do to Particles?",
      "built": true,
-     "url": "/science/units/unit-3/topic.html?t=3"
+     "url": "/science/units/unit-3/part.html?p=3"
     },
     {
      "n": 4,
-     "title": "Conservation of Mass",
+     "title": "Can We Build a Pack That Heats or Cools?",
      "built": true,
-     "url": "/science/units/unit-3/topic.html?t=4"
-    },
-    {
-     "n": 5,
-     "title": "Balancing Reactions (Intro)",
-     "built": true,
-     "url": "/science/units/unit-3/topic.html?t=5"
-    },
-    {
-     "n": 6,
-     "title": "Thermal Energy",
-     "built": true,
-     "url": "/science/units/unit-3/topic.html?t=6"
-    },
-    {
-     "n": 7,
-     "title": "States of Matter",
-     "built": true,
-     "url": "/science/units/unit-3/topic.html?t=7"
-    },
-    {
-     "n": 8,
-     "title": "Heating & Cooling Curves",
-     "built": true,
-     "url": "/science/units/unit-3/topic.html?t=8"
-    },
-    {
-     "n": 9,
-     "title": "Endothermic & Exothermic Reactions",
-     "built": true,
-     "url": "/science/units/unit-3/topic.html?t=9"
-    },
-    {
-     "n": 10,
-     "title": "Unit Review",
-     "built": true,
-     "url": "/science/units/unit-3/topic.html?t=10"
-    },
-    {
-     "n": 11,
-     "title": "Unit Assessment",
-     "built": true,
-     "url": "/science/units/unit-3/topic.html?t=11"
+     "url": "/science/units/unit-3/part.html?p=4"
     }
    ]
   },
