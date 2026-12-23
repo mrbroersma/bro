@@ -70,7 +70,7 @@ window.UNITS = [
     num: 2, slug: "unit-2", subject: "physical",
     title: "Matter, Atoms, and Molecules",
     weeks: "Weeks 4–9",
-    standards: ["MS-PS1-1", "MS-PS1-4"],
+    standards: ["MS-PS1-1"],
     targets: [
       "I can describe the structure of atoms and identify their components.",
       "I can distinguish between elements, compounds, and mixtures.",
@@ -87,7 +87,7 @@ window.UNITS = [
     num: 3, slug: "unit-3", subject: "physical",
     title: "Chemical Reactions & Energy",
     weeks: "Weeks 10–15",
-    standards: ["MS-PS1-2", "MS-PS1-3", "MS-PS1-5", "MS-PS1-6"],
+    standards: ["MS-PS1-2", "MS-PS1-3", "MS-PS1-4", "MS-PS1-5", "MS-PS1-6", "MS-ETS1-1", "MS-ETS1-2", "MS-ETS1-3", "MS-ETS1-4"],
     targets: [
       "I can identify evidence that a chemical reaction has occurred.",
       "I can explain how atoms are rearranged during chemical reactions.",
