@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Part · Unit 3 · 8th Grade Science</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&display=swap">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <style>
+    .vocab { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+    .vocab div { background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--c, var(--blue)); border-radius: 8px; padding: 10px 14px; }
+    .vocab dt { font-family: var(--head); font-weight: 700; color: var(--cd, var(--navy)); font-size: 1.05rem; }
+    .vocab dd { margin: 2px 0 0; font-size: .95rem; color: #3A475C; line-height: 1.4; }
+    .info { margin: 8px 0 0; font-size: .95rem; opacity: .9; }
+    .days { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .day { display: grid; grid-template-columns: 76px 1fr; gap: 16px; background: var(--bg); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 12px; padding: 14px 16px; }
+    .day-n { font-family: var(--head); font-weight: 700; font-size: 1.15rem; color: var(--c); white-space: nowrap; }
+    .day h3 { font-family: var(--head); font-size: 1.15rem; margin: 0; color: var(--cd); }
+    .day-kind { display: inline-block; margin-left: 10px; font-size: .75rem; font-weight: 600; color: var(--c); border: 1px solid var(--c); border-radius: 999px; padding: 1px 9px; vertical-align: middle; }
+    .day p { margin: 6px 0 0; } .day .day-out { font-size: .92rem; color: #3A475C; } .day .mbtns { margin-top: 10px; }
+    .day.quiz { border-left-color: #2E6B4F; } .day.quiz .day-n { color: #2E6B4F; }
+    @media (max-width: 560px) { .day { grid-template-columns: 1fr; gap: 4px; } }
+  </style>
+</head>
+<body data-unit="3">
+  <script src="/menu.js"></script>
+  <script src="/shared/site.js" data-header="compact" data-here="sci8"></script>
+  <main class="wrap topic-page sub-main">
+    <div class="hero-unit">
+      <p class="hero-eyebrow" id="eyebrow"></p>
+      <h1 id="title"></h1>
+      <p class="q" id="goal"></p>
+      <p class="info" id="info"></p>
+    </div>
+    <p class="panel" id="draft-note" hidden><b>Draft:</b> this is only an outline. Nothing is made for this part yet.</p>
+    <section class="panel" id="mat-panel"><h2>Everything for this part</h2><div class="mbtns big" id="materials"></div></section>
+    <section class="panel"><h2>Day by day</h2><ol class="days" id="days"></ol></section>
+    <section class="panel" id="targets-panel" hidden><h2>By the end of this part</h2><ul class="learn" id="targets"></ul></section>
+    <section class="panel" id="vocab-panel" hidden><h2>Key words</h2><dl class="vocab" id="vocab"></dl></section>
+    <p class="verse-line" id="verse" hidden></p>
+    <nav class="topic-nav" id="nav"></nav>
+    <p class="back-link"><a href="./">← All of Unit 3</a></p>
+  </main>
+  <footer class="site-footer"><div class="wrap">DeMotte Christian School • 8th Grade Science</div></footer>
+  <script src="../../units.js"></script>
+  <script src="parts.js"></script>
+  <script src="../../part-page.js"></script>
+</body>
+</html>

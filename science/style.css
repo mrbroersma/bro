@@ -110,6 +110,8 @@ h2 { font-family: var(--head); color: var(--navy); font-size: 1.6rem; margin: 0 
 .mbtn.classroom .sub { color: rgba(255,255,255,.8); }
 .mbtn.guide { background: var(--gold); border-color: var(--gold); color: #3A2A00; }
 .mbtn.guide .sub { color: #5C4500; }
+.mbtn.guide.locked { background: #F3F4F6; border-color: #C9CDD6; color: #4A4F5E; }
+.mbtn.guide.locked .sub { color: #4A4F5E; }
 .mbtn.guide.off { background: #F1F3F6; border-color: var(--line); color: var(--muted); cursor: default; }
 .mbtn.guide.off .sub { color: var(--muted); }
 .mbtn.guide.off:hover { transform: none; box-shadow: none; }

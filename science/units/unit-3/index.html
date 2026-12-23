@@ -7,6 +7,16 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&display=swap">
   <link rel="stylesheet" href="../../style.css">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <style>
+    .part-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .part-card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; background: var(--bg); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 12px; padding: 16px; }
+    .part-card:hover, .part-card:focus-visible { box-shadow: 0 4px 12px rgba(13,43,94,.14); }
+    .part-card b { font-family: var(--head); font-size: 1.2rem; line-height: 1.2; color: var(--cd); }
+    .part-card.draft { border-top-color: #9AA3B5; border-style: solid dashed dashed; }
+    .part-num { font-weight: 700; font-size: .85rem; color: var(--c); } .draft .part-num { color: var(--muted); }
+    .part-len { margin-top: auto; font-size: .85rem; color: var(--muted); }
+    .old-topics summary { cursor: pointer; font-weight: 700; color: var(--cd); } .old-topics[open] summary { margin-bottom: 14px; }
+  </style>
 </head>
 <body data-unit="3">
   <!-- Site header and class toolbar (shared/) -->
@@ -19,19 +29,25 @@
       <p class="q" id="weeks"></p>
     </div>
     <section class="panel">
+      <h2>The parts of this unit</h2>
+      <div class="part-grid" id="parts"></div>
+    </section>
+    <section class="panel">
       <h2>Learning Targets</h2>
       <ol class="targets" id="targets"></ol>
     </section>
-    <section class="panel">
-      <h2>Topics</h2>
-      <p class="soon" id="soon">Lessons, slides, and materials will be posted here.</p>
+    <details class="panel old-topics">
+      <summary>Old layout: the 11 topic pages</summary>
+      <p class="soon" id="soon"></p>
       <ul class="topic-list" id="topics"></ul>
-    </section>
+    </details>
     <p class="back-link"><a href="../../">← All 8th Grade Science units</a></p>
   </main>
   <footer class="site-footer"><div class="wrap">DeMotte Christian School • 8th Grade Science</div></footer>
   <script src="../../units.js"></script>
   <script src="materials.js"></script>
   <script src="../../unit-page.js"></script>
+  <script src="parts.js"></script>
+  <script src="../../part-page.js"></script>
 </body>
 </html>
