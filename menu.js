@@ -1145,151 +1145,151 @@ window.MENU = {
    "n": 4,
    "title": "Capstone: Smart School Device",
    "color": "#B5520F",
-   "draft": true,
+   "draft": false,
    "url": "/cs/#/g8/u4",
    "lessons": [
     {
      "n": 1,
      "title": "Find a Real Problem",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l1"
     },
     {
      "n": 2,
      "title": "Ask the People Who Have It",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l2"
     },
     {
      "n": 3,
      "title": "Define the Problem",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l3"
     },
     {
      "n": 4,
      "title": "Brainstorm Devices",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l4"
     },
     {
      "n": 5,
      "title": "Pick and Pitch",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l5"
     },
     {
      "n": 6,
      "title": "Plan With a Flowchart",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l6"
     },
     {
      "n": 7,
      "title": "Plan With Pseudocode",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l7"
     },
     {
      "n": 8,
      "title": "Privacy and Consent",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l8"
     },
     {
      "n": 9,
      "title": "Build: Sense",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l9"
     },
     {
      "n": 10,
      "title": "Build: Decide",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l10"
     },
     {
      "n": 11,
      "title": "Build: Send by Radio",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l11"
     },
     {
      "n": 12,
      "title": "Build: Receive and Show",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l12"
     },
     {
      "n": 13,
      "title": "Write a Test Plan",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l13"
     },
     {
      "n": 14,
      "title": "Security Check",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l14"
     },
     {
      "n": 15,
      "title": "Prototype Check-In",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l15"
     },
     {
      "n": 16,
      "title": "First User Test",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l16"
     },
     {
      "n": 17,
      "title": "Improve From Users",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l17"
     },
     {
      "n": 18,
      "title": "Troubleshooting Log",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l18"
     },
     {
      "n": 19,
      "title": "Second User Test",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l19"
     },
     {
      "n": 20,
      "title": "Finish the Device",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l20"
     },
     {
      "n": 21,
      "title": "Document It",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l21"
     },
     {
      "n": 22,
      "title": "Showcase Prep",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l22"
     },
     {
      "n": 23,
      "title": "Showcase",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l23"
     },
     {
      "n": 24,
      "title": "Reflect",
-     "built": false,
+     "built": true,
      "url": "/cs/#/g8/u4/l24"
     }
    ]
