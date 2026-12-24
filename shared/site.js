@@ -58,7 +58,35 @@
   const top = nav.querySelector('.sb-top');
   const tops = [...top.children].filter(li => li.querySelector('.sb-drop'));   // About Me and Websites have no menu
   const small = () => matchMedia('(max-width:860px)').matches;
-  let closeTimer, unitTimer;
+  let closeTimer, unitTimer, topTimer;
+  // A tap or click also moves the focus. Only the keyboard should open menus by focus, or one tap would open and close it.
+  let pressed = false;
+  document.addEventListener('pointerdown', () => { pressed = true; }, true);
+  document.addEventListener('keydown', () => { pressed = false; }, true);
+  // The last few mouse spots, to tell if the mouse is on its way to the open lessons.
+  let trail = [], checked = null;
+  function track(e) {
+    const last = trail[trail.length - 1];
+    if (last && last.x === e.clientX && last.y === e.clientY) return;
+    if (last && e.timeStamp - last.t > 120) trail = [last];   // it had stopped, so start over from there
+    trail.push({ x: e.clientX, y: e.clientY, t: e.timeStamp }); if (trail.length > 4) trail.shift();
+  }
+  nav.addEventListener('pointermove', track);
+  function headingTo(fly) {
+    const a = trail[0], b = trail[trail.length - 1];
+    if (!fly || !a || a === b || b === checked) return false;   // not moving since the last look
+    checked = b;
+    const r = fly.getBoundingClientRect(), edge = r.left > b.x ? r.left : r.right;
+    if ((edge - a.x) * (b.x - a.x) <= 0) return false;          // moving away or straight up and down
+    const y = a.y + (b.y - a.y) * (edge - a.x) / (b.x - a.x);   // where it will reach the lessons
+    return y > r.top - 80 && y < r.bottom + 80;
+  }
+  function pickUnit(u) {
+    clearTimeout(unitTimer);
+    const now = u.parentNode.querySelector(':scope>li.sb-active');
+    if (now && now !== u && headingTo(now.querySelector('.sb-fly'))) unitTimer = setTimeout(() => pickUnit(u), 250);
+    else setUnit(u);
+  }
 
   function clearUnits(li) { li.querySelectorAll('.sb-active').forEach(a => a.classList.remove('sb-active')); }
   function openTop(li) {
@@ -73,7 +101,9 @@
     const drop = li.closest('.sb-drop'), fly = li.querySelector('.sb-fly');
     // A long lesson list shows in two columns; if that doesn't fit on either side, use one column.
     drop.classList.remove('sb-flip');
+    if (fly) fly.style.minHeight = '';
     if (!fly || small()) return;
+    fly.style.minHeight = drop.offsetHeight + 'px';   // no gap under a short list, where the mouse would fall out
     fly.classList.remove('sb-one');
     const r = drop.getBoundingClientRect();
     const fits = () => r.right + fly.offsetWidth <= innerWidth || r.left - fly.offsetWidth >= 0;
@@ -83,22 +113,24 @@
 
   tops.forEach(li => {
     // Mouse: hover opens; a short delay before closing so the menu doesn't vanish on a small slip.
-    li.addEventListener('mouseenter', () => { if (small()) return; clearTimeout(closeTimer); openTop(li); });
-    li.addEventListener('mouseleave', () => { if (small()) return; closeTimer = setTimeout(closeAll, 300); });
+    const mouse = e => e.pointerType === 'mouse' && !small();
+    li.addEventListener('pointerenter', e => { if (!mouse(e)) return; clearTimeout(closeTimer); clearTimeout(topTimer);
+      // Another class is open: wait a moment, in case the mouse is only crossing this tab.
+      if (tops.some(x => x !== li && x.classList.contains('sb-open'))) topTimer = setTimeout(() => openTop(li), 150); else openTop(li); });
+    li.addEventListener('pointerleave', e => { if (!mouse(e)) return; clearTimeout(topTimer); clearTimeout(closeTimer); closeTimer = setTimeout(closeAll, 400); });
     // Touch or small screens: the first tap opens the menu, the second follows the link.
     li.firstElementChild.addEventListener('click', e => {
       if (!li.classList.contains('sb-open')) { e.preventDefault(); openTop(li); }
       else if (small()) { e.preventDefault(); li.classList.remove('sb-open'); }
     });
     li.querySelectorAll('.sb-units>li').forEach(u => {
-      // Hovering a unit shows its lessons. A small delay lets the mouse cross other units on the way to the lessons.
-      u.addEventListener('mouseenter', () => { if (small()) return; clearTimeout(unitTimer);
-        const has = u.parentNode.querySelector(':scope>li.sb-active'); if (!has) setUnit(u); else unitTimer = setTimeout(() => setUnit(u), 140); });
-      u.addEventListener('mouseleave', () => clearTimeout(unitTimer));
+      // Hovering a unit shows its lessons. The mouse can cross other units on the way to the lessons.
+      u.addEventListener('pointerenter', e => { if (mouse(e)) { track(e); pickUnit(u); } });
+      u.addEventListener('pointerleave', () => clearTimeout(unitTimer));
       u.firstElementChild.addEventListener('click', e => { if (!u.classList.contains('sb-active')) { e.preventDefault(); setUnit(u); } });
-      u.addEventListener('focusin', () => setUnit(u));
+      u.addEventListener('focusin', () => { if (!pressed) setUnit(u); });
     });
-    li.addEventListener('focusin', () => { if (!li.classList.contains('sb-open')) openTop(li); });
+    li.addEventListener('focusin', () => { if (!pressed && !li.classList.contains('sb-open')) openTop(li); });
   });
   // Any link in a menu closes it (needed when the link only changes the #/ part of the address).
   top.querySelectorAll('.sb-drop a').forEach(a => a.addEventListener('click', e => {
