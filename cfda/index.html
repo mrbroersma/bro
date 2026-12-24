@@ -77,6 +77,8 @@
   .answer table th{background:var(--ok)}
   .answer{overflow-x:auto}
   @media (max-width:560px){.answer table{font-size:14px}.answer th,.answer td{padding:6px}}
+  ul.standards{padding-left:0;list-style:none}
+  ul.standards li{margin:8px 0}
   ul.finish{padding-left:0;list-style:none}
   ul.finish li{padding-left:30px;position:relative;margin:8px 0}
   ul.finish li::before{content:"☐";position:absolute;left:4px;color:var(--main);font-size:19px;line-height:1.3}
@@ -336,6 +338,7 @@
         <p class="small">${esc(u.project.text)}</p>
         ${projOpen ? `<a class="btn ghost" href="${startUrl(u.project.key)}" target="_blank" rel="noopener">Open our project guide</a>`
                    : `<span class="locked">${projSoon ? 'Coming soon' : 'Not open yet'}</span>`}</div></div>` : ''}
+      ${u.slides ? `<p><a class="btn ghost" href="${esc(u.slides)}" target="_blank" rel="noopener">Open the Unit ${u.n} slides</a></p>` : ''}
       ${cfFor(u) ? clientCard(u, cfFor(u).boxTitle || 'Your client', cfFor(u).unitIds || ['A'], { link: true }) : ''}
       <h2>Lessons</h2>
       ${u.lessons.length ? '' : '<p class="small">Lessons for this unit will be posted here soon.</p>'}
@@ -360,6 +363,7 @@
              <details><summary class="small">Gem won’t open?</summary>${starterBox(g, k)}</details>`
           : `<p><b>No Gem link yet.</b> Use the starter prompt instead. It works the same way.</p>${starterBox(g, k)}`}
       </div>`; }).join('');
+    const stds = (l.standards || []).filter(c => STANDARDS[c]);
     const checks = (l.checks || []).map((c, i) => `
       <details class="check"><summary>${esc(c.label)} <span class="small" style="font-weight:400;color:var(--muted)">(${esc(c.when)})</span></summary>
         <div class="gate" id="g${i}"><p><b>Stop.</b> Did you write your own answer in your guide first? Checking before you try is skipping the learning.</p>
@@ -394,6 +398,10 @@
       ${l.finish ? `<div class="card step"><div class="num">${checks && open ? 3 : 2}</div><div>
         <h3>Before you finish</h3><ul class="finish">${l.finish.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
         <p class="small">Your guide saves by itself. There is nothing to turn in.</p></div></div>` : ''}
+
+      ${stds.length ? `<div class="card"><h3 style="margin-top:0">🎯 Standards for this lesson</h3>
+        <ul class="standards">${stds.map(c => `<li><b>${esc(c)}</b> ${esc(STANDARDS[c])}</li>`).join('')}</ul>
+        <p class="small">Indiana Computing Foundations for a Digital Age (4565)</p></div>` : ''}
 
       <p><a href="#/u${u.n}">← All Unit ${u.n} lessons</a></p>`;
     app.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {

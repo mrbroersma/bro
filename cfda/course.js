@@ -9,6 +9,18 @@ const STATUS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSCjI57jUKDd
 
 const SCRIPT_URL = 'https://script.google.com/a/macros/dmcsemail.org/s/AKfycbxYTRUeeUmyBpnyJaWnOhgzpFA6ApII1OsIJqfnsyvryiAoQ7Uf2vOV3nvtY-reKOGm/exec';
 
+// STANDARDS: Indiana 4565 Computing Foundations for a Digital Age (2024). A lesson lists its codes in standards: [...].
+const STANDARDS = {
+  'D1.2': 'Define algorithm and explain what algorithms are used for.',
+  'D1.3': 'Describe the difference between traditional algorithms and artificial intelligence/machine learning (AI/ML) algorithms and, at a high level, describe how AI/ML algorithms work.',
+  'D1.10': 'Assess a program by testing to verify correct behavior.',
+  'D2.6': 'Analyze data using computational thinking principles to make inferences or predictions.',
+  'D5.2': 'Discuss the laws surrounding intellectual property.',
+  'D5.3': 'Examine tradeoffs in computing technologies through current events related to broad ideas including privacy, communication, and automation.',
+  'D5.4': 'Examine how emerging technologies are impacting a variety of practices (e.g., use of facial recognition in policing, AI-generated news products).',
+  'D5.5': 'Evaluate the use of emerging technologies (e.g., generative AI) for accuracy and to meet specific needs.'
+};
+
 // GEMS: Gemini helpers linked on lesson pages (a lesson lists them in  gems: [...]).
 // To link a Gem: open it in Gemini, click Share, copy the link and paste it as url below.
 // While url is '', the lesson page shows the starter prompt with a Copy button instead.
